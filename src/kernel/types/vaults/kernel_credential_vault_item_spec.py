@@ -23,3 +23,9 @@ class KernelCredentialVaultItemSpec(BaseModel):
     suffixes such as sign-in credentials. Display text only, not an enforced
     destination policy.
     """
+
+    domain: Optional[str] = None
+    """
+    Hostname of the site this login is for, shown on collection pages and link
+    previews. Display text only, not an enforced destination policy.
+    """
