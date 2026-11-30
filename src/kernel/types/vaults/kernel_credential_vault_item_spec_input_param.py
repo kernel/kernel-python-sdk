@@ -32,3 +32,12 @@ class KernelCredentialVaultItemSpecInputParam(TypedDict, total=False):
     append sign-in, login, credentials, or task instructions. This is display text,
     not an enforced destination policy. At most 16 KiB in UTF-8 bytes.
     """
+
+    domain: str
+    """
+    Hostname of the site this login is for, such as rippling.com, without a scheme
+    or path. Collection pages and link previews show the site's icon and domain.
+    Setting it also puts the domain in the collection link's query string
+    (/collect?d=<domain>#token=...), where anyone with the link can read it without
+    the token. Display text only, not an enforced destination policy.
+    """

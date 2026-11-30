@@ -28,6 +28,16 @@ class CredentialVaultItemSpecUpdateParam(TypedDict, total=False):
     enforced destination policy. The server also enforces a 16 KiB UTF-8 byte limit.
     """
 
+    domain: str
+    """Hostname of the site this login is for, such as rippling.com.
+
+    Collection pages and link previews show the site's icon and domain. Setting it
+    also puts the domain in the collection link's query string
+    (/collect?d=<domain>#token=...), where anyone with the link can read it without
+    the token. An empty string clears it. Display text only, not an enforced
+    destination policy.
+    """
+
     fields: Dict[str, CredentialVaultFieldUpdateParam]
 
     remove_fields: SequenceNotStr[str]

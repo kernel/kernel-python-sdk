@@ -426,6 +426,7 @@ class TestItems:
                     }
                 ],
                 "description": "description",
+                "domain": "domain",
                 "fields": {
                     "foo": {
                         "encrypted_value": "x",
@@ -2750,6 +2751,7 @@ class TestItems:
                 ],
                 "provider": "kernel",
                 "description": "description",
+                "domain": "domain",
             },
             type="credential",
         )
@@ -3247,6 +3249,7 @@ class TestAsyncItems:
                     }
                 ],
                 "description": "description",
+                "domain": "domain",
                 "fields": {
                     "foo": {
                         "encrypted_value": "x",
@@ -5571,6 +5574,7 @@ class TestAsyncItems:
                 ],
                 "provider": "kernel",
                 "description": "description",
+                "domain": "domain",
             },
             type="credential",
         )
