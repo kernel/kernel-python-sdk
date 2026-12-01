@@ -517,9 +517,10 @@ class BrowsersResource(SyncAPIResource):
               the browser can't apply the change right now; retry later. The limits are not
               returned in browser responses.
 
-          captcha_solver_enabled: Enable or disable the stealth browser's CAPTCHA solver immediately, without
-              restarting the browser or interrupting the current page. Omit to leave the
-              solver unchanged. Only available for stealth browsers.
+          captcha_solver_enabled: Enable or disable the browser's CAPTCHA solver immediately, without restarting
+              the browser or interrupting the current page. Omit to leave the solver
+              unchanged. Only available for browsers created with the CAPTCHA solver, and for
+              macOS browsers.
 
           disable_default_proxy: If true, stealth browsers connect directly instead of using the default stealth
               proxy. Deprecated in favor of proxy.mode.
@@ -1450,9 +1451,10 @@ class AsyncBrowsersResource(AsyncAPIResource):
               the browser can't apply the change right now; retry later. The limits are not
               returned in browser responses.
 
-          captcha_solver_enabled: Enable or disable the stealth browser's CAPTCHA solver immediately, without
-              restarting the browser or interrupting the current page. Omit to leave the
-              solver unchanged. Only available for stealth browsers.
+          captcha_solver_enabled: Enable or disable the browser's CAPTCHA solver immediately, without restarting
+              the browser or interrupting the current page. Omit to leave the solver
+              unchanged. Only available for browsers created with the CAPTCHA solver, and for
+              macOS browsers.
 
           disable_default_proxy: If true, stealth browsers connect directly instead of using the default stealth
               proxy. Deprecated in favor of proxy.mode.
