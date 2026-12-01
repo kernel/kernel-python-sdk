@@ -52,13 +52,14 @@ class KernelCardState(BaseModel):
     security-code collection on alias-mode purchases through the spend_approval
     action; an unused link expires after 30 minutes. Alias-mode cards become ready
     after collection and expire at the temporary security-code alias deadline, by
-    default five minutes later. An expired alias purchase requires a new card.
-    recovery_required means verification, approving the purchase or issuing the
-    one-time code has an unresolved outcome. A server-classified initial attestation
-    failure before intent dispatch may advertise restart_verification to prepare a
-    fresh local verification link; this does not approve spending or replay any
-    provider request. Unclassified legacy recovery and uncertain intent creation
-    cannot restart. Kernel never approves again or issues another code for the item
+    default five or fifteen minutes later, depending on the card's storage backend.
+    An expired alias purchase requires a new card. recovery_required means
+    verification, approving the purchase or issuing the one-time code has an
+    unresolved outcome. A server-classified initial attestation failure before
+    intent dispatch may advertise restart_verification to prepare a fresh local
+    verification link; this does not approve spending or replay any provider
+    request. Unclassified legacy recovery and uncertain intent creation cannot
+    restart. Kernel never approves again or issues another code for the item
     automatically. To continue, delete this card and create a new purchase; the
     cardholder approves the new purchase separately. Recovery while reporting a
     merchant transaction cannot be deleted and must be reconciled with support. When

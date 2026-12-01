@@ -29,8 +29,11 @@ class Authentication(BaseModel):
     method: Literal["api_key", "jwt"]
     """The credential format used to authenticate the request."""
 
-    source: Literal["api_key", "oauth", "dashboard"]
-    """The source classification resolved by authentication middleware."""
+    source: Literal["api_key", "oauth", "dashboard", "vercel"]
+    """The source classification resolved by authentication middleware.
+
+    `vercel` is a Vercel Marketplace resource token.
+    """
 
 
 class AuthorizationCredentialScope(BaseModel):

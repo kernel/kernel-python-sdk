@@ -102,10 +102,12 @@ class DeploymentsResource(SyncAPIResource):
               It cannot include api_keys:issue_beyond_expiry. Exact resource IDs must exist.
               The policy outlives the deploying credential; each invocation gets a fresh key
               valid for 65 minutes from issuance. When the caller has a policy, omission
-              grants only project-wide invocations:write for runtime callbacks. A supplied
-              policy must explicitly include that permission; it is never added automatically.
-              Callers without a policy keep an unrestricted runtime key when this field is
-              omitted. Scoped invokers must cover the runtime policy.
+              grants project-wide invocations:write for runtime callbacks, plus project-wide
+              browsers:create, browsers:use, and browsers:delete for each of those the caller
+              holds. A supplied policy must explicitly include invocations:write; it is never
+              added automatically. To keep callback-only behavior, send a runtime_policy with
+              just that grant. Callers without a policy keep an unrestricted runtime key when
+              this field is omitted. Scoped invokers must cover the runtime policy.
 
           source: Source from which to fetch application code.
 
@@ -402,10 +404,12 @@ class AsyncDeploymentsResource(AsyncAPIResource):
               It cannot include api_keys:issue_beyond_expiry. Exact resource IDs must exist.
               The policy outlives the deploying credential; each invocation gets a fresh key
               valid for 65 minutes from issuance. When the caller has a policy, omission
-              grants only project-wide invocations:write for runtime callbacks. A supplied
-              policy must explicitly include that permission; it is never added automatically.
-              Callers without a policy keep an unrestricted runtime key when this field is
-              omitted. Scoped invokers must cover the runtime policy.
+              grants project-wide invocations:write for runtime callbacks, plus project-wide
+              browsers:create, browsers:use, and browsers:delete for each of those the caller
+              holds. A supplied policy must explicitly include invocations:write; it is never
+              added automatically. To keep callback-only behavior, send a runtime_policy with
+              just that grant. Callers without a policy keep an unrestricted runtime key when
+              this field is omitted. Scoped invokers must cover the runtime policy.
 
           source: Source from which to fetch application code.
 
