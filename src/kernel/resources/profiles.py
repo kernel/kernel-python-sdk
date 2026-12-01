@@ -68,7 +68,9 @@ class ProfilesResource(SyncAPIResource):
     ) -> Profile:
         """
         Create a browser profile that can be used to load state into future browser
-        sessions.
+        sessions. Returns 409 with code `profile_storage_unavailable` if the profile
+        would be stored in the organization's own storage bucket and that storage is
+        paused.
 
         Args:
           name: Optional name of the profile. Must be unique within the logical project; during
@@ -302,6 +304,12 @@ class ProfilesResource(SyncAPIResource):
         `format=tar` to decompress current profiles during download; legacy profiles
         remain JSON.
 
+        Returns 409 with code `profile_storage_unavailable` if the profile is stored in
+        the organization's own storage bucket and that storage is paused or Kernel can't
+        reach it, or the object there doesn't start with a profile archive's header or
+        is larger than 512 MiB. With `format=tar`, it also returns 409 if the archive
+        can't be decompressed; without it, the archive is returned as stored.
+
         Args:
           format: Response format for current profile archives. Legacy profiles are always
               returned as JSON.
@@ -366,7 +374,9 @@ class AsyncProfilesResource(AsyncAPIResource):
     ) -> Profile:
         """
         Create a browser profile that can be used to load state into future browser
-        sessions.
+        sessions. Returns 409 with code `profile_storage_unavailable` if the profile
+        would be stored in the organization's own storage bucket and that storage is
+        paused.
 
         Args:
           name: Optional name of the profile. Must be unique within the logical project; during
@@ -599,6 +609,12 @@ class AsyncProfilesResource(AsyncAPIResource):
         returned as zstd-compressed tar archives, while legacy profiles remain JSON. Set
         `format=tar` to decompress current profiles during download; legacy profiles
         remain JSON.
+
+        Returns 409 with code `profile_storage_unavailable` if the profile is stored in
+        the organization's own storage bucket and that storage is paused or Kernel can't
+        reach it, or the object there doesn't start with a profile archive's header or
+        is larger than 512 MiB. With `format=tar`, it also returns 409 if the archive
+        can't be decompressed; without it, the archive is returned as stored.
 
         Args:
           format: Response format for current profile archives. Legacy profiles are always

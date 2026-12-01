@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.157.0](https://github.com/kernel/kernel-python-sdk/compare/v0.156.0...v0.157.0) (2026-12-01)
+
+
+### Features
+
+* Allow browser location overrides on macOS ([c706f1d](https://github.com/kernel/kernel-python-sdk/commit/c706f1da39f7af2cf6dec9ff6232c146921d108e))
+* Answer 409 when a profile's storage in the customer's bucket can't be used ([b3ef2af](https://github.com/kernel/kernel-python-sdk/commit/b3ef2af657677cba110765a282325b05354b348e))
+
 ## [0.156.0](https://github.com/kernel/kernel-python-sdk/compare/v0.155.0...v0.156.0) (2026-11-30)
 
 

@@ -243,8 +243,13 @@ class BrowsersResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> BrowserCreateResponse:
-        """
-        Create a new browser session from within an action.
+        """Create a new browser session from within an action.
+
+        Returns 409 with code
+        `profile_storage_unavailable` if the requested profile is stored in the
+        organization's own storage bucket and that storage is paused or Kernel can't
+        reach it, or the object there doesn't start with a profile archive's header or
+        is larger than 4 GiB.
 
         Args:
           captcha_solver: Automatic CAPTCHA solving. Disabled by default. Enabling it does not select a
@@ -291,12 +296,13 @@ class BrowsersResource(SyncAPIResource):
 
           platform: Host platform for the browser. Omit it, or set `os` to `linux`, for a Linux
               browser. This is the operating system the browser runs on; `fingerprint.os` only
-              changes what a Linux browser reports to websites. macOS browsers are not
-              available yet: requests for them return 503 `platform_unavailable`. macOS
-              browsers are headful and run only in `us-east`. A macOS request that sets
-              `headless: true`, `memory`, `gpu`, `video_memory`, `profile`, `location`,
-              `fingerprint`, or a region other than `us-east` returns 400
-              `unsupported_configuration`, listing those fields in `unsupported_fields`.
+              changes what a Linux browser reports to websites. macOS browsers are headful and
+              run only in `us-east`. Requests can return 503 `platform_unavailable` when no
+              macOS capacity is configured. A macOS request that sets `headless: true`,
+              `memory`, `gpu`, `video_memory`, `profile`, `fingerprint`, or a region other
+              than `us-east` returns 400 `unsupported_configuration`, listing those fields in
+              `unsupported_fields`. Browser locale and timezone overrides do not change
+              placement.
 
           profile: Profile selection for the browser session. Provide either id or name. If
               specified, the matching profile will be loaded into the browser session.
@@ -489,8 +495,13 @@ class BrowsersResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> BrowserUpdateResponse:
-        """
-        Update a browser session.
+        """Update a browser session.
+
+        Loading a profile returns 409 with code
+        `profile_storage_unavailable` if the profile is stored in the organization's own
+        storage bucket and that storage is paused or Kernel can't reach it, or the
+        object there doesn't start with a profile archive's header or is larger than 4
+        GiB.
 
         Args:
           captcha_solver_enabled: Enable or disable the stealth browser's CAPTCHA solver immediately, without
@@ -1003,6 +1014,12 @@ class BrowsersResource(SyncAPIResource):
         when the browser is briefly unable to accept a save (browser_busy), in which
         case the request can be retried.
 
+        Profiles stored in the organization's own storage bucket can't be saved from a
+        running browser: this returns 400 with code `unsupported_profile_storage`. Their
+        changes are saved at the end of a session that loaded them with save_changes
+        enabled. Saving to a new profile that would be stored there returns the same
+        400, or 409 with code `profile_storage_unavailable` if that storage is paused.
+
         Args:
           id: Existing profile ID to overwrite.
 
@@ -1146,8 +1163,13 @@ class AsyncBrowsersResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> BrowserCreateResponse:
-        """
-        Create a new browser session from within an action.
+        """Create a new browser session from within an action.
+
+        Returns 409 with code
+        `profile_storage_unavailable` if the requested profile is stored in the
+        organization's own storage bucket and that storage is paused or Kernel can't
+        reach it, or the object there doesn't start with a profile archive's header or
+        is larger than 4 GiB.
 
         Args:
           captcha_solver: Automatic CAPTCHA solving. Disabled by default. Enabling it does not select a
@@ -1194,12 +1216,13 @@ class AsyncBrowsersResource(AsyncAPIResource):
 
           platform: Host platform for the browser. Omit it, or set `os` to `linux`, for a Linux
               browser. This is the operating system the browser runs on; `fingerprint.os` only
-              changes what a Linux browser reports to websites. macOS browsers are not
-              available yet: requests for them return 503 `platform_unavailable`. macOS
-              browsers are headful and run only in `us-east`. A macOS request that sets
-              `headless: true`, `memory`, `gpu`, `video_memory`, `profile`, `location`,
-              `fingerprint`, or a region other than `us-east` returns 400
-              `unsupported_configuration`, listing those fields in `unsupported_fields`.
+              changes what a Linux browser reports to websites. macOS browsers are headful and
+              run only in `us-east`. Requests can return 503 `platform_unavailable` when no
+              macOS capacity is configured. A macOS request that sets `headless: true`,
+              `memory`, `gpu`, `video_memory`, `profile`, `fingerprint`, or a region other
+              than `us-east` returns 400 `unsupported_configuration`, listing those fields in
+              `unsupported_fields`. Browser locale and timezone overrides do not change
+              placement.
 
           profile: Profile selection for the browser session. Provide either id or name. If
               specified, the matching profile will be loaded into the browser session.
@@ -1392,8 +1415,13 @@ class AsyncBrowsersResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> BrowserUpdateResponse:
-        """
-        Update a browser session.
+        """Update a browser session.
+
+        Loading a profile returns 409 with code
+        `profile_storage_unavailable` if the profile is stored in the organization's own
+        storage bucket and that storage is paused or Kernel can't reach it, or the
+        object there doesn't start with a profile archive's header or is larger than 4
+        GiB.
 
         Args:
           captcha_solver_enabled: Enable or disable the stealth browser's CAPTCHA solver immediately, without
@@ -1905,6 +1933,12 @@ class AsyncBrowsersResource(AsyncAPIResource):
         released or reacquired after the request was made (browser_lease_changed), or
         when the browser is briefly unable to accept a save (browser_busy), in which
         case the request can be retried.
+
+        Profiles stored in the organization's own storage bucket can't be saved from a
+        running browser: this returns 400 with code `unsupported_profile_storage`. Their
+        changes are saved at the end of a session that loaded them with save_changes
+        enabled. Saving to a new profile that would be stored there returns the same
+        400, or 409 with code `profile_storage_unavailable` if that storage is paused.
 
         Args:
           id: Existing profile ID to overwrite.
