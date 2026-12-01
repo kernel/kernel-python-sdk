@@ -120,6 +120,7 @@ from ...lib.browser_routing.raw_http import (
 )
 from ...types.browser_memory_request import BrowserMemoryRequest
 from ...types.browser_platform_param import BrowserPlatformParam
+from ...types.browser_bandwidth_param import BrowserBandwidthParam
 from ...types.browser_create_response import BrowserCreateResponse
 from ...types.browser_update_response import BrowserUpdateResponse
 from ...types.browser_fingerprint_param import BrowserFingerprintParam
@@ -209,6 +210,7 @@ class BrowsersResource(SyncAPIResource):
     def create(
         self,
         *,
+        bandwidth: BrowserBandwidthParam | Omit = omit,
         captcha_solver: BrowserCaptchaSolverParam | Omit = omit,
         chrome_policy: Dict[str, object] | Omit = omit,
         extensions: Iterable[BrowserExtension] | Omit = omit,
@@ -252,6 +254,10 @@ class BrowsersResource(SyncAPIResource):
         is larger than 4 GiB.
 
         Args:
+          bandwidth: Lower the browser's network bandwidth limits. Omit to use the default limits.
+              Can be changed later with PATCH /browsers/{id_or_name}. Not supported on macOS
+              browsers. The limits are not returned in browser responses.
+
           captcha_solver: Automatic CAPTCHA solving. Disabled by default. Enabling it does not select a
               proxy: when proxy is omitted, the browser uses direct egress unless
               stealth=true.
@@ -299,10 +305,10 @@ class BrowsersResource(SyncAPIResource):
               changes what a Linux browser reports to websites. macOS browsers are headful and
               run only in `us-east`. Requests can return 503 `platform_unavailable` when no
               macOS capacity is configured. A macOS request that sets `headless: true`,
-              `memory`, `gpu`, `video_memory`, `profile`, `fingerprint`, or a region other
-              than `us-east` returns 400 `unsupported_configuration`, listing those fields in
-              `unsupported_fields`. Browser locale and timezone overrides do not change
-              placement.
+              `memory`, `gpu`, `video_memory`, `profile`, `fingerprint`, `bandwidth`, or a
+              region other than `us-east` returns 400 `unsupported_configuration`, listing
+              those fields in `unsupported_fields`. Browser locale and timezone overrides do
+              not change placement.
 
           profile: Profile selection for the browser session. Provide either id or name. If
               specified, the matching profile will be loaded into the browser session.
@@ -383,6 +389,7 @@ class BrowsersResource(SyncAPIResource):
             "/browsers",
             body=maybe_transform(
                 {
+                    "bandwidth": bandwidth,
                     "captcha_solver": captcha_solver,
                     "chrome_policy": chrome_policy,
                     "extensions": extensions,
@@ -475,6 +482,7 @@ class BrowsersResource(SyncAPIResource):
         self,
         id_or_name: str,
         *,
+        bandwidth: BrowserBandwidthParam | Omit = omit,
         captcha_solver_enabled: bool | Omit = omit,
         disable_default_proxy: bool | Omit = omit,
         location: BrowserLocationUpdateRequestParam | Omit = omit,
@@ -504,6 +512,11 @@ class BrowsersResource(SyncAPIResource):
         GiB.
 
         Args:
+          bandwidth: Change the browser's network bandwidth limits. Omit to leave them unchanged. Not
+              supported on macOS browsers or browsers from a browser pool. Returns 409 when
+              the browser can't apply the change right now; retry later. The limits are not
+              returned in browser responses.
+
           captcha_solver_enabled: Enable or disable the stealth browser's CAPTCHA solver immediately, without
               restarting the browser or interrupting the current page. Omit to leave the
               solver unchanged. Only available for stealth browsers.
@@ -570,6 +583,7 @@ class BrowsersResource(SyncAPIResource):
             path_template("/browsers/{id_or_name}", id_or_name=id_or_name),
             body=maybe_transform(
                 {
+                    "bandwidth": bandwidth,
                     "captcha_solver_enabled": captcha_solver_enabled,
                     "disable_default_proxy": disable_default_proxy,
                     "location": location,
@@ -1129,6 +1143,7 @@ class AsyncBrowsersResource(AsyncAPIResource):
     async def create(
         self,
         *,
+        bandwidth: BrowserBandwidthParam | Omit = omit,
         captcha_solver: BrowserCaptchaSolverParam | Omit = omit,
         chrome_policy: Dict[str, object] | Omit = omit,
         extensions: Iterable[BrowserExtension] | Omit = omit,
@@ -1172,6 +1187,10 @@ class AsyncBrowsersResource(AsyncAPIResource):
         is larger than 4 GiB.
 
         Args:
+          bandwidth: Lower the browser's network bandwidth limits. Omit to use the default limits.
+              Can be changed later with PATCH /browsers/{id_or_name}. Not supported on macOS
+              browsers. The limits are not returned in browser responses.
+
           captcha_solver: Automatic CAPTCHA solving. Disabled by default. Enabling it does not select a
               proxy: when proxy is omitted, the browser uses direct egress unless
               stealth=true.
@@ -1219,10 +1238,10 @@ class AsyncBrowsersResource(AsyncAPIResource):
               changes what a Linux browser reports to websites. macOS browsers are headful and
               run only in `us-east`. Requests can return 503 `platform_unavailable` when no
               macOS capacity is configured. A macOS request that sets `headless: true`,
-              `memory`, `gpu`, `video_memory`, `profile`, `fingerprint`, or a region other
-              than `us-east` returns 400 `unsupported_configuration`, listing those fields in
-              `unsupported_fields`. Browser locale and timezone overrides do not change
-              placement.
+              `memory`, `gpu`, `video_memory`, `profile`, `fingerprint`, `bandwidth`, or a
+              region other than `us-east` returns 400 `unsupported_configuration`, listing
+              those fields in `unsupported_fields`. Browser locale and timezone overrides do
+              not change placement.
 
           profile: Profile selection for the browser session. Provide either id or name. If
               specified, the matching profile will be loaded into the browser session.
@@ -1303,6 +1322,7 @@ class AsyncBrowsersResource(AsyncAPIResource):
             "/browsers",
             body=await async_maybe_transform(
                 {
+                    "bandwidth": bandwidth,
                     "captcha_solver": captcha_solver,
                     "chrome_policy": chrome_policy,
                     "extensions": extensions,
@@ -1395,6 +1415,7 @@ class AsyncBrowsersResource(AsyncAPIResource):
         self,
         id_or_name: str,
         *,
+        bandwidth: BrowserBandwidthParam | Omit = omit,
         captcha_solver_enabled: bool | Omit = omit,
         disable_default_proxy: bool | Omit = omit,
         location: BrowserLocationUpdateRequestParam | Omit = omit,
@@ -1424,6 +1445,11 @@ class AsyncBrowsersResource(AsyncAPIResource):
         GiB.
 
         Args:
+          bandwidth: Change the browser's network bandwidth limits. Omit to leave them unchanged. Not
+              supported on macOS browsers or browsers from a browser pool. Returns 409 when
+              the browser can't apply the change right now; retry later. The limits are not
+              returned in browser responses.
+
           captcha_solver_enabled: Enable or disable the stealth browser's CAPTCHA solver immediately, without
               restarting the browser or interrupting the current page. Omit to leave the
               solver unchanged. Only available for stealth browsers.
@@ -1490,6 +1516,7 @@ class AsyncBrowsersResource(AsyncAPIResource):
             path_template("/browsers/{id_or_name}", id_or_name=id_or_name),
             body=await async_maybe_transform(
                 {
+                    "bandwidth": bandwidth,
                     "captcha_solver_enabled": captcha_solver_enabled,
                     "disable_default_proxy": disable_default_proxy,
                     "location": location,

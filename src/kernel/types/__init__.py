@@ -121,6 +121,7 @@ from .invocation_state_event import InvocationStateEvent as InvocationStateEvent
 from .recommendation_summary import RecommendationSummary as RecommendationSummary
 from .api_key_retrieve_params import APIKeyRetrieveParams as APIKeyRetrieveParams
 from .browser_allowlist_state import BrowserAllowlistState as BrowserAllowlistState
+from .browser_bandwidth_param import BrowserBandwidthParam as BrowserBandwidthParam
 from .browser_create_response import BrowserCreateResponse as BrowserCreateResponse
 from .browser_location_source import BrowserLocationSource as BrowserLocationSource
 from .browser_retrieve_params import BrowserRetrieveParams as BrowserRetrieveParams

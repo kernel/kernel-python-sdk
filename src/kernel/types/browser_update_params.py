@@ -6,6 +6,7 @@ from typing import Optional
 from typing_extensions import TypedDict
 
 from .tags_param import TagsParam
+from .browser_bandwidth_param import BrowserBandwidthParam
 from .browser_proxy_config_param import BrowserProxyConfigParam
 from .browser_network_update_param import BrowserNetworkUpdateParam
 from .shared_params.browser_profile import BrowserProfile
@@ -25,6 +26,14 @@ __all__ = [
 
 
 class BrowserUpdateParams(TypedDict, total=False):
+    bandwidth: BrowserBandwidthParam
+    """Change the browser's network bandwidth limits.
+
+    Omit to leave them unchanged. Not supported on macOS browsers or browsers from a
+    browser pool. Returns 409 when the browser can't apply the change right now;
+    retry later. The limits are not returned in browser responses.
+    """
+
     captcha_solver_enabled: bool
     """
     Enable or disable the stealth browser's CAPTCHA solver immediately, without

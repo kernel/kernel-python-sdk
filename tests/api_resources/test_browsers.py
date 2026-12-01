@@ -36,6 +36,10 @@ class TestBrowsers:
     @parametrize
     def test_method_create_with_all_params(self, client: Kernel) -> None:
         browser = client.browsers.create(
+            bandwidth={
+                "download_mbps": 50,
+                "upload_mbps": 50,
+            },
             captcha_solver={"enabled": True},
             chrome_policy={"foo": "bar"},
             extensions=[
@@ -219,6 +223,10 @@ class TestBrowsers:
     def test_method_update_with_all_params(self, client: Kernel) -> None:
         browser = client.browsers.update(
             id_or_name="htzv5orfit78e1m2biiifpbv",
+            bandwidth={
+                "download_mbps": 50,
+                "upload_mbps": 50,
+            },
             captcha_solver_enabled=True,
             disable_default_proxy=True,
             location={
@@ -653,6 +661,10 @@ class TestAsyncBrowsers:
     @parametrize
     async def test_method_create_with_all_params(self, async_client: AsyncKernel) -> None:
         browser = await async_client.browsers.create(
+            bandwidth={
+                "download_mbps": 50,
+                "upload_mbps": 50,
+            },
             captcha_solver={"enabled": True},
             chrome_policy={"foo": "bar"},
             extensions=[
@@ -836,6 +848,10 @@ class TestAsyncBrowsers:
     async def test_method_update_with_all_params(self, async_client: AsyncKernel) -> None:
         browser = await async_client.browsers.update(
             id_or_name="htzv5orfit78e1m2biiifpbv",
+            bandwidth={
+                "download_mbps": 50,
+                "upload_mbps": 50,
+            },
             captcha_solver_enabled=True,
             disable_default_proxy=True,
             location={

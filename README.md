@@ -203,9 +203,9 @@ from kernel import Kernel
 client = Kernel()
 
 browser = client.browsers.create(
-    captcha_solver={"enabled": True},
+    bandwidth={},
 )
-print(browser.captcha_solver)
+print(browser.bandwidth)
 ```
 
 ## File uploads
