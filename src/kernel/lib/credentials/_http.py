@@ -6,6 +6,7 @@ import httpx
 
 from ._errors import WorkloadIdentityError
 from ._constants import MAX_RESPONSE_BYTES, TOKEN_EXCHANGE_TIMEOUT, user_agent
+from ..._utils._logs import sdk_http_logging
 
 __all__ = ["BoundedResponse", "send", "async_send"]
 
@@ -86,7 +87,8 @@ def send(
 
     request = _build_request(method, url, headers=headers, data=data)
     try:
-        response = http_client.send(request, stream=True, auth=None, follow_redirects=False)
+        with sdk_http_logging():
+            response = http_client.send(request, stream=True, auth=None, follow_redirects=False)
         try:
             _check_headers(response, what)
             chunks: list[bytes] = []
@@ -124,7 +126,8 @@ async def async_send(
 
     request = _build_request(method, url, headers=headers, data=data)
     try:
-        response = await http_client.send(request, stream=True, auth=None, follow_redirects=False)
+        with sdk_http_logging():
+            response = await http_client.send(request, stream=True, auth=None, follow_redirects=False)
         try:
             _check_headers(response, what)
             chunks: list[bytes] = []

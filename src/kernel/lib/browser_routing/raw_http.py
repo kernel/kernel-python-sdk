@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from typing import IO, Any, Union, Mapping, cast
-from contextlib import contextmanager, asynccontextmanager
+from contextlib import ExitStack, AsyncExitStack, contextmanager, asynccontextmanager
 from collections.abc import Iterable, Iterator, AsyncIterator
 
 import httpx
@@ -10,6 +10,7 @@ from .util import sanitize_curl_raw_params
 from .routing import BrowserRoute, mark_direct_vm_headers, direct_vm_request_extensions
 from ..._types import Body, Timeout, NotGiven, not_given
 from ..._models import FinalRequestOptions
+from ..._utils._logs import sdk_http_logging
 
 BrowserRawContent = Union[bytes, bytearray, memoryview, str, IO[bytes], Iterable[bytes]]
 
@@ -63,15 +64,19 @@ def stream_via_browser_route(
         request_headers.update(headers)
     request_headers.pop("Authorization", None)
     effective_timeout = parent.timeout if isinstance(timeout, NotGiven) else timeout
-    with parent._client.stream(
-        method.upper(),
-        route.base_url.rstrip("/") + "/curl/raw",
-        params=query,
-        headers=request_headers,
-        content=_normalize_binary_content(content),
-        timeout=_normalize_timeout(effective_timeout),
-        extensions=direct_vm_request_extensions(cache=parent.browser_route_cache),
-    ) as response:
+    with ExitStack() as stack:
+        with sdk_http_logging():
+            response = stack.enter_context(
+                parent._client.stream(
+                    method.upper(),
+                    route.base_url.rstrip("/") + "/curl/raw",
+                    params=query,
+                    headers=request_headers,
+                    content=_normalize_binary_content(content),
+                    timeout=_normalize_timeout(effective_timeout),
+                    extensions=direct_vm_request_extensions(cache=parent.browser_route_cache),
+                )
+            )
         yield response
 
 
@@ -124,15 +129,19 @@ async def async_stream_via_browser_route(
         request_headers.update(headers)
     request_headers.pop("Authorization", None)
     effective_timeout = parent.timeout if isinstance(timeout, NotGiven) else timeout
-    async with parent._client.stream(
-        method.upper(),
-        route.base_url.rstrip("/") + "/curl/raw",
-        params=query,
-        headers=request_headers,
-        content=_normalize_binary_content(content),
-        timeout=_normalize_timeout(effective_timeout),
-        extensions=direct_vm_request_extensions(cache=parent.browser_route_cache),
-    ) as response:
+    async with AsyncExitStack() as stack:
+        with sdk_http_logging():
+            response = await stack.enter_async_context(
+                parent._client.stream(
+                    method.upper(),
+                    route.base_url.rstrip("/") + "/curl/raw",
+                    params=query,
+                    headers=request_headers,
+                    content=_normalize_binary_content(content),
+                    timeout=_normalize_timeout(effective_timeout),
+                    extensions=direct_vm_request_extensions(cache=parent.browser_route_cache),
+                )
+            )
         yield response
 
 
