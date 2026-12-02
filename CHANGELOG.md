@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.158.0](https://github.com/kernel/kernel-python-sdk/compare/v0.157.0...v0.158.0) (2026-12-02)
+
+
+### Features
+
+* Keep macOS browsers warm in a per-host hot pool ([f9c914e](https://github.com/kernel/kernel-python-sdk/commit/f9c914e53bdc203a4615fd8412f602e5a578f132))
+* Let browsers lower their network bandwidth ([3fc04ea](https://github.com/kernel/kernel-python-sdk/commit/3fc04ea51c0a8371dfc98d44ab20a8322c9479ec))
+* Validate proxy check URLs without resolving the hostname ([0a0f9ae](https://github.com/kernel/kernel-python-sdk/commit/0a0f9aef8522083cfd7b41b0fb9f660316a7a3ad))
+
+
+### Bug Fixes
+
+* keep credentials out of HTTP client logs ([#18](https://github.com/kernel/kernel-python-sdk/issues/18)) ([f736d96](https://github.com/kernel/kernel-python-sdk/commit/f736d96e5d78bd0a120b50470f01b77c00e0ddb0))
+
 ## [0.157.0](https://github.com/kernel/kernel-python-sdk/compare/v0.156.0...v0.157.0) (2026-12-01)
 
 

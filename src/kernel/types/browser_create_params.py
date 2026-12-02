@@ -10,6 +10,7 @@ from .browser_video_memory import BrowserVideoMemory
 from .vault_reference_param import VaultReferenceParam
 from .browser_memory_request import BrowserMemoryRequest
 from .browser_platform_param import BrowserPlatformParam
+from .browser_bandwidth_param import BrowserBandwidthParam
 from .browser_fingerprint_param import BrowserFingerprintParam
 from .browser_proxy_config_param import BrowserProxyConfigParam
 from .browser_captcha_solver_param import BrowserCaptchaSolverParam
@@ -31,6 +32,14 @@ __all__ = [
 
 
 class BrowserCreateParams(TypedDict, total=False):
+    bandwidth: BrowserBandwidthParam
+    """Lower the browser's network bandwidth limits.
+
+    Omit to use the default limits. Can be changed later with PATCH
+    /browsers/{id_or_name}. Not supported on macOS browsers. The limits are not
+    returned in browser responses.
+    """
+
     captcha_solver: BrowserCaptchaSolverParam
     """Automatic CAPTCHA solving.
 
@@ -117,8 +126,8 @@ class BrowserCreateParams(TypedDict, total=False):
     reports to websites. macOS browsers are headful and run only in `us-east`.
     Requests can return 503 `platform_unavailable` when no macOS capacity is
     configured. A macOS request that sets `headless: true`, `memory`, `gpu`,
-    `video_memory`, `profile`, `fingerprint`, or a region other than `us-east`
-    returns 400 `unsupported_configuration`, listing those fields in
+    `video_memory`, `profile`, `fingerprint`, `bandwidth`, or a region other than
+    `us-east` returns 400 `unsupported_configuration`, listing those fields in
     `unsupported_fields`. Browser locale and timezone overrides do not change
     placement.
     """

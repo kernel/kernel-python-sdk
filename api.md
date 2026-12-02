@@ -118,6 +118,7 @@ Types:
 ```python
 from kernel.types import (
     BrowserAllowlistState,
+    BrowserBandwidth,
     BrowserCaptchaSolver,
     BrowserCost,
     BrowserFingerprint,
