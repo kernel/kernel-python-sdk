@@ -123,13 +123,14 @@ class BrowserCreateParams(TypedDict, total=False):
 
     Omit it, or set `os` to `linux`, for a Linux browser. This is the operating
     system the browser runs on; `fingerprint.os` only changes what a Linux browser
-    reports to websites. macOS browsers are headful and run only in `us-east`.
-    Requests can return 503 `platform_unavailable` when no macOS capacity is
-    configured. A macOS request that sets `headless: true`, `memory`, `gpu`,
-    `video_memory`, `profile`, `fingerprint`, `bandwidth`, or a region other than
-    `us-east` returns 400 `unsupported_configuration`, listing those fields in
-    `unsupported_fields`. Browser locale and timezone overrides do not change
-    placement.
+    reports to websites. macOS browsers require an active paid Start-Up or
+    Enterprise plan; other plans get 403 `insufficient_plan`. macOS browsers are
+    headful and run only in `us-east`. Requests can return 503
+    `platform_unavailable` when no macOS capacity is configured. A macOS request
+    that sets `headless: true`, `memory`, `gpu`, `video_memory`, `profile`,
+    `fingerprint`, `bandwidth`, or a region other than `us-east` returns 400
+    `unsupported_configuration`, listing those fields in `unsupported_fields`.
+    Browser locale and timezone overrides do not change placement.
     """
 
     profile: BrowserProfile
