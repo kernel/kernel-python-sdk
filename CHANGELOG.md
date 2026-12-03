@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.159.0](https://github.com/kernel/kernel-python-sdk/compare/v0.158.0...v0.159.0) (2026-12-03)
+
+
+### Features
+
+* Gate macOS browsers to paid Start-Up and Enterprise plans ([afc596b](https://github.com/kernel/kernel-python-sdk/commit/afc596b52952c017a845b211d3b0bbcaa4c323af))
+* Let customers set the standby idle timeout per browser ([d3a838d](https://github.com/kernel/kernel-python-sdk/commit/d3a838dd191341a917a69a442c998eaa84e6ef89))
+
 ## [0.158.0](https://github.com/kernel/kernel-python-sdk/compare/v0.157.0...v0.158.0) (2026-12-02)
 
 
