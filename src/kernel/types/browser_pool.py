@@ -116,6 +116,12 @@ class BrowserPoolConfig(BaseModel):
     creation, this defaults to true. Requires a profile to be set on the pool.
     """
 
+    standby_idle_timeout_seconds: Optional[int] = None
+    """
+    Seconds a browser acquired from this pool waits after its last connection closes
+    before entering standby. Omitted when the pool uses the platform default.
+    """
+
     start_replay: Optional[bool] = None
     """Start replay recording automatically when a browser is acquired from this pool."""
 

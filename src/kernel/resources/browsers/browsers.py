@@ -228,6 +228,7 @@ class BrowsersResource(SyncAPIResource):
         proxy: BrowserProxyConfigParam | Omit = omit,
         proxy_id: str | Omit = omit,
         region: Literal["us-east", "us-west", "eu-west", "ap-southeast"] | Omit = omit,
+        standby_idle_timeout_seconds: int | Omit = omit,
         start_replay: bool | Omit = omit,
         start_url: str | Omit = omit,
         stealth: bool | Omit = omit,
@@ -307,10 +308,10 @@ class BrowsersResource(SyncAPIResource):
               `insufficient_plan`. macOS browsers are headful and run only in `us-east`.
               Requests can return 503 `platform_unavailable` when no macOS capacity is
               configured. A macOS request that sets `headless: true`, `memory`, `gpu`,
-              `video_memory`, `profile`, `fingerprint`, `bandwidth`, or a region other than
-              `us-east` returns 400 `unsupported_configuration`, listing those fields in
-              `unsupported_fields`. Browser locale and timezone overrides do not change
-              placement.
+              `video_memory`, `profile`, `fingerprint`, `bandwidth`,
+              `standby_idle_timeout_seconds`, or a region other than `us-east` returns 400
+              `unsupported_configuration`, listing those fields in `unsupported_fields`.
+              Browser locale and timezone overrides do not change placement.
 
           profile: Profile selection for the browser session. Provide either id or name. If
               specified, the matching profile will be loaded into the browser session.
@@ -329,6 +330,13 @@ class BrowsersResource(SyncAPIResource):
           region: Geographic region for the browser session. It is fixed once the session is
               created. Region selection requires a Start-Up or Enterprise plan, defaults to
               us-east when omitted on create.
+
+          standby_idle_timeout_seconds: Seconds the browser waits after its last connection (CDP, WebDriver, or live
+              view) closes before entering standby. A shorter value reduces billed idle time
+              for bursty workloads; a longer value keeps the browser awake between closely
+              spaced connections. Defaults to the platform default when omitted. Minimum
+              allowed is 3 seconds. Maximum allowed is 300 seconds. Not supported with
+              gpu=true or on macOS. Can be changed later via PATCH /browsers/{id_or_name}.
 
           start_replay: Start replay recording as part of creating this browser session.
 
@@ -409,6 +417,7 @@ class BrowsersResource(SyncAPIResource):
                     "proxy": proxy,
                     "proxy_id": proxy_id,
                     "region": region,
+                    "standby_idle_timeout_seconds": standby_idle_timeout_seconds,
                     "start_replay": start_replay,
                     "start_url": start_url,
                     "stealth": stealth,
@@ -493,6 +502,7 @@ class BrowsersResource(SyncAPIResource):
         profile: BrowserProfile | Omit = omit,
         proxy: BrowserProxyConfigParam | Omit = omit,
         proxy_id: Optional[str] | Omit = omit,
+        standby_idle_timeout_seconds: int | Omit = omit,
         start_url: str | Omit = omit,
         tags: Optional[TagsParam] | Omit = omit,
         telemetry: Optional[browser_update_params.Telemetry] | Omit = omit,
@@ -553,6 +563,11 @@ class BrowsersResource(SyncAPIResource):
           proxy_id: ID of the proxy to use. Omit to leave unchanged, set to empty string to remove
               proxy. Deprecated in favor of proxy.
 
+          standby_idle_timeout_seconds: Seconds the browser waits after its last connection closes before entering
+              standby. Omit to leave unchanged. Minimum allowed is 3 seconds. Maximum allowed
+              is 300 seconds. Not supported on GPU browsers or macOS browsers. A browser
+              acquired from a browser pool returns to the platform default when released.
+
           start_url: Optional URL to navigate the browser to after applying this update. When a
               profile is loaded in the same update, this overrides the profile's restored
               tabs. Navigation is best-effort, so failures do not fail the update. Omit or set
@@ -595,6 +610,7 @@ class BrowsersResource(SyncAPIResource):
                     "profile": profile,
                     "proxy": proxy,
                     "proxy_id": proxy_id,
+                    "standby_idle_timeout_seconds": standby_idle_timeout_seconds,
                     "start_url": start_url,
                     "tags": tags,
                     "telemetry": telemetry,
@@ -1164,6 +1180,7 @@ class AsyncBrowsersResource(AsyncAPIResource):
         proxy: BrowserProxyConfigParam | Omit = omit,
         proxy_id: str | Omit = omit,
         region: Literal["us-east", "us-west", "eu-west", "ap-southeast"] | Omit = omit,
+        standby_idle_timeout_seconds: int | Omit = omit,
         start_replay: bool | Omit = omit,
         start_url: str | Omit = omit,
         stealth: bool | Omit = omit,
@@ -1243,10 +1260,10 @@ class AsyncBrowsersResource(AsyncAPIResource):
               `insufficient_plan`. macOS browsers are headful and run only in `us-east`.
               Requests can return 503 `platform_unavailable` when no macOS capacity is
               configured. A macOS request that sets `headless: true`, `memory`, `gpu`,
-              `video_memory`, `profile`, `fingerprint`, `bandwidth`, or a region other than
-              `us-east` returns 400 `unsupported_configuration`, listing those fields in
-              `unsupported_fields`. Browser locale and timezone overrides do not change
-              placement.
+              `video_memory`, `profile`, `fingerprint`, `bandwidth`,
+              `standby_idle_timeout_seconds`, or a region other than `us-east` returns 400
+              `unsupported_configuration`, listing those fields in `unsupported_fields`.
+              Browser locale and timezone overrides do not change placement.
 
           profile: Profile selection for the browser session. Provide either id or name. If
               specified, the matching profile will be loaded into the browser session.
@@ -1265,6 +1282,13 @@ class AsyncBrowsersResource(AsyncAPIResource):
           region: Geographic region for the browser session. It is fixed once the session is
               created. Region selection requires a Start-Up or Enterprise plan, defaults to
               us-east when omitted on create.
+
+          standby_idle_timeout_seconds: Seconds the browser waits after its last connection (CDP, WebDriver, or live
+              view) closes before entering standby. A shorter value reduces billed idle time
+              for bursty workloads; a longer value keeps the browser awake between closely
+              spaced connections. Defaults to the platform default when omitted. Minimum
+              allowed is 3 seconds. Maximum allowed is 300 seconds. Not supported with
+              gpu=true or on macOS. Can be changed later via PATCH /browsers/{id_or_name}.
 
           start_replay: Start replay recording as part of creating this browser session.
 
@@ -1345,6 +1369,7 @@ class AsyncBrowsersResource(AsyncAPIResource):
                     "proxy": proxy,
                     "proxy_id": proxy_id,
                     "region": region,
+                    "standby_idle_timeout_seconds": standby_idle_timeout_seconds,
                     "start_replay": start_replay,
                     "start_url": start_url,
                     "stealth": stealth,
@@ -1429,6 +1454,7 @@ class AsyncBrowsersResource(AsyncAPIResource):
         profile: BrowserProfile | Omit = omit,
         proxy: BrowserProxyConfigParam | Omit = omit,
         proxy_id: Optional[str] | Omit = omit,
+        standby_idle_timeout_seconds: int | Omit = omit,
         start_url: str | Omit = omit,
         tags: Optional[TagsParam] | Omit = omit,
         telemetry: Optional[browser_update_params.Telemetry] | Omit = omit,
@@ -1489,6 +1515,11 @@ class AsyncBrowsersResource(AsyncAPIResource):
           proxy_id: ID of the proxy to use. Omit to leave unchanged, set to empty string to remove
               proxy. Deprecated in favor of proxy.
 
+          standby_idle_timeout_seconds: Seconds the browser waits after its last connection closes before entering
+              standby. Omit to leave unchanged. Minimum allowed is 3 seconds. Maximum allowed
+              is 300 seconds. Not supported on GPU browsers or macOS browsers. A browser
+              acquired from a browser pool returns to the platform default when released.
+
           start_url: Optional URL to navigate the browser to after applying this update. When a
               profile is loaded in the same update, this overrides the profile's restored
               tabs. Navigation is best-effort, so failures do not fail the update. Omit or set
@@ -1531,6 +1562,7 @@ class AsyncBrowsersResource(AsyncAPIResource):
                     "profile": profile,
                     "proxy": proxy,
                     "proxy_id": proxy_id,
+                    "standby_idle_timeout_seconds": standby_idle_timeout_seconds,
                     "start_url": start_url,
                     "tags": tags,
                     "telemetry": telemetry,

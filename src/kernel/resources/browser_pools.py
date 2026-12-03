@@ -82,6 +82,7 @@ class BrowserPoolsResource(SyncAPIResource):
         proxy_id: str | Omit = omit,
         refresh_on_profile_update: bool | Omit = omit,
         region: Literal["us-east", "us-west", "eu-west", "ap-southeast"] | Omit = omit,
+        standby_idle_timeout_seconds: int | Omit = omit,
         start_replay: bool | Omit = omit,
         start_url: str | Omit = omit,
         stealth: bool | Omit = omit,
@@ -164,6 +165,12 @@ class BrowserPoolsResource(SyncAPIResource):
               Region selection requires a Start-Up or Enterprise plan, defaults to us-east
               when omitted on create.
 
+          standby_idle_timeout_seconds: Seconds a browser acquired from this pool waits after its last connection closes
+              before entering standby. Defaults to the platform default when omitted. Minimum
+              3, maximum 300. Idle browsers in the pool use the platform default, and a
+              released browser returns to it. An acquired browser can override the pool's
+              value with PATCH /browsers/{id_or_name}.
+
           start_replay: Start replay recording automatically when a browser is acquired from this pool.
 
           start_url: Optional URL to navigate to when a new browser is warmed into the pool.
@@ -228,6 +235,7 @@ class BrowserPoolsResource(SyncAPIResource):
                     "proxy_id": proxy_id,
                     "refresh_on_profile_update": refresh_on_profile_update,
                     "region": region,
+                    "standby_idle_timeout_seconds": standby_idle_timeout_seconds,
                     "start_replay": start_replay,
                     "start_url": start_url,
                     "stealth": stealth,
@@ -300,6 +308,7 @@ class BrowserPoolsResource(SyncAPIResource):
         proxy_id: str | Omit = omit,
         refresh_on_profile_update: bool | Omit = omit,
         size: int | Omit = omit,
+        standby_idle_timeout_seconds: int | Omit = omit,
         start_replay: bool | Omit = omit,
         start_url: str | Omit = omit,
         stealth: bool | Omit = omit,
@@ -405,6 +414,9 @@ class BrowserPoolsResource(SyncAPIResource):
               maximum size is determined by your organization's pooled sessions limit (the sum
               of all pool sizes cannot exceed your limit).
 
+          standby_idle_timeout_seconds: If provided, replaces the standby idle timeout for browsers in this pool.
+              Minimum 3, maximum 300. Applies to browsers acquired after the update.
+
           start_replay: If provided, replaces whether replay recording starts automatically for future
               acquired browsers.
 
@@ -473,6 +485,7 @@ class BrowserPoolsResource(SyncAPIResource):
                     "proxy_id": proxy_id,
                     "refresh_on_profile_update": refresh_on_profile_update,
                     "size": size,
+                    "standby_idle_timeout_seconds": standby_idle_timeout_seconds,
                     "start_replay": start_replay,
                     "start_url": start_url,
                     "stealth": stealth,
@@ -845,6 +858,7 @@ class AsyncBrowserPoolsResource(AsyncAPIResource):
         proxy_id: str | Omit = omit,
         refresh_on_profile_update: bool | Omit = omit,
         region: Literal["us-east", "us-west", "eu-west", "ap-southeast"] | Omit = omit,
+        standby_idle_timeout_seconds: int | Omit = omit,
         start_replay: bool | Omit = omit,
         start_url: str | Omit = omit,
         stealth: bool | Omit = omit,
@@ -927,6 +941,12 @@ class AsyncBrowserPoolsResource(AsyncAPIResource):
               Region selection requires a Start-Up or Enterprise plan, defaults to us-east
               when omitted on create.
 
+          standby_idle_timeout_seconds: Seconds a browser acquired from this pool waits after its last connection closes
+              before entering standby. Defaults to the platform default when omitted. Minimum
+              3, maximum 300. Idle browsers in the pool use the platform default, and a
+              released browser returns to it. An acquired browser can override the pool's
+              value with PATCH /browsers/{id_or_name}.
+
           start_replay: Start replay recording automatically when a browser is acquired from this pool.
 
           start_url: Optional URL to navigate to when a new browser is warmed into the pool.
@@ -991,6 +1011,7 @@ class AsyncBrowserPoolsResource(AsyncAPIResource):
                     "proxy_id": proxy_id,
                     "refresh_on_profile_update": refresh_on_profile_update,
                     "region": region,
+                    "standby_idle_timeout_seconds": standby_idle_timeout_seconds,
                     "start_replay": start_replay,
                     "start_url": start_url,
                     "stealth": stealth,
@@ -1063,6 +1084,7 @@ class AsyncBrowserPoolsResource(AsyncAPIResource):
         proxy_id: str | Omit = omit,
         refresh_on_profile_update: bool | Omit = omit,
         size: int | Omit = omit,
+        standby_idle_timeout_seconds: int | Omit = omit,
         start_replay: bool | Omit = omit,
         start_url: str | Omit = omit,
         stealth: bool | Omit = omit,
@@ -1168,6 +1190,9 @@ class AsyncBrowserPoolsResource(AsyncAPIResource):
               maximum size is determined by your organization's pooled sessions limit (the sum
               of all pool sizes cannot exceed your limit).
 
+          standby_idle_timeout_seconds: If provided, replaces the standby idle timeout for browsers in this pool.
+              Minimum 3, maximum 300. Applies to browsers acquired after the update.
+
           start_replay: If provided, replaces whether replay recording starts automatically for future
               acquired browsers.
 
@@ -1236,6 +1261,7 @@ class AsyncBrowserPoolsResource(AsyncAPIResource):
                     "proxy_id": proxy_id,
                     "refresh_on_profile_update": refresh_on_profile_update,
                     "size": size,
+                    "standby_idle_timeout_seconds": standby_idle_timeout_seconds,
                     "start_replay": start_replay,
                     "start_url": start_url,
                     "stealth": stealth,

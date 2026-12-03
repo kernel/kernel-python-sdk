@@ -128,9 +128,10 @@ class BrowserCreateParams(TypedDict, total=False):
     headful and run only in `us-east`. Requests can return 503
     `platform_unavailable` when no macOS capacity is configured. A macOS request
     that sets `headless: true`, `memory`, `gpu`, `video_memory`, `profile`,
-    `fingerprint`, `bandwidth`, or a region other than `us-east` returns 400
-    `unsupported_configuration`, listing those fields in `unsupported_fields`.
-    Browser locale and timezone overrides do not change placement.
+    `fingerprint`, `bandwidth`, `standby_idle_timeout_seconds`, or a region other
+    than `us-east` returns 400 `unsupported_configuration`, listing those fields in
+    `unsupported_fields`. Browser locale and timezone overrides do not change
+    placement.
     """
 
     profile: BrowserProfile
@@ -162,6 +163,16 @@ class BrowserCreateParams(TypedDict, total=False):
 
     It is fixed once the session is created. Region selection requires a Start-Up or
     Enterprise plan, defaults to us-east when omitted on create.
+    """
+
+    standby_idle_timeout_seconds: int
+    """
+    Seconds the browser waits after its last connection (CDP, WebDriver, or live
+    view) closes before entering standby. A shorter value reduces billed idle time
+    for bursty workloads; a longer value keeps the browser awake between closely
+    spaced connections. Defaults to the platform default when omitted. Minimum
+    allowed is 3 seconds. Maximum allowed is 300 seconds. Not supported with
+    gpu=true or on macOS. Can be changed later via PATCH /browsers/{id_or_name}.
     """
 
     start_replay: bool

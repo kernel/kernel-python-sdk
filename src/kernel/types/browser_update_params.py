@@ -92,6 +92,14 @@ class BrowserUpdateParams(TypedDict, total=False):
     favor of proxy.
     """
 
+    standby_idle_timeout_seconds: int
+    """
+    Seconds the browser waits after its last connection closes before entering
+    standby. Omit to leave unchanged. Minimum allowed is 3 seconds. Maximum allowed
+    is 300 seconds. Not supported on GPU browsers or macOS browsers. A browser
+    acquired from a browser pool returns to the platform default when released.
+    """
+
     start_url: str
     """Optional URL to navigate the browser to after applying this update.
 
