@@ -85,6 +85,7 @@ class TestBrowsers:
             },
             proxy_id="proxy_id",
             region="us-east",
+            standby_idle_timeout_seconds=3,
             start_replay=True,
             start_url="https://example.com",
             stealth=True,
@@ -250,6 +251,7 @@ class TestBrowsers:
                 "name": "x",
             },
             proxy_id="proxy_id",
+            standby_idle_timeout_seconds=3,
             start_url="https://example.com",
             tags={
                 "team": "backend",
@@ -710,6 +712,7 @@ class TestAsyncBrowsers:
             },
             proxy_id="proxy_id",
             region="us-east",
+            standby_idle_timeout_seconds=3,
             start_replay=True,
             start_url="https://example.com",
             stealth=True,
@@ -875,6 +878,7 @@ class TestAsyncBrowsers:
                 "name": "x",
             },
             proxy_id="proxy_id",
+            standby_idle_timeout_seconds=3,
             start_url="https://example.com",
             tags={
                 "team": "backend",

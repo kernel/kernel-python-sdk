@@ -127,6 +127,15 @@ class BrowserPoolCreateParams(TypedDict, total=False):
     Enterprise plan, defaults to us-east when omitted on create.
     """
 
+    standby_idle_timeout_seconds: int
+    """
+    Seconds a browser acquired from this pool waits after its last connection closes
+    before entering standby. Defaults to the platform default when omitted. Minimum
+    3, maximum 300. Idle browsers in the pool use the platform default, and a
+    released browser returns to it. An acquired browser can override the pool's
+    value with PATCH /browsers/{id_or_name}.
+    """
+
     start_replay: bool
     """Start replay recording automatically when a browser is acquired from this pool."""
 

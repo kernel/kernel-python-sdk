@@ -170,6 +170,12 @@ class BrowserPoolAcquireResponse(NoContentAsNone, BaseModel):
     `GET /browsers/{id_or_name}/replays`.
     """
 
+    standby_idle_timeout_seconds: Optional[int] = None
+    """
+    Seconds the browser waits after its last connection closes before entering
+    standby. Omitted when the browser uses the platform default.
+    """
+
     start_url: Optional[str] = None
     """URL the session was most recently asked to navigate to, if any.
 
