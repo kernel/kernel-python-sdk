@@ -78,6 +78,7 @@ from .project_list_params import ProjectListParams as ProjectListParams
 from .proxy_create_params import ProxyCreateParams as ProxyCreateParams
 from .proxy_list_response import ProxyListResponse as ProxyListResponse
 from .proxy_update_params import ProxyUpdateParams as ProxyUpdateParams
+from .report_query_params import ReportQueryParams as ReportQueryParams
 from .report_type_summary import ReportTypeSummary as ReportTypeSummary
 from .task_metadata_param import TaskMetadataParam as TaskMetadataParam
 from .vault_upsert_params import VaultUpsertParams as VaultUpsertParams
@@ -106,6 +107,7 @@ from .provider_target_param import ProviderTargetParam as ProviderTargetParam
 from .proxy_create_response import ProxyCreateResponse as ProxyCreateResponse
 from .proxy_update_response import ProxyUpdateResponse as ProxyUpdateResponse
 from .recommendation_result import RecommendationResult as RecommendationResult
+from .report_query_response import ReportQueryResponse as ReportQueryResponse
 from .vault_provider_config import VaultProviderConfig as VaultProviderConfig
 from .vault_reference_param import VaultReferenceParam as VaultReferenceParam
 from .browser_captcha_solver import BrowserCaptchaSolver as BrowserCaptchaSolver

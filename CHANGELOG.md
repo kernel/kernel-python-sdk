@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.160.0](https://github.com/kernel/kernel-python-sdk/compare/v0.159.0...v0.160.0) (2026-12-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* The API now rejects a standby idle timeout below 10 seconds (previously 3) for browsers and browser pools ([043af6c](https://github.com/kernel/kernel-python-sdk/commit/043af6ca5ef4f9db4a4e9b2b5b5ca949b2a35ad9))
+
+
+### Features
+
+* Add a query method on reports for report aggregates (`POST /reports/query`) ([043af6c](https://github.com/kernel/kernel-python-sdk/commit/043af6ca5ef4f9db4a4e9b2b5b5ca949b2a35ad9))
+* Report current concurrent browser usage in project limits (`concurrent_sessions_used`) ([043af6c](https://github.com/kernel/kernel-python-sdk/commit/043af6ca5ef4f9db4a4e9b2b5b5ca949b2a35ad9))
+
+
+### Bug Fixes
+
+* Fix misleading ProcessExecRequest.command description ([9e26572](https://github.com/kernel/kernel-python-sdk/commit/9e265729dfabaa8a3e35a58bd8de07dde0affdc8))
+
 ## [0.159.0](https://github.com/kernel/kernel-python-sdk/compare/v0.158.0...v0.159.0) (2026-12-03)
 
 

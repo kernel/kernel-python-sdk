@@ -12,7 +12,11 @@ __all__ = ["ProcessSpawnParams"]
 
 class ProcessSpawnParams(TypedDict, total=False):
     command: Required[str]
-    """Executable or shell command to run."""
+    """Executable to run, as a path or a name on PATH.
+
+    Not run through a shell; for shell syntax, use /bin/sh with ["-c", "<script>"]
+    in args.
+    """
 
     allocate_tty: bool
     """Allocate a pseudo-terminal (PTY) for interactive shells."""

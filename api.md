@@ -450,7 +450,7 @@ Methods:
 Types:
 
 ```python
-from kernel.types import Report
+from kernel.types import Report, ReportQueryResponse
 ```
 
 Methods:
@@ -458,6 +458,7 @@ Methods:
 - <code title="post /reports">client.reports.<a href="./src/kernel/resources/reports.py">create</a>(\*\*<a href="src/kernel/types/report_create_params.py">params</a>) -> <a href="./src/kernel/types/report.py">Report</a></code>
 - <code title="get /reports/{id}">client.reports.<a href="./src/kernel/resources/reports.py">retrieve</a>(id) -> <a href="./src/kernel/types/report.py">Report</a></code>
 - <code title="get /reports">client.reports.<a href="./src/kernel/resources/reports.py">list</a>(\*\*<a href="src/kernel/types/report_list_params.py">params</a>) -> <a href="./src/kernel/types/report.py">SyncOffsetPagination[Report]</a></code>
+- <code title="post /reports/query">client.reports.<a href="./src/kernel/resources/reports.py">query</a>(\*\*<a href="src/kernel/types/report_query_params.py">params</a>) -> <a href="./src/kernel/types/report_query_response.py">ReportQueryResponse</a></code>
 
 # ReportTypes
 

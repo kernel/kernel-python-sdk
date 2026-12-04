@@ -7,8 +7,8 @@ from datetime import datetime
 
 import httpx
 
-from ..types import report_list_params, report_create_params
-from .._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
+from ..types import report_list_params, report_query_params, report_create_params
+from .._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
 from .._utils import path_template, maybe_transform, async_maybe_transform
 from .._compat import cached_property
 from .._resource import SyncAPIResource, AsyncAPIResource
@@ -21,6 +21,7 @@ from .._response import (
 from ..pagination import SyncOffsetPagination, AsyncOffsetPagination
 from .._base_client import AsyncPaginator, make_request_options
 from ..types.report import Report
+from ..types.report_query_response import ReportQueryResponse
 
 __all__ = ["ReportsResource", "AsyncReportsResource"]
 
@@ -210,6 +211,96 @@ class ReportsResource(SyncAPIResource):
             model=Report,
         )
 
+    def query(
+        self,
+        *,
+        aggregate: report_query_params.Aggregate,
+        group_by: SequenceNotStr[str],
+        occurred_after: Union[str, datetime],
+        occurred_before: Union[str, datetime],
+        type: str,
+        filters: Dict[str, Union[str, float, bool]] | Omit = omit,
+        limit: int | Omit = omit,
+        schema_version: int | Omit = omit,
+        task_filter: report_query_params.TaskFilter | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> ReportQueryResponse:
+        """Aggregate reports of one type, grouped by fields of their data.
+
+        Results come
+        from exported analytics data, which lags by about 75 minutes, so recently
+        submitted reports may not be included yet. Tasks with no matching report do not
+        appear, and with count_distinct a task can be counted in more than one group. A
+        query that runs for more than 10 seconds returns 422 with code query_timeout.
+        Requires tasks:read on the whole project.
+
+        Args:
+          aggregate: The value computed for each group.
+
+          group_by: Fields of the report data to group by, such as data.symptom. Enums, numbers,
+              booleans and strings of at most 255 characters can be grouped by. A report
+              without a field groups under null.
+
+          occurred_after: Include reports that occurred at or after this time.
+
+          occurred_before: Include reports that occurred before this time. At most 30 days after
+              occurred_after.
+
+          type: Report type to query.
+
+          filters: Exact matches on fields of the report data, keyed by field, such as
+              {"data.site":"booking.com"}. Reports without the field do not match.
+
+          limit: Maximum number of groups to return, largest value first.
+
+          schema_version: Schema version to query. Fields are checked against this version's schema and
+              only reports submitted with it are included. Defaults to the type's latest
+              version.
+
+          task_filter: Only include reports whose task matches every filter given.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        return self._post(
+            "/reports/query",
+            body=maybe_transform(
+                {
+                    "aggregate": aggregate,
+                    "group_by": group_by,
+                    "occurred_after": occurred_after,
+                    "occurred_before": occurred_before,
+                    "type": type,
+                    "filters": filters,
+                    "limit": limit,
+                    "schema_version": schema_version,
+                    "task_filter": task_filter,
+                },
+                report_query_params.ReportQueryParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
+            ),
+            cast_to=ReportQueryResponse,
+        )
+
 
 class AsyncReportsResource(AsyncAPIResource):
     """Discover report types and submit typed reports against tasks."""
@@ -396,6 +487,96 @@ class AsyncReportsResource(AsyncAPIResource):
             model=Report,
         )
 
+    async def query(
+        self,
+        *,
+        aggregate: report_query_params.Aggregate,
+        group_by: SequenceNotStr[str],
+        occurred_after: Union[str, datetime],
+        occurred_before: Union[str, datetime],
+        type: str,
+        filters: Dict[str, Union[str, float, bool]] | Omit = omit,
+        limit: int | Omit = omit,
+        schema_version: int | Omit = omit,
+        task_filter: report_query_params.TaskFilter | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> ReportQueryResponse:
+        """Aggregate reports of one type, grouped by fields of their data.
+
+        Results come
+        from exported analytics data, which lags by about 75 minutes, so recently
+        submitted reports may not be included yet. Tasks with no matching report do not
+        appear, and with count_distinct a task can be counted in more than one group. A
+        query that runs for more than 10 seconds returns 422 with code query_timeout.
+        Requires tasks:read on the whole project.
+
+        Args:
+          aggregate: The value computed for each group.
+
+          group_by: Fields of the report data to group by, such as data.symptom. Enums, numbers,
+              booleans and strings of at most 255 characters can be grouped by. A report
+              without a field groups under null.
+
+          occurred_after: Include reports that occurred at or after this time.
+
+          occurred_before: Include reports that occurred before this time. At most 30 days after
+              occurred_after.
+
+          type: Report type to query.
+
+          filters: Exact matches on fields of the report data, keyed by field, such as
+              {"data.site":"booking.com"}. Reports without the field do not match.
+
+          limit: Maximum number of groups to return, largest value first.
+
+          schema_version: Schema version to query. Fields are checked against this version's schema and
+              only reports submitted with it are included. Defaults to the type's latest
+              version.
+
+          task_filter: Only include reports whose task matches every filter given.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        return await self._post(
+            "/reports/query",
+            body=await async_maybe_transform(
+                {
+                    "aggregate": aggregate,
+                    "group_by": group_by,
+                    "occurred_after": occurred_after,
+                    "occurred_before": occurred_before,
+                    "type": type,
+                    "filters": filters,
+                    "limit": limit,
+                    "schema_version": schema_version,
+                    "task_filter": task_filter,
+                },
+                report_query_params.ReportQueryParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
+            ),
+            cast_to=ReportQueryResponse,
+        )
+
 
 class ReportsResourceWithRawResponse:
     def __init__(self, reports: ReportsResource) -> None:
@@ -409,6 +590,9 @@ class ReportsResourceWithRawResponse:
         )
         self.list = to_raw_response_wrapper(
             reports.list,
+        )
+        self.query = to_raw_response_wrapper(
+            reports.query,
         )
 
 
@@ -425,6 +609,9 @@ class AsyncReportsResourceWithRawResponse:
         self.list = async_to_raw_response_wrapper(
             reports.list,
         )
+        self.query = async_to_raw_response_wrapper(
+            reports.query,
+        )
 
 
 class ReportsResourceWithStreamingResponse:
@@ -440,6 +627,9 @@ class ReportsResourceWithStreamingResponse:
         self.list = to_streamed_response_wrapper(
             reports.list,
         )
+        self.query = to_streamed_response_wrapper(
+            reports.query,
+        )
 
 
 class AsyncReportsResourceWithStreamingResponse:
@@ -454,4 +644,7 @@ class AsyncReportsResourceWithStreamingResponse:
         )
         self.list = async_to_streamed_response_wrapper(
             reports.list,
+        )
+        self.query = async_to_streamed_response_wrapper(
+            reports.query,
         )

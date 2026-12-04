@@ -12,7 +12,11 @@ __all__ = ["ProcessExecParams"]
 
 class ProcessExecParams(TypedDict, total=False):
     command: Required[str]
-    """Executable or shell command to run."""
+    """Executable to run, as a path or a name on PATH.
+
+    Not run through a shell; for shell syntax, use /bin/sh with ["-c", "<script>"]
+    in args.
+    """
 
     args: SequenceNotStr[str]
     """Command arguments."""
