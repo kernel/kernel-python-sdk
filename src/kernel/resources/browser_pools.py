@@ -167,7 +167,7 @@ class BrowserPoolsResource(SyncAPIResource):
 
           standby_idle_timeout_seconds: Seconds a browser acquired from this pool waits after its last connection closes
               before entering standby. Defaults to the platform default when omitted. Minimum
-              3, maximum 300. Idle browsers in the pool use the platform default, and a
+              10, maximum 300. Idle browsers in the pool use the platform default, and a
               released browser returns to it. An acquired browser can override the pool's
               value with PATCH /browsers/{id_or_name}.
 
@@ -415,7 +415,7 @@ class BrowserPoolsResource(SyncAPIResource):
               of all pool sizes cannot exceed your limit).
 
           standby_idle_timeout_seconds: If provided, replaces the standby idle timeout for browsers in this pool.
-              Minimum 3, maximum 300. Applies to browsers acquired after the update.
+              Minimum 10, maximum 300. Applies to browsers acquired after the update.
 
           start_replay: If provided, replaces whether replay recording starts automatically for future
               acquired browsers.
@@ -943,7 +943,7 @@ class AsyncBrowserPoolsResource(AsyncAPIResource):
 
           standby_idle_timeout_seconds: Seconds a browser acquired from this pool waits after its last connection closes
               before entering standby. Defaults to the platform default when omitted. Minimum
-              3, maximum 300. Idle browsers in the pool use the platform default, and a
+              10, maximum 300. Idle browsers in the pool use the platform default, and a
               released browser returns to it. An acquired browser can override the pool's
               value with PATCH /browsers/{id_or_name}.
 
@@ -1191,7 +1191,7 @@ class AsyncBrowserPoolsResource(AsyncAPIResource):
               of all pool sizes cannot exceed your limit).
 
           standby_idle_timeout_seconds: If provided, replaces the standby idle timeout for browsers in this pool.
-              Minimum 3, maximum 300. Applies to browsers acquired after the update.
+              Minimum 10, maximum 300. Applies to browsers acquired after the update.
 
           start_replay: If provided, replaces whether replay recording starts automatically for future
               acquired browsers.

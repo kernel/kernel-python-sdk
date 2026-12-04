@@ -9,7 +9,7 @@ import pytest
 
 from kernel import Kernel, AsyncKernel
 from tests.utils import assert_matches_type
-from kernel.types import Report
+from kernel.types import Report, ReportQueryResponse
 from kernel._utils import parse_datetime
 from kernel.pagination import SyncOffsetPagination, AsyncOffsetPagination
 
@@ -171,6 +171,76 @@ class TestReports:
 
         assert cast(Any, response.is_closed) is True
 
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_query(self, client: Kernel) -> None:
+        report = client.reports.query(
+            aggregate={"operation": "count"},
+            group_by=["data.symptom"],
+            occurred_after=parse_datetime("2019-12-27T18:11:19.117Z"),
+            occurred_before=parse_datetime("2019-12-27T18:11:19.117Z"),
+            type="bot_detection.observation",
+        )
+        assert_matches_type(ReportQueryResponse, report, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_query_with_all_params(self, client: Kernel) -> None:
+        report = client.reports.query(
+            aggregate={
+                "operation": "count",
+                "field": "field",
+            },
+            group_by=["data.symptom"],
+            occurred_after=parse_datetime("2019-12-27T18:11:19.117Z"),
+            occurred_before=parse_datetime("2019-12-27T18:11:19.117Z"),
+            type="bot_detection.observation",
+            filters={"foo": "string"},
+            limit=1,
+            schema_version=1,
+            task_filter={
+                "browser_ids": ["x"],
+                "metadata": {"foo": "string"},
+                "started_after": parse_datetime("2019-12-27T18:11:19.117Z"),
+                "started_before": parse_datetime("2019-12-27T18:11:19.117Z"),
+            },
+        )
+        assert_matches_type(ReportQueryResponse, report, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_query(self, client: Kernel) -> None:
+        response = client.reports.with_raw_response.query(
+            aggregate={"operation": "count"},
+            group_by=["data.symptom"],
+            occurred_after=parse_datetime("2019-12-27T18:11:19.117Z"),
+            occurred_before=parse_datetime("2019-12-27T18:11:19.117Z"),
+            type="bot_detection.observation",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        report = response.parse()
+        assert_matches_type(ReportQueryResponse, report, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_query(self, client: Kernel) -> None:
+        with client.reports.with_streaming_response.query(
+            aggregate={"operation": "count"},
+            group_by=["data.symptom"],
+            occurred_after=parse_datetime("2019-12-27T18:11:19.117Z"),
+            occurred_before=parse_datetime("2019-12-27T18:11:19.117Z"),
+            type="bot_detection.observation",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            report = response.parse()
+            assert_matches_type(ReportQueryResponse, report, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
 
 class TestAsyncReports:
     parametrize = pytest.mark.parametrize(
@@ -326,5 +396,75 @@ class TestAsyncReports:
 
             report = await response.parse()
             assert_matches_type(AsyncOffsetPagination[Report], report, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_query(self, async_client: AsyncKernel) -> None:
+        report = await async_client.reports.query(
+            aggregate={"operation": "count"},
+            group_by=["data.symptom"],
+            occurred_after=parse_datetime("2019-12-27T18:11:19.117Z"),
+            occurred_before=parse_datetime("2019-12-27T18:11:19.117Z"),
+            type="bot_detection.observation",
+        )
+        assert_matches_type(ReportQueryResponse, report, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_query_with_all_params(self, async_client: AsyncKernel) -> None:
+        report = await async_client.reports.query(
+            aggregate={
+                "operation": "count",
+                "field": "field",
+            },
+            group_by=["data.symptom"],
+            occurred_after=parse_datetime("2019-12-27T18:11:19.117Z"),
+            occurred_before=parse_datetime("2019-12-27T18:11:19.117Z"),
+            type="bot_detection.observation",
+            filters={"foo": "string"},
+            limit=1,
+            schema_version=1,
+            task_filter={
+                "browser_ids": ["x"],
+                "metadata": {"foo": "string"},
+                "started_after": parse_datetime("2019-12-27T18:11:19.117Z"),
+                "started_before": parse_datetime("2019-12-27T18:11:19.117Z"),
+            },
+        )
+        assert_matches_type(ReportQueryResponse, report, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_query(self, async_client: AsyncKernel) -> None:
+        response = await async_client.reports.with_raw_response.query(
+            aggregate={"operation": "count"},
+            group_by=["data.symptom"],
+            occurred_after=parse_datetime("2019-12-27T18:11:19.117Z"),
+            occurred_before=parse_datetime("2019-12-27T18:11:19.117Z"),
+            type="bot_detection.observation",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        report = await response.parse()
+        assert_matches_type(ReportQueryResponse, report, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_query(self, async_client: AsyncKernel) -> None:
+        async with async_client.reports.with_streaming_response.query(
+            aggregate={"operation": "count"},
+            group_by=["data.symptom"],
+            occurred_after=parse_datetime("2019-12-27T18:11:19.117Z"),
+            occurred_before=parse_datetime("2019-12-27T18:11:19.117Z"),
+            type="bot_detection.observation",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            report = await response.parse()
+            assert_matches_type(ReportQueryResponse, report, path=["response"])
 
         assert cast(Any, response.is_closed) is True

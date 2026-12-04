@@ -8,6 +8,14 @@ __all__ = ["ProjectLimits"]
 
 
 class ProjectLimits(BaseModel):
+    concurrent_sessions_used: int
+    """
+    Current concurrent browsers in this project, counting active on-demand sessions
+    and browser pool reservations. Compare against `max_concurrent_sessions`, or the
+    organization's `default_project_max_concurrent_sessions` when this project has
+    no override.
+    """
+
     max_concurrent_invocations: Optional[int] = None
     """Maximum concurrent app invocations for this project.
 

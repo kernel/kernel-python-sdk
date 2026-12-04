@@ -131,7 +131,7 @@ class BrowserPoolCreateParams(TypedDict, total=False):
     """
     Seconds a browser acquired from this pool waits after its last connection closes
     before entering standby. Defaults to the platform default when omitted. Minimum
-    3, maximum 300. Idle browsers in the pool use the platform default, and a
+    10, maximum 300. Idle browsers in the pool use the platform default, and a
     released browser returns to it. An acquired browser can override the pool's
     value with PATCH /browsers/{id_or_name}.
     """

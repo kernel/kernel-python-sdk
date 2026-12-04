@@ -95,7 +95,7 @@ class BrowserUpdateParams(TypedDict, total=False):
     standby_idle_timeout_seconds: int
     """
     Seconds the browser waits after its last connection closes before entering
-    standby. Omit to leave unchanged. Minimum allowed is 3 seconds. Maximum allowed
+    standby. Omit to leave unchanged. Minimum allowed is 10 seconds. Maximum allowed
     is 300 seconds. Not supported on GPU browsers or macOS browsers. A browser
     acquired from a browser pool returns to the platform default when released.
     """

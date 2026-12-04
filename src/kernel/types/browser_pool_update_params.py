@@ -157,7 +157,7 @@ class BrowserPoolUpdateParams(TypedDict, total=False):
     standby_idle_timeout_seconds: int
     """If provided, replaces the standby idle timeout for browsers in this pool.
 
-    Minimum 3, maximum 300. Applies to browsers acquired after the update.
+    Minimum 10, maximum 300. Applies to browsers acquired after the update.
     """
 
     start_replay: bool
