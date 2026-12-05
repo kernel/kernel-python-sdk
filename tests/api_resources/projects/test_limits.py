@@ -72,6 +72,7 @@ class TestLimits:
     def test_method_update_with_all_params(self, client: Kernel) -> None:
         limit = client.projects.limits.update(
             id_or_name="id_or_name",
+            max_browser_creates_per_minute=0,
             max_concurrent_invocations=0,
             max_concurrent_sessions=0,
             max_pooled_sessions=0,
@@ -173,6 +174,7 @@ class TestAsyncLimits:
     async def test_method_update_with_all_params(self, async_client: AsyncKernel) -> None:
         limit = await async_client.projects.limits.update(
             id_or_name="id_or_name",
+            max_browser_creates_per_minute=0,
             max_concurrent_invocations=0,
             max_concurrent_sessions=0,
             max_pooled_sessions=0,

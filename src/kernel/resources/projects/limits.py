@@ -84,6 +84,7 @@ class LimitsResource(SyncAPIResource):
         self,
         id_or_name: str,
         *,
+        max_browser_creates_per_minute: Optional[int] | Omit = omit,
         max_concurrent_invocations: Optional[int] | Omit = omit,
         max_concurrent_sessions: Optional[int] | Omit = omit,
         max_pooled_sessions: Optional[int] | Omit = omit,
@@ -102,6 +103,9 @@ class LimitsResource(SyncAPIResource):
         leave it unchanged.
 
         Args:
+          max_browser_creates_per_minute: Maximum browser creations (`browsers.create()`) per minute for this project. Set
+              to 0 to remove the cap; omit to leave unchanged.
+
           max_concurrent_invocations: Maximum concurrent app invocations for this project. Set to 0 to remove the cap;
               omit to leave unchanged.
 
@@ -128,6 +132,7 @@ class LimitsResource(SyncAPIResource):
             path_template("/org/projects/{id_or_name}/limits", id_or_name=id_or_name),
             body=maybe_transform(
                 {
+                    "max_browser_creates_per_minute": max_browser_creates_per_minute,
                     "max_concurrent_invocations": max_concurrent_invocations,
                     "max_concurrent_sessions": max_concurrent_sessions,
                     "max_pooled_sessions": max_pooled_sessions,
@@ -206,6 +211,7 @@ class AsyncLimitsResource(AsyncAPIResource):
         self,
         id_or_name: str,
         *,
+        max_browser_creates_per_minute: Optional[int] | Omit = omit,
         max_concurrent_invocations: Optional[int] | Omit = omit,
         max_concurrent_sessions: Optional[int] | Omit = omit,
         max_pooled_sessions: Optional[int] | Omit = omit,
@@ -224,6 +230,9 @@ class AsyncLimitsResource(AsyncAPIResource):
         leave it unchanged.
 
         Args:
+          max_browser_creates_per_minute: Maximum browser creations (`browsers.create()`) per minute for this project. Set
+              to 0 to remove the cap; omit to leave unchanged.
+
           max_concurrent_invocations: Maximum concurrent app invocations for this project. Set to 0 to remove the cap;
               omit to leave unchanged.
 
@@ -250,6 +259,7 @@ class AsyncLimitsResource(AsyncAPIResource):
             path_template("/org/projects/{id_or_name}/limits", id_or_name=id_or_name),
             body=await async_maybe_transform(
                 {
+                    "max_browser_creates_per_minute": max_browser_creates_per_minute,
                     "max_concurrent_invocations": max_concurrent_invocations,
                     "max_concurrent_sessions": max_concurrent_sessions,
                     "max_pooled_sessions": max_pooled_sessions,
