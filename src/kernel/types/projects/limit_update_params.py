@@ -9,6 +9,12 @@ __all__ = ["LimitUpdateParams"]
 
 
 class LimitUpdateParams(TypedDict, total=False):
+    max_browser_creates_per_minute: Optional[int]
+    """Maximum browser creations (`browsers.create()`) per minute for this project.
+
+    Set to 0 to remove the cap; omit to leave unchanged.
+    """
+
     max_concurrent_invocations: Optional[int]
     """Maximum concurrent app invocations for this project.
 

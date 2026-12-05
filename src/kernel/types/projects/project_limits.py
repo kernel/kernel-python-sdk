@@ -16,6 +16,12 @@ class ProjectLimits(BaseModel):
     no override.
     """
 
+    max_browser_creates_per_minute: Optional[int] = None
+    """Maximum browser creations (`browsers.create()`) per minute for this project.
+
+    Null means no project-level cap (subject to organization-level rate limits).
+    """
+
     max_concurrent_invocations: Optional[int] = None
     """Maximum concurrent app invocations for this project.
 
