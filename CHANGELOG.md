@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.161.0](https://github.com/kernel/kernel-python-sdk/compare/v0.160.0...v0.161.0) (2026-12-05)
+
+
+### Features
+
+* Add per-project browser create rate limits ([4a19a41](https://github.com/kernel/kernel-python-sdk/commit/4a19a41d05057da954c3582352dee454b8829a3d))
+
 ## [0.160.0](https://github.com/kernel/kernel-python-sdk/compare/v0.159.0...v0.160.0) (2026-12-04)
 
 
