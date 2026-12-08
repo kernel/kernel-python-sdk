@@ -5,9 +5,11 @@ from __future__ import annotations
 from .auth_context import AuthContext as AuthContext
 from .managed_auth import ManagedAuth as ManagedAuth
 from .login_response import LoginResponse as LoginResponse
+from .managed_auth_phase import ManagedAuthPhase as ManagedAuthPhase
 from .connection_list_params import ConnectionListParams as ConnectionListParams
 from .submit_fields_response import SubmitFieldsResponse as SubmitFieldsResponse
 from .connection_login_params import ConnectionLoginParams as ConnectionLoginParams
+from .managed_auth_error_code import ManagedAuthErrorCode as ManagedAuthErrorCode
 from .connection_create_params import ConnectionCreateParams as ConnectionCreateParams
 from .connection_submit_params import ConnectionSubmitParams as ConnectionSubmitParams
 from .connection_update_params import ConnectionUpdateParams as ConnectionUpdateParams
@@ -17,5 +19,8 @@ from .managed_auth_browser_config import ManagedAuthBrowserConfig as ManagedAuth
 from .managed_auth_timeline_event import ManagedAuthTimelineEvent as ManagedAuthTimelineEvent
 from .managed_auth_browser_location import ManagedAuthBrowserLocation as ManagedAuthBrowserLocation
 from .auth_context_workload_identity import AuthContextWorkloadIdentity as AuthContextWorkloadIdentity
+from .managed_auth_health_check_result import ManagedAuthHealthCheckResult as ManagedAuthHealthCheckResult
 from .managed_auth_browser_config_param import ManagedAuthBrowserConfigParam as ManagedAuthBrowserConfigParam
+from .managed_auth_health_check_summary import ManagedAuthHealthCheckSummary as ManagedAuthHealthCheckSummary
+from .managed_auth_health_check_evidence import ManagedAuthHealthCheckEvidence as ManagedAuthHealthCheckEvidence
 from .managed_auth_browser_location_param import ManagedAuthBrowserLocationParam as ManagedAuthBrowserLocationParam

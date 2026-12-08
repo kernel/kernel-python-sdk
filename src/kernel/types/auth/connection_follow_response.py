@@ -6,6 +6,7 @@ from typing_extensions import Literal, Annotated, TypeAlias
 
 from ..._utils import PropertyInfo
 from ..._models import BaseModel
+from .managed_auth_phase import ManagedAuthPhase
 from ..shared.error_event import ErrorEvent
 from ..shared.heartbeat_event import HeartbeatEvent
 
@@ -219,10 +220,19 @@ class ManagedAuthStateEvent(BaseModel):
     """
 
     error_code: Optional[str] = None
-    """Machine-readable error code (present when flow_status=FAILED)."""
+    """
+    Machine-readable error code from ManagedAuthErrorCode (present when
+    flow_status=FAILED or EXPIRED).
+    """
+
+    error_detail: Optional[str] = None
+    """Scrubbed 1-sentence UI-blocker reason to help write login instructions.
+
+    Omitted for BAA and ZDR organizations.
+    """
 
     error_message: Optional[str] = None
-    """Error message (present when flow_status=FAILED)."""
+    """Error message (present when flow_status=FAILED or EXPIRED)."""
 
     external_action_message: Optional[str] = None
     """
@@ -258,11 +268,20 @@ class ManagedAuthStateEvent(BaseModel):
     with AWAITING_EXTERNAL_ACTION as fallback actions).
     """
 
+    page_url: Optional[str] = None
+    """
+    Stripped page URL where the failed attempt stopped (query and fragment removed;
+    host-only for BAA and ZDR organizations).
+    """
+
     pending_sso_buttons: Optional[List[ManagedAuthStateEventPendingSSOButton]] = None
     """
     SSO buttons available (present when flow_step=AWAITING_INPUT; may also be
     present with AWAITING_EXTERNAL_ACTION as fallback actions).
     """
+
+    phase: Optional[ManagedAuthPhase] = None
+    """Phase of a managed auth attempt where it stopped."""
 
     post_login_url: Optional[str] = None
     """URL where the browser landed after successful login."""
