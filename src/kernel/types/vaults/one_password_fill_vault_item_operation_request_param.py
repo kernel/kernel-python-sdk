@@ -10,7 +10,7 @@ __all__ = ["OnePasswordFillVaultItemOperationRequestParam"]
 class OnePasswordFillVaultItemOperationRequestParam(TypedDict, total=False):
     """Fill and submit an approved 1Password login in the selected browser page.
 
-    The 1Password extension decides whether the approved login matches the page and refuses pages that don't. Supply entry_id when several entries are approved and the page origin does not identify exactly one of them, and target_id when more than one open page has page_url. The extension selects fields; callers cannot supply selectors or secret values. Submission does not confirm website authentication.
+    The 1Password extension decides whether the approved login matches the page and refuses pages that don't. Supply entry_id when several entries are approved and the page origin does not identify exactly one of them, and target_id when more than one open page has page_url. The extension selects fields; callers cannot supply selectors or secret values. Submission does not confirm website authentication. Returns 409 network_telemetry_enabled without filling while the browser captures network telemetry; turn it off with PATCH /browsers/{id_or_name}, then retry.
     """
 
     browser_id: Required[str]
