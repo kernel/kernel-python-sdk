@@ -35,6 +35,7 @@ class TestBrowserPools:
         browser_pool = client.browser_pools.create(
             size=10,
             captcha_solver={"enabled": True},
+            challenge_handling={"enabled": True},
             chrome_policy={"foo": "bar"},
             extensions=[
                 {
@@ -195,6 +196,7 @@ class TestBrowserPools:
         browser_pool = client.browser_pools.update(
             id_or_name="id_or_name",
             captcha_solver={"enabled": True},
+            challenge_handling={"enabled": True},
             chrome_policy={"foo": "bar"},
             discard_all_idle=False,
             expected_network={
@@ -621,6 +623,7 @@ class TestAsyncBrowserPools:
         browser_pool = await async_client.browser_pools.create(
             size=10,
             captcha_solver={"enabled": True},
+            challenge_handling={"enabled": True},
             chrome_policy={"foo": "bar"},
             extensions=[
                 {
@@ -781,6 +784,7 @@ class TestAsyncBrowserPools:
         browser_pool = await async_client.browser_pools.update(
             id_or_name="id_or_name",
             captcha_solver={"enabled": True},
+            challenge_handling={"enabled": True},
             chrome_policy={"foo": "bar"},
             discard_all_idle=False,
             expected_network={

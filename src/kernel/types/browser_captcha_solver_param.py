@@ -8,7 +8,10 @@ __all__ = ["BrowserCaptchaSolverParam"]
 
 
 class BrowserCaptchaSolverParam(TypedDict, total=False):
-    """Automatic CAPTCHA solving configuration."""
+    """Automatic CAPTCHA solving configuration.
+
+    Deprecated alias of BrowserChallengeHandling.
+    """
 
     enabled: Required[bool]
     """Whether the browser automatically solves CAPTCHAs."""

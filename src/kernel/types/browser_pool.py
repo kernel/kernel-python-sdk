@@ -11,6 +11,7 @@ from .browser_captcha_solver import BrowserCaptchaSolver
 from .browser_network_config import BrowserNetworkConfig
 from .shared.browser_viewport import BrowserViewport
 from .shared.browser_extension import BrowserExtension
+from .browser_challenge_handling import BrowserChallengeHandling
 from .browsers.browser_telemetry_config import BrowserTelemetryConfig
 
 __all__ = ["BrowserPool", "BrowserPoolConfig", "BrowserPoolConfigProfile"]
@@ -46,7 +47,10 @@ class BrowserPoolConfig(BaseModel):
     """
 
     captcha_solver: Optional[BrowserCaptchaSolver] = None
-    """Automatic CAPTCHA solving configuration."""
+    """Deprecated alias of challenge_handling. Always reports the same value."""
+
+    challenge_handling: Optional[BrowserChallengeHandling] = None
+    """Automatic challenge handling configuration, including CAPTCHA solving."""
 
     chrome_policy: Optional[Dict[str, object]] = None
     """Custom Chrome enterprise policy overrides applied to all browsers in this pool.
@@ -136,10 +140,10 @@ class BrowserPoolConfig(BaseModel):
 
     stealth: Optional[bool] = None
     """
-    Whether browsers in this pool use stealth mode, which is CAPTCHA solving with
+    Whether browsers in this pool use stealth mode, which is challenge handling with
     Kernel's default stealth proxy unless a proxy is set. A pool with only
-    captcha_solver enabled reports false. Deprecated in favor of captcha_solver and
-    proxy.
+    challenge_handling enabled reports false. Deprecated in favor of
+    challenge_handling and proxy.
     """
 
     telemetry: Optional[BrowserTelemetryConfig] = None

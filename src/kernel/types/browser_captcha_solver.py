@@ -6,7 +6,10 @@ __all__ = ["BrowserCaptchaSolver"]
 
 
 class BrowserCaptchaSolver(BaseModel):
-    """Automatic CAPTCHA solving configuration."""
+    """Automatic CAPTCHA solving configuration.
+
+    Deprecated alias of BrowserChallengeHandling.
+    """
 
     enabled: bool
     """Whether the browser automatically solves CAPTCHAs."""

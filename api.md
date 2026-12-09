@@ -120,6 +120,7 @@ from kernel.types import (
     BrowserAllowlistState,
     BrowserBandwidth,
     BrowserCaptchaSolver,
+    BrowserChallengeHandling,
     BrowserCost,
     BrowserFingerprint,
     BrowserLocation,

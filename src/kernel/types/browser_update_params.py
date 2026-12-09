@@ -35,10 +35,16 @@ class BrowserUpdateParams(TypedDict, total=False):
     """
 
     captcha_solver_enabled: bool
+    """Deprecated alias of challenge_handling_enabled.
+
+    Cannot be combined with a different challenge_handling_enabled value.
     """
-    Enable or disable the browser's CAPTCHA solver immediately, without restarting
-    the browser or interrupting the current page. Omit to leave the solver
-    unchanged. Only available for browsers created with the CAPTCHA solver, and for
+
+    challenge_handling_enabled: bool
+    """
+    Enable or disable the browser's challenge handling immediately, without
+    restarting the browser or interrupting the current page. Omit to leave it
+    unchanged. Only available for browsers created with challenge handling, and for
     macOS browsers.
     """
 
@@ -78,11 +84,12 @@ class BrowserUpdateParams(TypedDict, total=False):
     proxy: BrowserProxyConfigParam
     """Proxy configuration to apply.
 
-    Omit to leave the current configuration unchanged. Cannot be combined with
-    proxy_id or disable_default_proxy. Set mode to direct to switch to direct
-    egress. Set mode to default to use Kernel's default stealth proxy for a browser
-    with CAPTCHA solving enabled, or direct egress otherwise. Updating proxy does
-    not change CAPTCHA solver behavior.
+    Provide exactly one of mode, id, or name. Omit to leave the current
+    configuration unchanged. Cannot be combined with proxy_id or
+    disable_default_proxy. Set mode to direct to switch to direct egress. Set mode
+    to auto to use Kernel's default stealth proxy for a browser with challenge
+    handling enabled, or direct egress otherwise. Updating proxy does not change
+    challenge handling behavior.
     """
 
     proxy_id: Optional[str]

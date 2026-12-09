@@ -42,6 +42,7 @@ class TestConnections:
             auto_reauth=True,
             browser={
                 "captcha_solver": {"enabled": True},
+                "challenge_handling": {"enabled": True},
                 "location": {"locale": "sv-SE"},
                 "proxy": {
                     "id": "x",
@@ -213,6 +214,7 @@ class TestConnections:
             auto_reauth=True,
             browser={
                 "captcha_solver": {"enabled": True},
+                "challenge_handling": {"enabled": True},
                 "location": {"locale": "sv-SE"},
                 "proxy": {
                     "id": "x",
@@ -469,6 +471,7 @@ class TestConnections:
             id="id",
             browser={
                 "captcha_solver": {"enabled": True},
+                "challenge_handling": {"enabled": True},
                 "location": {"locale": "sv-SE"},
                 "proxy": {
                     "id": "x",
@@ -719,6 +722,7 @@ class TestAsyncConnections:
             auto_reauth=True,
             browser={
                 "captcha_solver": {"enabled": True},
+                "challenge_handling": {"enabled": True},
                 "location": {"locale": "sv-SE"},
                 "proxy": {
                     "id": "x",
@@ -890,6 +894,7 @@ class TestAsyncConnections:
             auto_reauth=True,
             browser={
                 "captcha_solver": {"enabled": True},
+                "challenge_handling": {"enabled": True},
                 "location": {"locale": "sv-SE"},
                 "proxy": {
                     "id": "x",
@@ -1146,6 +1151,7 @@ class TestAsyncConnections:
             id="id",
             browser={
                 "captcha_solver": {"enabled": True},
+                "challenge_handling": {"enabled": True},
                 "location": {"locale": "sv-SE"},
                 "proxy": {
                     "id": "x",
