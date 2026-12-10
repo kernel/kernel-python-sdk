@@ -5,7 +5,9 @@ from datetime import datetime
 from typing_extensions import Literal
 
 from ..._models import BaseModel
+from .managed_auth_phase import ManagedAuthPhase
 from .managed_auth_browser_config import ManagedAuthBrowserConfig
+from .managed_auth_health_check_summary import ManagedAuthHealthCheckSummary
 from ..browsers.browser_telemetry_categories_config import BrowserTelemetryCategoriesConfig
 
 __all__ = [
@@ -494,10 +496,19 @@ class ManagedAuth(BaseModel):
     """
 
     error_code: Optional[str] = None
-    """Machine-readable error code (present when flow_status=failed)"""
+    """
+    Machine-readable error code from ManagedAuthErrorCode (present when
+    flow_status=FAILED or EXPIRED)
+    """
+
+    error_detail: Optional[str] = None
+    """Scrubbed 1-sentence UI-blocker reason for the latest failed attempt.
+
+    Omitted for BAA and ZDR organizations.
+    """
 
     error_message: Optional[str] = None
-    """Error message (present when flow_status=failed)"""
+    """Error message (present when flow_status=FAILED or EXPIRED)"""
 
     external_action_message: Optional[str] = None
     """
@@ -589,6 +600,9 @@ class ManagedAuth(BaseModel):
     continue to run in parallel.
     """
 
+    last_health_check: Optional[ManagedAuthHealthCheckSummary] = None
+    """Latest recorded health check for an auth connection."""
+
     live_view_url: Optional[str] = None
     """Browser live view URL for debugging (present when flow in progress)"""
 
@@ -601,11 +615,20 @@ class ManagedAuth(BaseModel):
     with awaiting_external_action as fallback actions)
     """
 
+    page_url: Optional[str] = None
+    """
+    Stripped page URL where the latest failed attempt stopped (query and fragment
+    removed; host-only for BAA and ZDR organizations).
+    """
+
     pending_sso_buttons: Optional[List[PendingSSOButton]] = None
     """
     SSO buttons available (present when flow_step=awaiting_input; may also be
     present with awaiting_external_action as fallback actions)
     """
+
+    phase: Optional[ManagedAuthPhase] = None
+    """Phase of a managed auth attempt where it stopped."""
 
     post_login_url: Optional[str] = None
     """URL where the browser landed after successful login"""

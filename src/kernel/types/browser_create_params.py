@@ -19,6 +19,7 @@ from .shared_params.browser_profile import BrowserProfile
 from .browser_location_request_param import BrowserLocationRequestParam
 from .shared_params.browser_viewport import BrowserViewport
 from .shared_params.browser_extension import BrowserExtension
+from .browser_challenge_handling_param import BrowserChallengeHandlingParam
 from .browsers.browser_telemetry_categories_config_param import BrowserTelemetryCategoriesConfigParam
 
 __all__ = [
@@ -41,7 +42,13 @@ class BrowserCreateParams(TypedDict, total=False):
     """
 
     captcha_solver: BrowserCaptchaSolverParam
-    """Automatic CAPTCHA solving.
+    """Deprecated alias of challenge_handling.
+
+    Cannot be combined with a different challenge_handling value.
+    """
+
+    challenge_handling: BrowserChallengeHandlingParam
+    """Automatic challenge handling, including CAPTCHA solving.
 
     Disabled by default. Enabling it does not select a proxy: when proxy is omitted,
     the browser uses direct egress unless stealth=true.
@@ -65,7 +72,7 @@ class BrowserCreateParams(TypedDict, total=False):
     """
     Closed beta: contact Kernel to enable fingerprint overrides for your
     organization. Overrides browser attributes presented to websites for this
-    session. Supports linux and macos and requires captcha_solver.enabled=true,
+    session. Supports linux and macos and requires challenge_handling.enabled=true,
     headless=false, gpu=false, and default memory. Omit to preserve the default
     browser behavior.
     """
@@ -144,11 +151,12 @@ class BrowserCreateParams(TypedDict, total=False):
     proxy: BrowserProxyConfigParam
     """Proxy configuration for the browser session.
 
-    Cannot be combined with proxy_id. Omit to use direct egress, or Kernel's default
-    stealth proxy when stealth=true. Set mode to direct to force direct egress. Set
-    mode to default to use Kernel's default stealth proxy when
-    captcha_solver.enabled=true, or direct egress otherwise. Select id or name to
-    use that proxy. Proxy selection does not change CAPTCHA solver behavior.
+    Provide exactly one of mode, id, or name. Cannot be combined with proxy_id. Omit
+    to use direct egress, or Kernel's default stealth proxy when stealth=true. Set
+    mode to direct to force direct egress. Set mode to auto to use Kernel's default
+    stealth proxy when challenge_handling.enabled=true, or direct egress otherwise.
+    Select id or name to use that proxy. Proxy selection does not change challenge
+    handling behavior.
     """
 
     proxy_id: str
@@ -187,10 +195,11 @@ class BrowserCreateParams(TypedDict, total=False):
 
     stealth: bool
     """
-    If true, enables the CAPTCHA solver and, when proxy is omitted, uses Kernel's
+    If true, enables challenge handling and, when proxy is omitted, uses Kernel's
     default stealth proxy. Defaults to false. Equivalent to
-    captcha_solver.enabled=true with proxy.mode=default. Cannot be combined with
-    captcha_solver.enabled=false. Deprecated in favor of captcha_solver and proxy.
+    challenge_handling.enabled=true with proxy.mode=auto. Cannot be combined with
+    challenge_handling.enabled=false. Deprecated in favor of challenge_handling and
+    proxy.
     """
 
     tags: TagsParam

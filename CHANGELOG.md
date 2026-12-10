@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.161.0](https://github.com/kernel/kernel-python-sdk/compare/v0.160.0...v0.161.0) (2026-12-09)
+
+
+### Features
+
+* Accept case-insensitive currency in confirm_transaction and clarify Kernel card authorize timing ([f6b5fbd](https://github.com/kernel/kernel-python-sdk/commit/f6b5fbd972127512e818569820d01ff8bff52cbf))
+* Add challenge_handling and proxy.mode auto, keep old names as aliases ([f357cfb](https://github.com/kernel/kernel-python-sdk/commit/f357cfb44736e2f6af115da6770e0bf2a44df175))
+* Add per-project browser create rate limits ([4a19a41](https://github.com/kernel/kernel-python-sdk/commit/4a19a41d05057da954c3582352dee454b8829a3d))
+* Keep network telemetry off on browsers with a 1Password vault ([cd9eaa8](https://github.com/kernel/kernel-python-sdk/commit/cd9eaa89efc3112abbc17a685a7477520ad2a28a))
+* Open VGS payment windows at authorize for BYO VGS cards ([fb14095](https://github.com/kernel/kernel-python-sdk/commit/fb140950cae85e9f727188df0beeb69454974849))
+* Refuse a pool acquire whose profile storage is unavailable before leasing ([a0ab9ad](https://github.com/kernel/kernel-python-sdk/commit/a0ab9ad985bcb33b04c46b8d97e3efcc4c045fdd))
+* Reject OTLP destination endpoints that carry a username or password ([8bb9a8e](https://github.com/kernel/kernel-python-sdk/commit/8bb9a8ea301662efd9807c19e0bc1f34b98e1b09))
+* Surface accurate managed auth error codes, failure details, and health check results ([91d5a2f](https://github.com/kernel/kernel-python-sdk/commit/91d5a2f47ecfe59a8b67d914ae7b4a38adc59654))
+
 ## [0.160.0](https://github.com/kernel/kernel-python-sdk/compare/v0.159.0...v0.160.0) (2026-12-04)
 
 

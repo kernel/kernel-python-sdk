@@ -675,7 +675,8 @@ class ItemsResource(SyncAPIResource):
         Args:
           amount: Actual transaction amount in minor units, no greater than the approved limit.
 
-          currency: Must match the approved purchase currency.
+          currency: Must match the approved purchase currency (case-insensitive ISO 4217 code,
+              normalized to uppercase).
 
           occurred_at: Time the merchant outcome was observed.
 
@@ -2920,7 +2921,8 @@ class AsyncItemsResource(AsyncAPIResource):
         Args:
           amount: Actual transaction amount in minor units, no greater than the approved limit.
 
-          currency: Must match the approved purchase currency.
+          currency: Must match the approved purchase currency (case-insensitive ISO 4217 code,
+              normalized to uppercase).
 
           occurred_at: Time the merchant outcome was observed.
 

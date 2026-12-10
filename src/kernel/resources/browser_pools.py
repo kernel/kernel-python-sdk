@@ -38,6 +38,7 @@ from ..types.browser_pool_acquire_response import BrowserPoolAcquireResponse
 from ..types.shared_params.browser_profile import BrowserProfile
 from ..types.shared_params.browser_viewport import BrowserViewport
 from ..types.shared_params.browser_extension import BrowserExtension
+from ..types.browser_challenge_handling_param import BrowserChallengeHandlingParam
 
 __all__ = ["BrowserPoolsResource", "AsyncBrowserPoolsResource"]
 
@@ -69,6 +70,7 @@ class BrowserPoolsResource(SyncAPIResource):
         *,
         size: int,
         captcha_solver: BrowserCaptchaSolverParam | Omit = omit,
+        challenge_handling: BrowserChallengeHandlingParam | Omit = omit,
         chrome_policy: Dict[str, object] | Omit = omit,
         extensions: Iterable[BrowserExtension] | Omit = omit,
         fill_rate_per_minute: int | Omit = omit,
@@ -109,10 +111,13 @@ class BrowserPoolsResource(SyncAPIResource):
               your organization's pooled sessions limit (the sum of all pool sizes cannot
               exceed your limit).
 
-          captcha_solver: Automatic CAPTCHA solving for browsers in this pool. Disabled by default.
-              Enabling it does not select a proxy: when proxy and proxy_id are omitted,
-              browsers use direct egress unless stealth=true. Set proxy.mode=default for
-              Kernel's default stealth proxy.
+          captcha_solver: Deprecated alias of challenge_handling. Cannot be combined with a different
+              challenge_handling value.
+
+          challenge_handling: Automatic challenge handling, including CAPTCHA solving, for browsers in this
+              pool. Disabled by default. Enabling it does not select a proxy: when proxy and
+              proxy_id are omitted, browsers use direct egress unless stealth=true. Set
+              proxy.mode=auto for Kernel's default stealth proxy.
 
           chrome_policy: Custom Chrome enterprise policy overrides applied to all browsers in this pool.
               Keys are Chrome enterprise policy names; values must match their expected types.
@@ -146,12 +151,12 @@ class BrowserPoolsResource(SyncAPIResource):
               omitted here. Any save_changes value sent on a pool profile is silently ignored
               rather than rejected.
 
-          proxy: Proxy configuration for browsers in this pool. Cannot be combined with proxy_id.
-              Omit to use direct egress, or Kernel's default stealth proxy when stealth=true.
-              Set mode to direct to force direct egress. Set mode to default to use Kernel's
-              default stealth proxy when captcha_solver.enabled=true, or direct egress
-              otherwise. Select id or name to use that proxy. Proxy selection does not change
-              CAPTCHA solver behavior.
+          proxy: Proxy configuration for browsers in this pool. Provide exactly one of mode, id,
+              or name. Cannot be combined with proxy_id. Omit to use direct egress, or
+              Kernel's default stealth proxy when stealth=true. Set mode to direct to force
+              direct egress. Set mode to auto to use Kernel's default stealth proxy when
+              challenge_handling.enabled=true, or direct egress otherwise. Select id or name
+              to use that proxy. Proxy selection does not change challenge handling behavior.
 
           proxy_id: Optional proxy to associate to browsers in this pool. Must reference a proxy in
               the same project as the pool. Cannot be combined with proxy. Deprecated in favor
@@ -179,9 +184,10 @@ class BrowserPoolsResource(SyncAPIResource):
               previous lease left them on. Accepts any URL Chromium can resolve, including
               chrome:// pages.
 
-          stealth: If true, enables the CAPTCHA solver and, when proxy and proxy_id are omitted,
+          stealth: If true, enables challenge handling and, when proxy and proxy_id are omitted,
               uses Kernel's default stealth proxy. Defaults to false. Cannot be combined with
-              captcha_solver.enabled=false. Deprecated in favor of captcha_solver and proxy.
+              challenge_handling.enabled=false. Deprecated in favor of challenge_handling and
+              proxy.
 
           telemetry: Telemetry configuration applied to browsers warmed into this pool. Set enabled
               to true to start capture using the default set, or provide browser category
@@ -222,6 +228,7 @@ class BrowserPoolsResource(SyncAPIResource):
                 {
                     "size": size,
                     "captcha_solver": captcha_solver,
+                    "challenge_handling": challenge_handling,
                     "chrome_policy": chrome_policy,
                     "extensions": extensions,
                     "fill_rate_per_minute": fill_rate_per_minute,
@@ -293,6 +300,7 @@ class BrowserPoolsResource(SyncAPIResource):
         id_or_name: str,
         *,
         captcha_solver: BrowserCaptchaSolverParam | Omit = omit,
+        challenge_handling: BrowserChallengeHandlingParam | Omit = omit,
         chrome_policy: Dict[str, object] | Omit = omit,
         discard_all_idle: bool | Omit = omit,
         expected_network: BrowserNetworkConfigParam | Omit = omit,
@@ -332,9 +340,12 @@ class BrowserPoolsResource(SyncAPIResource):
         `refresh_on_profile_update`.
 
         Args:
-          captcha_solver: If provided, replaces whether browsers in this pool automatically solve
-              CAPTCHAs. Enabling it on a pool with direct egress keeps direct egress unless
-              proxy, proxy_id, or stealth=true is also set.
+          captcha_solver: Deprecated alias of challenge_handling. Cannot be combined with a different
+              challenge_handling value.
+
+          challenge_handling: If provided, replaces whether browsers in this pool automatically handle
+              challenges such as CAPTCHAs. Enabling it on a pool with direct egress keeps
+              direct egress unless proxy, proxy_id, or stealth=true is also set.
 
           chrome_policy: If provided, replaces the custom Chrome enterprise policy overrides applied to
               all browsers in this pool. Empty object clears any previously-set policy. Keys
@@ -395,11 +406,12 @@ class BrowserPoolsResource(SyncAPIResource):
               omitted here. Any save_changes value sent on a pool profile is silently ignored
               rather than rejected.
 
-          proxy: Proxy configuration to apply to browsers warmed after the update. Omit to leave
-              the current configuration unchanged. Cannot be combined with proxy_id. Set mode
-              to direct to switch to direct egress. Set mode to default to use Kernel's
-              default stealth proxy for a pool with CAPTCHA solving enabled, or direct egress
-              otherwise. Updating proxy does not change CAPTCHA solver behavior.
+          proxy: Proxy configuration to apply to browsers warmed after the update. Provide
+              exactly one of mode, id, or name. Omit to leave the current configuration
+              unchanged. Cannot be combined with proxy_id. Set mode to direct to switch to
+              direct egress. Set mode to auto to use Kernel's default stealth proxy for a pool
+              with challenge handling enabled, or direct egress otherwise. Updating proxy does
+              not change challenge handling behavior.
 
           proxy_id: Empty string clears the previously-selected proxy. Omit this field to leave the
               proxy unchanged. Cannot be combined with proxy. Deprecated in favor of proxy.
@@ -426,8 +438,8 @@ class BrowserPoolsResource(SyncAPIResource):
 
           stealth: If provided, replaces whether browsers launch in stealth mode. stealth=true
               without proxy or proxy_id moves a pool on direct egress to Kernel's default
-              stealth proxy. Cannot be combined with captcha_solver.enabled=false. Deprecated
-              in favor of captcha_solver and proxy.
+              stealth proxy. Cannot be combined with challenge_handling.enabled=false.
+              Deprecated in favor of challenge_handling and proxy.
 
           telemetry: If provided, updates the pool's telemetry configuration. Omit, set to null, or
               set to an empty object ({}) to leave the existing configuration unchanged. Set
@@ -470,6 +482,7 @@ class BrowserPoolsResource(SyncAPIResource):
             body=maybe_transform(
                 {
                     "captcha_solver": captcha_solver,
+                    "challenge_handling": challenge_handling,
                     "chrome_policy": chrome_policy,
                     "discard_all_idle": discard_all_idle,
                     "expected_network": expected_network,
@@ -644,8 +657,9 @@ class BrowserPoolsResource(SyncAPIResource):
 
         Requesting a profile returns 409 with code `profile_storage_unavailable` if the
         profile is stored in the organization's own storage bucket and that storage is
-        paused or Kernel can't reach it, or the object there doesn't start with a
-        profile archive's header or is larger than 4 GiB.
+        paused or was removed (no browser is leased when the unavailable storage is
+        found before one is taken), or Kernel can't reach it, or the object there
+        doesn't start with a profile archive's header or is larger than 4 GiB.
 
         Args:
           acquire_timeout_seconds: Maximum number of seconds to wait for a browser to be available. Defaults to the
@@ -845,6 +859,7 @@ class AsyncBrowserPoolsResource(AsyncAPIResource):
         *,
         size: int,
         captcha_solver: BrowserCaptchaSolverParam | Omit = omit,
+        challenge_handling: BrowserChallengeHandlingParam | Omit = omit,
         chrome_policy: Dict[str, object] | Omit = omit,
         extensions: Iterable[BrowserExtension] | Omit = omit,
         fill_rate_per_minute: int | Omit = omit,
@@ -885,10 +900,13 @@ class AsyncBrowserPoolsResource(AsyncAPIResource):
               your organization's pooled sessions limit (the sum of all pool sizes cannot
               exceed your limit).
 
-          captcha_solver: Automatic CAPTCHA solving for browsers in this pool. Disabled by default.
-              Enabling it does not select a proxy: when proxy and proxy_id are omitted,
-              browsers use direct egress unless stealth=true. Set proxy.mode=default for
-              Kernel's default stealth proxy.
+          captcha_solver: Deprecated alias of challenge_handling. Cannot be combined with a different
+              challenge_handling value.
+
+          challenge_handling: Automatic challenge handling, including CAPTCHA solving, for browsers in this
+              pool. Disabled by default. Enabling it does not select a proxy: when proxy and
+              proxy_id are omitted, browsers use direct egress unless stealth=true. Set
+              proxy.mode=auto for Kernel's default stealth proxy.
 
           chrome_policy: Custom Chrome enterprise policy overrides applied to all browsers in this pool.
               Keys are Chrome enterprise policy names; values must match their expected types.
@@ -922,12 +940,12 @@ class AsyncBrowserPoolsResource(AsyncAPIResource):
               omitted here. Any save_changes value sent on a pool profile is silently ignored
               rather than rejected.
 
-          proxy: Proxy configuration for browsers in this pool. Cannot be combined with proxy_id.
-              Omit to use direct egress, or Kernel's default stealth proxy when stealth=true.
-              Set mode to direct to force direct egress. Set mode to default to use Kernel's
-              default stealth proxy when captcha_solver.enabled=true, or direct egress
-              otherwise. Select id or name to use that proxy. Proxy selection does not change
-              CAPTCHA solver behavior.
+          proxy: Proxy configuration for browsers in this pool. Provide exactly one of mode, id,
+              or name. Cannot be combined with proxy_id. Omit to use direct egress, or
+              Kernel's default stealth proxy when stealth=true. Set mode to direct to force
+              direct egress. Set mode to auto to use Kernel's default stealth proxy when
+              challenge_handling.enabled=true, or direct egress otherwise. Select id or name
+              to use that proxy. Proxy selection does not change challenge handling behavior.
 
           proxy_id: Optional proxy to associate to browsers in this pool. Must reference a proxy in
               the same project as the pool. Cannot be combined with proxy. Deprecated in favor
@@ -955,9 +973,10 @@ class AsyncBrowserPoolsResource(AsyncAPIResource):
               previous lease left them on. Accepts any URL Chromium can resolve, including
               chrome:// pages.
 
-          stealth: If true, enables the CAPTCHA solver and, when proxy and proxy_id are omitted,
+          stealth: If true, enables challenge handling and, when proxy and proxy_id are omitted,
               uses Kernel's default stealth proxy. Defaults to false. Cannot be combined with
-              captcha_solver.enabled=false. Deprecated in favor of captcha_solver and proxy.
+              challenge_handling.enabled=false. Deprecated in favor of challenge_handling and
+              proxy.
 
           telemetry: Telemetry configuration applied to browsers warmed into this pool. Set enabled
               to true to start capture using the default set, or provide browser category
@@ -998,6 +1017,7 @@ class AsyncBrowserPoolsResource(AsyncAPIResource):
                 {
                     "size": size,
                     "captcha_solver": captcha_solver,
+                    "challenge_handling": challenge_handling,
                     "chrome_policy": chrome_policy,
                     "extensions": extensions,
                     "fill_rate_per_minute": fill_rate_per_minute,
@@ -1069,6 +1089,7 @@ class AsyncBrowserPoolsResource(AsyncAPIResource):
         id_or_name: str,
         *,
         captcha_solver: BrowserCaptchaSolverParam | Omit = omit,
+        challenge_handling: BrowserChallengeHandlingParam | Omit = omit,
         chrome_policy: Dict[str, object] | Omit = omit,
         discard_all_idle: bool | Omit = omit,
         expected_network: BrowserNetworkConfigParam | Omit = omit,
@@ -1108,9 +1129,12 @@ class AsyncBrowserPoolsResource(AsyncAPIResource):
         `refresh_on_profile_update`.
 
         Args:
-          captcha_solver: If provided, replaces whether browsers in this pool automatically solve
-              CAPTCHAs. Enabling it on a pool with direct egress keeps direct egress unless
-              proxy, proxy_id, or stealth=true is also set.
+          captcha_solver: Deprecated alias of challenge_handling. Cannot be combined with a different
+              challenge_handling value.
+
+          challenge_handling: If provided, replaces whether browsers in this pool automatically handle
+              challenges such as CAPTCHAs. Enabling it on a pool with direct egress keeps
+              direct egress unless proxy, proxy_id, or stealth=true is also set.
 
           chrome_policy: If provided, replaces the custom Chrome enterprise policy overrides applied to
               all browsers in this pool. Empty object clears any previously-set policy. Keys
@@ -1171,11 +1195,12 @@ class AsyncBrowserPoolsResource(AsyncAPIResource):
               omitted here. Any save_changes value sent on a pool profile is silently ignored
               rather than rejected.
 
-          proxy: Proxy configuration to apply to browsers warmed after the update. Omit to leave
-              the current configuration unchanged. Cannot be combined with proxy_id. Set mode
-              to direct to switch to direct egress. Set mode to default to use Kernel's
-              default stealth proxy for a pool with CAPTCHA solving enabled, or direct egress
-              otherwise. Updating proxy does not change CAPTCHA solver behavior.
+          proxy: Proxy configuration to apply to browsers warmed after the update. Provide
+              exactly one of mode, id, or name. Omit to leave the current configuration
+              unchanged. Cannot be combined with proxy_id. Set mode to direct to switch to
+              direct egress. Set mode to auto to use Kernel's default stealth proxy for a pool
+              with challenge handling enabled, or direct egress otherwise. Updating proxy does
+              not change challenge handling behavior.
 
           proxy_id: Empty string clears the previously-selected proxy. Omit this field to leave the
               proxy unchanged. Cannot be combined with proxy. Deprecated in favor of proxy.
@@ -1202,8 +1227,8 @@ class AsyncBrowserPoolsResource(AsyncAPIResource):
 
           stealth: If provided, replaces whether browsers launch in stealth mode. stealth=true
               without proxy or proxy_id moves a pool on direct egress to Kernel's default
-              stealth proxy. Cannot be combined with captcha_solver.enabled=false. Deprecated
-              in favor of captcha_solver and proxy.
+              stealth proxy. Cannot be combined with challenge_handling.enabled=false.
+              Deprecated in favor of challenge_handling and proxy.
 
           telemetry: If provided, updates the pool's telemetry configuration. Omit, set to null, or
               set to an empty object ({}) to leave the existing configuration unchanged. Set
@@ -1246,6 +1271,7 @@ class AsyncBrowserPoolsResource(AsyncAPIResource):
             body=await async_maybe_transform(
                 {
                     "captcha_solver": captcha_solver,
+                    "challenge_handling": challenge_handling,
                     "chrome_policy": chrome_policy,
                     "discard_all_idle": discard_all_idle,
                     "expected_network": expected_network,
@@ -1420,8 +1446,9 @@ class AsyncBrowserPoolsResource(AsyncAPIResource):
 
         Requesting a profile returns 409 with code `profile_storage_unavailable` if the
         profile is stored in the organization's own storage bucket and that storage is
-        paused or Kernel can't reach it, or the object there doesn't start with a
-        profile archive's header or is larger than 4 GiB.
+        paused or was removed (no browser is leased when the unavailable storage is
+        found before one is taken), or Kernel can't reach it, or the object there
+        doesn't start with a profile archive's header or is larger than 4 GiB.
 
         Args:
           acquire_timeout_seconds: Maximum number of seconds to wait for a browser to be available. Defaults to the

@@ -4,4 +4,4 @@ from typing_extensions import Literal, TypeAlias
 
 __all__ = ["BrowserProxyMode"]
 
-BrowserProxyMode: TypeAlias = Literal["direct", "default"]
+BrowserProxyMode: TypeAlias = Literal["direct", "auto", "default"]

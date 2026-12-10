@@ -41,6 +41,7 @@ class TestBrowsers:
                 "upload_mbps": 50,
             },
             captcha_solver={"enabled": True},
+            challenge_handling={"enabled": True},
             chrome_policy={"foo": "bar"},
             extensions=[
                 {
@@ -229,6 +230,7 @@ class TestBrowsers:
                 "upload_mbps": 50,
             },
             captcha_solver_enabled=True,
+            challenge_handling_enabled=True,
             disable_default_proxy=True,
             location={
                 "locale": "en-US",
@@ -668,6 +670,7 @@ class TestAsyncBrowsers:
                 "upload_mbps": 50,
             },
             captcha_solver={"enabled": True},
+            challenge_handling={"enabled": True},
             chrome_policy={"foo": "bar"},
             extensions=[
                 {
@@ -856,6 +859,7 @@ class TestAsyncBrowsers:
                 "upload_mbps": 50,
             },
             captcha_solver_enabled=True,
+            challenge_handling_enabled=True,
             disable_default_proxy=True,
             location={
                 "locale": "en-US",

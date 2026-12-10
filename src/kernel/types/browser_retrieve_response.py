@@ -20,6 +20,7 @@ from .browser_video_memory import BrowserVideoMemory
 from .browser_captcha_solver import BrowserCaptchaSolver
 from .browser_network_config import BrowserNetworkConfig
 from .shared.browser_viewport import BrowserViewport
+from .browser_challenge_handling import BrowserChallengeHandling
 from .browsers.browser_telemetry_config import BrowserTelemetryConfig
 
 __all__ = ["BrowserRetrieveResponse", "Replay"]
@@ -45,7 +46,7 @@ class Replay(BaseModel):
 
 class BrowserRetrieveResponse(BaseModel):
     captcha_solver: BrowserCaptchaSolver
-    """Automatic CAPTCHA solving configuration."""
+    """Deprecated alias of challenge_handling. Always reports the same value."""
 
     cdp_ws_url: str
     """Websocket URL for Chrome DevTools Protocol connections to the browser session"""
@@ -67,10 +68,10 @@ class BrowserRetrieveResponse(BaseModel):
 
     stealth: bool
     """
-    Whether the browser session has CAPTCHA solving enabled, in which case
-    proxy.mode=default uses Kernel's default stealth proxy. A browser created with
-    only captcha_solver reports true with proxy.mode=direct. Deprecated in favor of
-    captcha_solver and proxy.
+    Whether the browser session has challenge handling enabled, in which case
+    proxy.mode=auto uses Kernel's default stealth proxy. A browser created with only
+    challenge_handling reports true with proxy.mode=direct. Deprecated in favor of
+    challenge_handling and proxy.
     """
 
     timeout_seconds: int
@@ -87,6 +88,9 @@ class BrowserRetrieveResponse(BaseModel):
 
     Only available for non-headless browsers.
     """
+
+    challenge_handling: Optional[BrowserChallengeHandling] = None
+    """Automatic challenge handling configuration, including CAPTCHA solving."""
 
     chrome_policy: Optional[Dict[str, object]] = None
     """

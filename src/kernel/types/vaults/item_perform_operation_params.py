@@ -65,7 +65,10 @@ class ConfirmTransactionVaultItemOperationRequest(TypedDict, total=False):
     """Actual transaction amount in minor units, no greater than the approved limit."""
 
     currency: Required[str]
-    """Must match the approved purchase currency."""
+    """
+    Must match the approved purchase currency (case-insensitive ISO 4217 code,
+    normalized to uppercase).
+    """
 
     occurred_at: Required[Annotated[Union[str, datetime], PropertyInfo(format="iso8601")]]
     """Time the merchant outcome was observed."""

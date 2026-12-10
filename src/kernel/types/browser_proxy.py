@@ -20,10 +20,11 @@ class BrowserProxy(BaseModel):
     mode: Optional[BrowserProxyMode] = None
     """Proxy egress mode.
 
-    direct forces no proxy. default uses Kernel's default stealth proxy for browsers
-    with CAPTCHA solving enabled, including stealth browsers, or direct egress
-    otherwise. default is primarily useful on browser update to restore the browser
-    default after selected-proxy egress.
+    direct forces no proxy. auto uses Kernel's default stealth proxy for browsers
+    with challenge handling enabled, including stealth browsers, or direct egress
+    otherwise. auto is primarily useful on browser update to restore the browser
+    default after selected-proxy egress. default is a deprecated alias of auto: it
+    is still accepted in requests, and responses report auto.
     """
 
     name: Optional[str] = None

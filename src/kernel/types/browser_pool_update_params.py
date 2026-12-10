@@ -10,6 +10,7 @@ from .browser_captcha_solver_param import BrowserCaptchaSolverParam
 from .browser_network_config_param import BrowserNetworkConfigParam
 from .shared_params.browser_viewport import BrowserViewport
 from .shared_params.browser_extension import BrowserExtension
+from .browser_challenge_handling_param import BrowserChallengeHandlingParam
 from .browsers.browser_telemetry_categories_config_param import BrowserTelemetryCategoriesConfigParam
 
 __all__ = [
@@ -25,10 +26,16 @@ __all__ = [
 
 class BrowserPoolUpdateParams(TypedDict, total=False):
     captcha_solver: BrowserCaptchaSolverParam
+    """Deprecated alias of challenge_handling.
+
+    Cannot be combined with a different challenge_handling value.
     """
-    If provided, replaces whether browsers in this pool automatically solve
-    CAPTCHAs. Enabling it on a pool with direct egress keeps direct egress unless
-    proxy, proxy_id, or stealth=true is also set.
+
+    challenge_handling: BrowserChallengeHandlingParam
+    """
+    If provided, replaces whether browsers in this pool automatically handle
+    challenges such as CAPTCHAs. Enabling it on a pool with direct egress keeps
+    direct egress unless proxy, proxy_id, or stealth=true is also set.
     """
 
     chrome_policy: Dict[str, object]
@@ -125,10 +132,11 @@ class BrowserPoolUpdateParams(TypedDict, total=False):
     proxy: BrowserProxyConfigParam
     """Proxy configuration to apply to browsers warmed after the update.
 
-    Omit to leave the current configuration unchanged. Cannot be combined with
-    proxy_id. Set mode to direct to switch to direct egress. Set mode to default to
-    use Kernel's default stealth proxy for a pool with CAPTCHA solving enabled, or
-    direct egress otherwise. Updating proxy does not change CAPTCHA solver behavior.
+    Provide exactly one of mode, id, or name. Omit to leave the current
+    configuration unchanged. Cannot be combined with proxy_id. Set mode to direct to
+    switch to direct egress. Set mode to auto to use Kernel's default stealth proxy
+    for a pool with challenge handling enabled, or direct egress otherwise. Updating
+    proxy does not change challenge handling behavior.
     """
 
     proxy_id: str
@@ -177,8 +185,8 @@ class BrowserPoolUpdateParams(TypedDict, total=False):
     """If provided, replaces whether browsers launch in stealth mode.
 
     stealth=true without proxy or proxy_id moves a pool on direct egress to Kernel's
-    default stealth proxy. Cannot be combined with captcha_solver.enabled=false.
-    Deprecated in favor of captcha_solver and proxy.
+    default stealth proxy. Cannot be combined with challenge_handling.enabled=false.
+    Deprecated in favor of challenge_handling and proxy.
     """
 
     telemetry: Optional[Telemetry]

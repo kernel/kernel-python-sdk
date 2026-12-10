@@ -5,6 +5,9 @@ from datetime import datetime
 from typing_extensions import Literal
 
 from ..._models import BaseModel
+from .managed_auth_phase import ManagedAuthPhase
+from .managed_auth_health_check_result import ManagedAuthHealthCheckResult
+from .managed_auth_health_check_evidence import ManagedAuthHealthCheckEvidence
 
 __all__ = ["ManagedAuthTimelineEvent"]
 
@@ -21,8 +24,10 @@ class ManagedAuthTimelineEvent(BaseModel):
     """Outcome of the event.
 
     For login/reauth events this is the flow status (IN_PROGRESS, SUCCESS, EXPIRED,
-    CANCELED, FAILED). For health_check events it is the observed session state
-    (AUTHENTICATED, NEEDS_AUTH).
+    CANCELED, FAILED). For health_check events this is the connection status after
+    the check (AUTHENTICATED or NEEDS_AUTH); INCONCLUSIVE and transient FAILED
+    checks retain the prior status rather than confirming authentication, so check
+    `result` for the verdict.
     """
 
     timestamp: datetime
@@ -47,10 +52,31 @@ class ManagedAuthTimelineEvent(BaseModel):
     """
 
     error_code: Optional[str] = None
-    """Machine-readable error code. Present when a login/reauth event failed."""
+    """Machine-readable error code from ManagedAuthErrorCode.
+
+    Present when an attempt or health check failed or expired.
+    """
+
+    error_detail: Optional[str] = None
+    """Scrubbed 1-sentence UI-blocker reason. Omitted for BAA and ZDR organizations."""
 
     error_message: Optional[str] = None
-    """Human-readable error message. Present when a login/reauth event failed."""
+    """Human-readable error message.
+
+    Present when a login/reauth event failed or expired.
+    """
+
+    evidence: Optional[ManagedAuthHealthCheckEvidence] = None
+    """Strongest visible session evidence reported by the health-check verifier."""
+
+    page_url: Optional[str] = None
+    """
+    Stripped page URL where the attempt stopped or health check ran (query and
+    fragment removed; host-only for BAA and ZDR organizations).
+    """
+
+    phase: Optional[ManagedAuthPhase] = None
+    """Phase of a managed auth attempt where it stopped."""
 
     previous_status: Optional[Literal["AUTHENTICATED", "NEEDS_AUTH"]] = None
     """The session state observed before this event.
@@ -62,6 +88,12 @@ class ManagedAuthTimelineEvent(BaseModel):
     """
     Replay recording ID for the event's browser session, if session recording was
     enabled.
+    """
+
+    result: Optional[ManagedAuthHealthCheckResult] = None
+    """
+    Verifier outcome for a managed auth health check, separate from connection
+    status changes.
     """
 
     step: Optional[

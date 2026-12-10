@@ -133,6 +133,7 @@ from ...types.shared_params.browser_profile import BrowserProfile
 from ...types.browser_location_request_param import BrowserLocationRequestParam
 from ...types.shared_params.browser_viewport import BrowserViewport
 from ...types.shared_params.browser_extension import BrowserExtension
+from ...types.browser_challenge_handling_param import BrowserChallengeHandlingParam
 from ...types.browser_location_update_request_param import BrowserLocationUpdateRequestParam
 
 __all__ = ["BrowsersResource", "AsyncBrowsersResource"]
@@ -212,6 +213,7 @@ class BrowsersResource(SyncAPIResource):
         *,
         bandwidth: BrowserBandwidthParam | Omit = omit,
         captcha_solver: BrowserCaptchaSolverParam | Omit = omit,
+        challenge_handling: BrowserChallengeHandlingParam | Omit = omit,
         chrome_policy: Dict[str, object] | Omit = omit,
         extensions: Iterable[BrowserExtension] | Omit = omit,
         fingerprint: BrowserFingerprintParam | Omit = omit,
@@ -259,9 +261,12 @@ class BrowsersResource(SyncAPIResource):
               Can be changed later with PATCH /browsers/{id_or_name}. Not supported on macOS
               browsers. The limits are not returned in browser responses.
 
-          captcha_solver: Automatic CAPTCHA solving. Disabled by default. Enabling it does not select a
-              proxy: when proxy is omitted, the browser uses direct egress unless
-              stealth=true.
+          captcha_solver: Deprecated alias of challenge_handling. Cannot be combined with a different
+              challenge_handling value.
+
+          challenge_handling: Automatic challenge handling, including CAPTCHA solving. Disabled by default.
+              Enabling it does not select a proxy: when proxy is omitted, the browser uses
+              direct egress unless stealth=true.
 
           chrome_policy: Custom Chrome enterprise policy overrides applied to this browser session. Keys
               are Chrome enterprise policy names; values must match their expected types.
@@ -272,7 +277,7 @@ class BrowsersResource(SyncAPIResource):
 
           fingerprint: Closed beta: contact Kernel to enable fingerprint overrides for your
               organization. Overrides browser attributes presented to websites for this
-              session. Supports linux and macos and requires captcha_solver.enabled=true,
+              session. Supports linux and macos and requires challenge_handling.enabled=true,
               headless=false, gpu=false, and default memory. Omit to preserve the default
               browser behavior.
 
@@ -317,12 +322,12 @@ class BrowsersResource(SyncAPIResource):
               specified, the matching profile will be loaded into the browser session.
               Profiles must be created beforehand.
 
-          proxy: Proxy configuration for the browser session. Cannot be combined with proxy_id.
-              Omit to use direct egress, or Kernel's default stealth proxy when stealth=true.
-              Set mode to direct to force direct egress. Set mode to default to use Kernel's
-              default stealth proxy when captcha_solver.enabled=true, or direct egress
-              otherwise. Select id or name to use that proxy. Proxy selection does not change
-              CAPTCHA solver behavior.
+          proxy: Proxy configuration for the browser session. Provide exactly one of mode, id, or
+              name. Cannot be combined with proxy_id. Omit to use direct egress, or Kernel's
+              default stealth proxy when stealth=true. Set mode to direct to force direct
+              egress. Set mode to auto to use Kernel's default stealth proxy when
+              challenge_handling.enabled=true, or direct egress otherwise. Select id or name
+              to use that proxy. Proxy selection does not change challenge handling behavior.
 
           proxy_id: Optional proxy to associate to the browser session. Must reference a proxy in
               the same project as the browser session. Deprecated in favor of proxy.
@@ -344,10 +349,11 @@ class BrowsersResource(SyncAPIResource):
               best-effort, so navigation failures do not prevent the session from being
               created.
 
-          stealth: If true, enables the CAPTCHA solver and, when proxy is omitted, uses Kernel's
+          stealth: If true, enables challenge handling and, when proxy is omitted, uses Kernel's
               default stealth proxy. Defaults to false. Equivalent to
-              captcha_solver.enabled=true with proxy.mode=default. Cannot be combined with
-              captcha_solver.enabled=false. Deprecated in favor of captcha_solver and proxy.
+              challenge_handling.enabled=true with proxy.mode=auto. Cannot be combined with
+              challenge_handling.enabled=false. Deprecated in favor of challenge_handling and
+              proxy.
 
           tags: Optional user-defined key-value tags for the browser session, used to find and
               group sessions later. Can be changed later via PATCH /browsers/{id_or_name}. Up
@@ -401,6 +407,7 @@ class BrowsersResource(SyncAPIResource):
                 {
                     "bandwidth": bandwidth,
                     "captcha_solver": captcha_solver,
+                    "challenge_handling": challenge_handling,
                     "chrome_policy": chrome_policy,
                     "extensions": extensions,
                     "fingerprint": fingerprint,
@@ -495,6 +502,7 @@ class BrowsersResource(SyncAPIResource):
         *,
         bandwidth: BrowserBandwidthParam | Omit = omit,
         captcha_solver_enabled: bool | Omit = omit,
+        challenge_handling_enabled: bool | Omit = omit,
         disable_default_proxy: bool | Omit = omit,
         location: BrowserLocationUpdateRequestParam | Omit = omit,
         name: Optional[str] | Omit = omit,
@@ -529,9 +537,12 @@ class BrowsersResource(SyncAPIResource):
               the browser can't apply the change right now; retry later. The limits are not
               returned in browser responses.
 
-          captcha_solver_enabled: Enable or disable the browser's CAPTCHA solver immediately, without restarting
-              the browser or interrupting the current page. Omit to leave the solver
-              unchanged. Only available for browsers created with the CAPTCHA solver, and for
+          captcha_solver_enabled: Deprecated alias of challenge_handling_enabled. Cannot be combined with a
+              different challenge_handling_enabled value.
+
+          challenge_handling_enabled: Enable or disable the browser's challenge handling immediately, without
+              restarting the browser or interrupting the current page. Omit to leave it
+              unchanged. Only available for browsers created with challenge handling, and for
               macOS browsers.
 
           disable_default_proxy: If true, stealth browsers connect directly instead of using the default stealth
@@ -554,11 +565,12 @@ class BrowsersResource(SyncAPIResource):
           profile: Profile to load into the browser session. Only allowed if the session does not
               already have a profile loaded.
 
-          proxy: Proxy configuration to apply. Omit to leave the current configuration unchanged.
-              Cannot be combined with proxy_id or disable_default_proxy. Set mode to direct to
-              switch to direct egress. Set mode to default to use Kernel's default stealth
-              proxy for a browser with CAPTCHA solving enabled, or direct egress otherwise.
-              Updating proxy does not change CAPTCHA solver behavior.
+          proxy: Proxy configuration to apply. Provide exactly one of mode, id, or name. Omit to
+              leave the current configuration unchanged. Cannot be combined with proxy_id or
+              disable_default_proxy. Set mode to direct to switch to direct egress. Set mode
+              to auto to use Kernel's default stealth proxy for a browser with challenge
+              handling enabled, or direct egress otherwise. Updating proxy does not change
+              challenge handling behavior.
 
           proxy_id: ID of the proxy to use. Omit to leave unchanged, set to empty string to remove
               proxy. Deprecated in favor of proxy.
@@ -603,6 +615,7 @@ class BrowsersResource(SyncAPIResource):
                 {
                     "bandwidth": bandwidth,
                     "captcha_solver_enabled": captcha_solver_enabled,
+                    "challenge_handling_enabled": challenge_handling_enabled,
                     "disable_default_proxy": disable_default_proxy,
                     "location": location,
                     "name": name,
@@ -1164,6 +1177,7 @@ class AsyncBrowsersResource(AsyncAPIResource):
         *,
         bandwidth: BrowserBandwidthParam | Omit = omit,
         captcha_solver: BrowserCaptchaSolverParam | Omit = omit,
+        challenge_handling: BrowserChallengeHandlingParam | Omit = omit,
         chrome_policy: Dict[str, object] | Omit = omit,
         extensions: Iterable[BrowserExtension] | Omit = omit,
         fingerprint: BrowserFingerprintParam | Omit = omit,
@@ -1211,9 +1225,12 @@ class AsyncBrowsersResource(AsyncAPIResource):
               Can be changed later with PATCH /browsers/{id_or_name}. Not supported on macOS
               browsers. The limits are not returned in browser responses.
 
-          captcha_solver: Automatic CAPTCHA solving. Disabled by default. Enabling it does not select a
-              proxy: when proxy is omitted, the browser uses direct egress unless
-              stealth=true.
+          captcha_solver: Deprecated alias of challenge_handling. Cannot be combined with a different
+              challenge_handling value.
+
+          challenge_handling: Automatic challenge handling, including CAPTCHA solving. Disabled by default.
+              Enabling it does not select a proxy: when proxy is omitted, the browser uses
+              direct egress unless stealth=true.
 
           chrome_policy: Custom Chrome enterprise policy overrides applied to this browser session. Keys
               are Chrome enterprise policy names; values must match their expected types.
@@ -1224,7 +1241,7 @@ class AsyncBrowsersResource(AsyncAPIResource):
 
           fingerprint: Closed beta: contact Kernel to enable fingerprint overrides for your
               organization. Overrides browser attributes presented to websites for this
-              session. Supports linux and macos and requires captcha_solver.enabled=true,
+              session. Supports linux and macos and requires challenge_handling.enabled=true,
               headless=false, gpu=false, and default memory. Omit to preserve the default
               browser behavior.
 
@@ -1269,12 +1286,12 @@ class AsyncBrowsersResource(AsyncAPIResource):
               specified, the matching profile will be loaded into the browser session.
               Profiles must be created beforehand.
 
-          proxy: Proxy configuration for the browser session. Cannot be combined with proxy_id.
-              Omit to use direct egress, or Kernel's default stealth proxy when stealth=true.
-              Set mode to direct to force direct egress. Set mode to default to use Kernel's
-              default stealth proxy when captcha_solver.enabled=true, or direct egress
-              otherwise. Select id or name to use that proxy. Proxy selection does not change
-              CAPTCHA solver behavior.
+          proxy: Proxy configuration for the browser session. Provide exactly one of mode, id, or
+              name. Cannot be combined with proxy_id. Omit to use direct egress, or Kernel's
+              default stealth proxy when stealth=true. Set mode to direct to force direct
+              egress. Set mode to auto to use Kernel's default stealth proxy when
+              challenge_handling.enabled=true, or direct egress otherwise. Select id or name
+              to use that proxy. Proxy selection does not change challenge handling behavior.
 
           proxy_id: Optional proxy to associate to the browser session. Must reference a proxy in
               the same project as the browser session. Deprecated in favor of proxy.
@@ -1296,10 +1313,11 @@ class AsyncBrowsersResource(AsyncAPIResource):
               best-effort, so navigation failures do not prevent the session from being
               created.
 
-          stealth: If true, enables the CAPTCHA solver and, when proxy is omitted, uses Kernel's
+          stealth: If true, enables challenge handling and, when proxy is omitted, uses Kernel's
               default stealth proxy. Defaults to false. Equivalent to
-              captcha_solver.enabled=true with proxy.mode=default. Cannot be combined with
-              captcha_solver.enabled=false. Deprecated in favor of captcha_solver and proxy.
+              challenge_handling.enabled=true with proxy.mode=auto. Cannot be combined with
+              challenge_handling.enabled=false. Deprecated in favor of challenge_handling and
+              proxy.
 
           tags: Optional user-defined key-value tags for the browser session, used to find and
               group sessions later. Can be changed later via PATCH /browsers/{id_or_name}. Up
@@ -1353,6 +1371,7 @@ class AsyncBrowsersResource(AsyncAPIResource):
                 {
                     "bandwidth": bandwidth,
                     "captcha_solver": captcha_solver,
+                    "challenge_handling": challenge_handling,
                     "chrome_policy": chrome_policy,
                     "extensions": extensions,
                     "fingerprint": fingerprint,
@@ -1447,6 +1466,7 @@ class AsyncBrowsersResource(AsyncAPIResource):
         *,
         bandwidth: BrowserBandwidthParam | Omit = omit,
         captcha_solver_enabled: bool | Omit = omit,
+        challenge_handling_enabled: bool | Omit = omit,
         disable_default_proxy: bool | Omit = omit,
         location: BrowserLocationUpdateRequestParam | Omit = omit,
         name: Optional[str] | Omit = omit,
@@ -1481,9 +1501,12 @@ class AsyncBrowsersResource(AsyncAPIResource):
               the browser can't apply the change right now; retry later. The limits are not
               returned in browser responses.
 
-          captcha_solver_enabled: Enable or disable the browser's CAPTCHA solver immediately, without restarting
-              the browser or interrupting the current page. Omit to leave the solver
-              unchanged. Only available for browsers created with the CAPTCHA solver, and for
+          captcha_solver_enabled: Deprecated alias of challenge_handling_enabled. Cannot be combined with a
+              different challenge_handling_enabled value.
+
+          challenge_handling_enabled: Enable or disable the browser's challenge handling immediately, without
+              restarting the browser or interrupting the current page. Omit to leave it
+              unchanged. Only available for browsers created with challenge handling, and for
               macOS browsers.
 
           disable_default_proxy: If true, stealth browsers connect directly instead of using the default stealth
@@ -1506,11 +1529,12 @@ class AsyncBrowsersResource(AsyncAPIResource):
           profile: Profile to load into the browser session. Only allowed if the session does not
               already have a profile loaded.
 
-          proxy: Proxy configuration to apply. Omit to leave the current configuration unchanged.
-              Cannot be combined with proxy_id or disable_default_proxy. Set mode to direct to
-              switch to direct egress. Set mode to default to use Kernel's default stealth
-              proxy for a browser with CAPTCHA solving enabled, or direct egress otherwise.
-              Updating proxy does not change CAPTCHA solver behavior.
+          proxy: Proxy configuration to apply. Provide exactly one of mode, id, or name. Omit to
+              leave the current configuration unchanged. Cannot be combined with proxy_id or
+              disable_default_proxy. Set mode to direct to switch to direct egress. Set mode
+              to auto to use Kernel's default stealth proxy for a browser with challenge
+              handling enabled, or direct egress otherwise. Updating proxy does not change
+              challenge handling behavior.
 
           proxy_id: ID of the proxy to use. Omit to leave unchanged, set to empty string to remove
               proxy. Deprecated in favor of proxy.
@@ -1555,6 +1579,7 @@ class AsyncBrowsersResource(AsyncAPIResource):
                 {
                     "bandwidth": bandwidth,
                     "captcha_solver_enabled": captcha_solver_enabled,
+                    "challenge_handling_enabled": challenge_handling_enabled,
                     "disable_default_proxy": disable_default_proxy,
                     "location": location,
                     "name": name,
