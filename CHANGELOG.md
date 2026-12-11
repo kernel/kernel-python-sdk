@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.162.0](https://github.com/kernel/kernel-python-sdk/compare/v0.161.0...v0.162.0) (2026-12-11)
+
+
+### Features
+
+* Add optional status and error_code to BrowserPageCrashedEvent schema ([ad1e55e](https://github.com/kernel/kernel-python-sdk/commit/ad1e55ec037d9a30fdc82d6f29f79eb7748c302c))
+* chore(stlc): seal custom-code tracking files ([6a78ab3](https://github.com/kernel/kernel-python-sdk/commit/6a78ab3a9be99b3e3a46698a44c35ccd7fcee67a))
+* Validate macOS viewports and allow 60 fps replays ([529b74a](https://github.com/kernel/kernel-python-sdk/commit/529b74a5ac115fdb618405842d5db4816f66bc6c))
+
 ## [0.161.0](https://github.com/kernel/kernel-python-sdk/compare/v0.160.0...v0.161.0) (2026-12-09)
 
 
