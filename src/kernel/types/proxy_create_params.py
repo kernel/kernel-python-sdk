@@ -69,10 +69,7 @@ class ConfigResidentialProxyConfig(TypedDict, total=False):
     """
 
     country: str
-    """ISO 3166 country code.
-
-    If omitted, the proxy uses the global pool without country targeting.
-    """
+    """ISO 3166 country code. Defaults to US if not provided."""
 
     os: Literal["windows", "macos", "android"]
     """Operating system of the residential device."""

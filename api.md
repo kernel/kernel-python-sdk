@@ -823,6 +823,18 @@ Methods:
 - <code title="get /org/projects/{id_or_name}/limits">client.projects.limits.<a href="./src/kernel/resources/projects/limits.py">retrieve</a>(id_or_name) -> <a href="./src/kernel/types/projects/project_limits.py">ProjectLimits</a></code>
 - <code title="patch /org/projects/{id_or_name}/limits">client.projects.limits.<a href="./src/kernel/resources/projects/limits.py">update</a>(id_or_name, \*\*<a href="src/kernel/types/projects/limit_update_params.py">params</a>) -> <a href="./src/kernel/types/projects/project_limits.py">ProjectLimits</a></code>
 
+## Usage
+
+Types:
+
+```python
+from kernel.types.projects import ProjectUsage
+```
+
+Methods:
+
+- <code title="get /org/projects/{id_or_name}/usage">client.projects.usage.<a href="./src/kernel/resources/projects/usage.py">retrieve</a>(id_or_name) -> <a href="./src/kernel/types/projects/project_usage.py">ProjectUsage</a></code>
+
 # Organization
 
 ## Entitlements
@@ -849,6 +861,24 @@ Methods:
 
 - <code title="get /org/limits">client.organization.limits.<a href="./src/kernel/resources/organization/limits.py">retrieve</a>() -> <a href="./src/kernel/types/organization/org_limits.py">OrgLimits</a></code>
 - <code title="patch /org/limits">client.organization.limits.<a href="./src/kernel/resources/organization/limits.py">update</a>(\*\*<a href="src/kernel/types/organization/limit_update_params.py">params</a>) -> <a href="./src/kernel/types/organization/org_limits.py">OrgLimits</a></code>
+
+## Usage
+
+Types:
+
+```python
+from kernel.types.organization import (
+    OrgUsage,
+    SpendingCapStatus,
+    UsageCredits,
+    UsageMeter,
+    UsagePeriod,
+)
+```
+
+Methods:
+
+- <code title="get /org/usage">client.organization.usage.<a href="./src/kernel/resources/organization/usage.py">retrieve</a>() -> <a href="./src/kernel/types/organization/org_usage.py">OrgUsage</a></code>
 
 # AuditLogs
 
