@@ -130,9 +130,9 @@ class BrowserCreateParams(TypedDict, total=False):
 
     Omit it, or set `os` to `linux`, for a Linux browser. This is the operating
     system the browser runs on; `fingerprint.os` only changes what a Linux browser
-    reports to websites. macOS browsers require an active paid Start-Up or
-    Enterprise plan; other plans get 403 `insufficient_plan`. macOS browsers are
-    headful and run only in `us-east`. Requests can return 503
+    reports to websites. macOS browsers require an active Start-Up or Enterprise
+    plan (including Start-Up trials); other plans get 403 `insufficient_plan`. macOS
+    browsers are headful and run only in `us-east`. Requests can return 503
     `platform_unavailable` when no macOS capacity is configured. A macOS request
     that sets `headless: true`, `memory`, `gpu`, `video_memory`, `profile`,
     `fingerprint`, `bandwidth`, `standby_idle_timeout_seconds`, or a region other

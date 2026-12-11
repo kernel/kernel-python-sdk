@@ -2,6 +2,14 @@
 
 from __future__ import annotations
 
+from .usage import (
+    UsageResource,
+    AsyncUsageResource,
+    UsageResourceWithRawResponse,
+    AsyncUsageResourceWithRawResponse,
+    UsageResourceWithStreamingResponse,
+    AsyncUsageResourceWithStreamingResponse,
+)
 from .limits import (
     LimitsResource,
     AsyncLimitsResource,
@@ -36,6 +44,11 @@ class OrganizationResource(SyncAPIResource):
         return LimitsResource(self._client)
 
     @cached_property
+    def usage(self) -> UsageResource:
+        """Read and manage organization-level limits."""
+        return UsageResource(self._client)
+
+    @cached_property
     def with_raw_response(self) -> OrganizationResourceWithRawResponse:
         """
         This property can be used as a prefix for any HTTP method call to return
@@ -65,6 +78,11 @@ class AsyncOrganizationResource(AsyncAPIResource):
     def limits(self) -> AsyncLimitsResource:
         """Read and manage organization-level limits."""
         return AsyncLimitsResource(self._client)
+
+    @cached_property
+    def usage(self) -> AsyncUsageResource:
+        """Read and manage organization-level limits."""
+        return AsyncUsageResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> AsyncOrganizationResourceWithRawResponse:
@@ -100,6 +118,11 @@ class OrganizationResourceWithRawResponse:
         """Read and manage organization-level limits."""
         return LimitsResourceWithRawResponse(self._organization.limits)
 
+    @cached_property
+    def usage(self) -> UsageResourceWithRawResponse:
+        """Read and manage organization-level limits."""
+        return UsageResourceWithRawResponse(self._organization.usage)
+
 
 class AsyncOrganizationResourceWithRawResponse:
     def __init__(self, organization: AsyncOrganizationResource) -> None:
@@ -114,6 +137,11 @@ class AsyncOrganizationResourceWithRawResponse:
     def limits(self) -> AsyncLimitsResourceWithRawResponse:
         """Read and manage organization-level limits."""
         return AsyncLimitsResourceWithRawResponse(self._organization.limits)
+
+    @cached_property
+    def usage(self) -> AsyncUsageResourceWithRawResponse:
+        """Read and manage organization-level limits."""
+        return AsyncUsageResourceWithRawResponse(self._organization.usage)
 
 
 class OrganizationResourceWithStreamingResponse:
@@ -130,6 +158,11 @@ class OrganizationResourceWithStreamingResponse:
         """Read and manage organization-level limits."""
         return LimitsResourceWithStreamingResponse(self._organization.limits)
 
+    @cached_property
+    def usage(self) -> UsageResourceWithStreamingResponse:
+        """Read and manage organization-level limits."""
+        return UsageResourceWithStreamingResponse(self._organization.usage)
+
 
 class AsyncOrganizationResourceWithStreamingResponse:
     def __init__(self, organization: AsyncOrganizationResource) -> None:
@@ -144,3 +177,8 @@ class AsyncOrganizationResourceWithStreamingResponse:
     def limits(self) -> AsyncLimitsResourceWithStreamingResponse:
         """Read and manage organization-level limits."""
         return AsyncLimitsResourceWithStreamingResponse(self._organization.limits)
+
+    @cached_property
+    def usage(self) -> AsyncUsageResourceWithStreamingResponse:
+        """Read and manage organization-level limits."""
+        return AsyncUsageResourceWithStreamingResponse(self._organization.usage)
