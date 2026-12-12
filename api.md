@@ -1006,6 +1006,73 @@ Methods:
 
 - <code title="get /org/workload_identity_authentication_events">client.workload_identity_authentication_events.<a href="./src/kernel/resources/workload_identity_authentication_events.py">list</a>(\*\*<a href="src/kernel/types/workload_identity_authentication_event_list_params.py">params</a>) -> <a href="./src/kernel/types/workload_identity_authentication_event.py">SyncOffsetPagination[WorkloadIdentityAuthenticationEvent]</a></code>
 
+# EnterpriseManagedAuth
+
+Types:
+
+```python
+from kernel.types import EnterpriseManagedAuthSettings
+```
+
+Methods:
+
+- <code title="get /org/enterprise_managed_auth">client.enterprise_managed_auth.<a href="./src/kernel/resources/enterprise_managed_auth/enterprise_managed_auth.py">retrieve</a>() -> <a href="./src/kernel/types/enterprise_managed_auth_settings.py">EnterpriseManagedAuthSettings</a></code>
+- <code title="patch /org/enterprise_managed_auth">client.enterprise_managed_auth.<a href="./src/kernel/resources/enterprise_managed_auth/enterprise_managed_auth.py">update</a>(\*\*<a href="src/kernel/types/enterprise_managed_auth_update_params.py">params</a>) -> <a href="./src/kernel/types/enterprise_managed_auth_settings.py">EnterpriseManagedAuthSettings</a></code>
+
+## Issuers
+
+Types:
+
+```python
+from kernel.types.enterprise_managed_auth import (
+    EnterpriseManagedAuthIssuer,
+    EnterpriseManagedAuthIssuerKind,
+    EnterpriseManagedAuthIssuerProblem,
+    EnterpriseManagedAuthProjectScopeMode,
+    EnterpriseManagedAuthSSO,
+    EnterpriseManagedAuthSSOConfig,
+)
+```
+
+Methods:
+
+- <code title="post /org/enterprise_managed_auth/issuers">client.enterprise_managed_auth.issuers.<a href="./src/kernel/resources/enterprise_managed_auth/issuers.py">create</a>(\*\*<a href="src/kernel/types/enterprise_managed_auth/issuer_create_params.py">params</a>) -> <a href="./src/kernel/types/enterprise_managed_auth/enterprise_managed_auth_issuer.py">EnterpriseManagedAuthIssuer</a></code>
+- <code title="get /org/enterprise_managed_auth/issuers/{id}">client.enterprise_managed_auth.issuers.<a href="./src/kernel/resources/enterprise_managed_auth/issuers.py">retrieve</a>(id) -> <a href="./src/kernel/types/enterprise_managed_auth/enterprise_managed_auth_issuer.py">EnterpriseManagedAuthIssuer</a></code>
+- <code title="patch /org/enterprise_managed_auth/issuers/{id}">client.enterprise_managed_auth.issuers.<a href="./src/kernel/resources/enterprise_managed_auth/issuers.py">update</a>(id, \*\*<a href="src/kernel/types/enterprise_managed_auth/issuer_update_params.py">params</a>) -> <a href="./src/kernel/types/enterprise_managed_auth/enterprise_managed_auth_issuer.py">EnterpriseManagedAuthIssuer</a></code>
+- <code title="get /org/enterprise_managed_auth/issuers">client.enterprise_managed_auth.issuers.<a href="./src/kernel/resources/enterprise_managed_auth/issuers.py">list</a>(\*\*<a href="src/kernel/types/enterprise_managed_auth/issuer_list_params.py">params</a>) -> <a href="./src/kernel/types/enterprise_managed_auth/enterprise_managed_auth_issuer.py">SyncOffsetPagination[EnterpriseManagedAuthIssuer]</a></code>
+- <code title="delete /org/enterprise_managed_auth/issuers/{id}">client.enterprise_managed_auth.issuers.<a href="./src/kernel/resources/enterprise_managed_auth/issuers.py">delete</a>(id) -> None</code>
+
+## Connections
+
+Types:
+
+```python
+from kernel.types.enterprise_managed_auth import (
+    EnterpriseManagedAuthConnection,
+    ConnectionListResponse,
+)
+```
+
+Methods:
+
+- <code title="get /org/enterprise_managed_auth/connections">client.enterprise_managed_auth.connections.<a href="./src/kernel/resources/enterprise_managed_auth/connections.py">list</a>() -> <a href="./src/kernel/types/enterprise_managed_auth/connection_list_response.py">ConnectionListResponse</a></code>
+
+## Permissions
+
+Types:
+
+```python
+from kernel.types.enterprise_managed_auth import (
+    EnterpriseManagedAuthPermissionCatalog,
+    EnterpriseManagedAuthPermissionGroup,
+    EnterpriseManagedAuthPermissionOption,
+)
+```
+
+Methods:
+
+- <code title="get /org/enterprise_managed_auth/permissions">client.enterprise_managed_auth.permissions.<a href="./src/kernel/resources/enterprise_managed_auth/permissions.py">retrieve</a>() -> <a href="./src/kernel/types/enterprise_managed_auth/enterprise_managed_auth_permission_catalog.py">EnterpriseManagedAuthPermissionCatalog</a></code>
+
 # CredentialProviders
 
 Types:

@@ -200,6 +200,14 @@ from .vault_provider_configs import (
     VaultProviderConfigsResourceWithStreamingResponse,
     AsyncVaultProviderConfigsResourceWithStreamingResponse,
 )
+from .enterprise_managed_auth import (
+    EnterpriseManagedAuthResource,
+    AsyncEnterpriseManagedAuthResource,
+    EnterpriseManagedAuthResourceWithRawResponse,
+    AsyncEnterpriseManagedAuthResourceWithRawResponse,
+    EnterpriseManagedAuthResourceWithStreamingResponse,
+    AsyncEnterpriseManagedAuthResourceWithStreamingResponse,
+)
 from .workload_identity_issuers import (
     WorkloadIdentityIssuersResource,
     AsyncWorkloadIdentityIssuersResource,
@@ -382,6 +390,12 @@ __all__ = [
     "AsyncWorkloadIdentityAuthenticationEventsResourceWithRawResponse",
     "WorkloadIdentityAuthenticationEventsResourceWithStreamingResponse",
     "AsyncWorkloadIdentityAuthenticationEventsResourceWithStreamingResponse",
+    "EnterpriseManagedAuthResource",
+    "AsyncEnterpriseManagedAuthResource",
+    "EnterpriseManagedAuthResourceWithRawResponse",
+    "AsyncEnterpriseManagedAuthResourceWithRawResponse",
+    "EnterpriseManagedAuthResourceWithStreamingResponse",
+    "AsyncEnterpriseManagedAuthResourceWithStreamingResponse",
     "CredentialProvidersResource",
     "AsyncCredentialProvidersResource",
     "CredentialProvidersResourceWithRawResponse",

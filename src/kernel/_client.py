@@ -94,6 +94,7 @@ if TYPE_CHECKING:
         service_accounts,
         credential_providers,
         vault_provider_configs,
+        enterprise_managed_auth,
         workload_identity_issuers,
         workload_identity_federation_rules,
         workload_identity_authentication_events,
@@ -134,6 +135,10 @@ if TYPE_CHECKING:
     from .resources.workload_identity_authentication_events import (
         WorkloadIdentityAuthenticationEventsResource,
         AsyncWorkloadIdentityAuthenticationEventsResource,
+    )
+    from .resources.enterprise_managed_auth.enterprise_managed_auth import (
+        EnterpriseManagedAuthResource,
+        AsyncEnterpriseManagedAuthResource,
     )
 
 __all__ = [
@@ -438,6 +443,12 @@ class Kernel(SyncAPIClient):
         from .resources.workload_identity_authentication_events import WorkloadIdentityAuthenticationEventsResource
 
         return WorkloadIdentityAuthenticationEventsResource(self)
+
+    @cached_property
+    def enterprise_managed_auth(self) -> EnterpriseManagedAuthResource:
+        from .resources.enterprise_managed_auth import EnterpriseManagedAuthResource
+
+        return EnterpriseManagedAuthResource(self)
 
     @cached_property
     def credential_providers(self) -> CredentialProvidersResource:
@@ -925,6 +936,12 @@ class AsyncKernel(AsyncAPIClient):
         return AsyncWorkloadIdentityAuthenticationEventsResource(self)
 
     @cached_property
+    def enterprise_managed_auth(self) -> AsyncEnterpriseManagedAuthResource:
+        from .resources.enterprise_managed_auth import AsyncEnterpriseManagedAuthResource
+
+        return AsyncEnterpriseManagedAuthResource(self)
+
+    @cached_property
     def credential_providers(self) -> AsyncCredentialProvidersResource:
         """Configure external credential providers like 1Password."""
         from .resources.credential_providers import AsyncCredentialProvidersResource
@@ -1312,6 +1329,12 @@ class KernelWithRawResponse:
         )
 
     @cached_property
+    def enterprise_managed_auth(self) -> enterprise_managed_auth.EnterpriseManagedAuthResourceWithRawResponse:
+        from .resources.enterprise_managed_auth import EnterpriseManagedAuthResourceWithRawResponse
+
+        return EnterpriseManagedAuthResourceWithRawResponse(self._client.enterprise_managed_auth)
+
+    @cached_property
     def credential_providers(self) -> credential_providers.CredentialProvidersResourceWithRawResponse:
         """Configure external credential providers like 1Password."""
         from .resources.credential_providers import CredentialProvidersResourceWithRawResponse
@@ -1517,6 +1540,12 @@ class AsyncKernelWithRawResponse:
         return AsyncWorkloadIdentityAuthenticationEventsResourceWithRawResponse(
             self._client.workload_identity_authentication_events
         )
+
+    @cached_property
+    def enterprise_managed_auth(self) -> enterprise_managed_auth.AsyncEnterpriseManagedAuthResourceWithRawResponse:
+        from .resources.enterprise_managed_auth import AsyncEnterpriseManagedAuthResourceWithRawResponse
+
+        return AsyncEnterpriseManagedAuthResourceWithRawResponse(self._client.enterprise_managed_auth)
 
     @cached_property
     def credential_providers(self) -> credential_providers.AsyncCredentialProvidersResourceWithRawResponse:
@@ -1726,6 +1755,12 @@ class KernelWithStreamedResponse:
         )
 
     @cached_property
+    def enterprise_managed_auth(self) -> enterprise_managed_auth.EnterpriseManagedAuthResourceWithStreamingResponse:
+        from .resources.enterprise_managed_auth import EnterpriseManagedAuthResourceWithStreamingResponse
+
+        return EnterpriseManagedAuthResourceWithStreamingResponse(self._client.enterprise_managed_auth)
+
+    @cached_property
     def credential_providers(self) -> credential_providers.CredentialProvidersResourceWithStreamingResponse:
         """Configure external credential providers like 1Password."""
         from .resources.credential_providers import CredentialProvidersResourceWithStreamingResponse
@@ -1931,6 +1966,14 @@ class AsyncKernelWithStreamedResponse:
         return AsyncWorkloadIdentityAuthenticationEventsResourceWithStreamingResponse(
             self._client.workload_identity_authentication_events
         )
+
+    @cached_property
+    def enterprise_managed_auth(
+        self,
+    ) -> enterprise_managed_auth.AsyncEnterpriseManagedAuthResourceWithStreamingResponse:
+        from .resources.enterprise_managed_auth import AsyncEnterpriseManagedAuthResourceWithStreamingResponse
+
+        return AsyncEnterpriseManagedAuthResourceWithStreamingResponse(self._client.enterprise_managed_auth)
 
     @cached_property
     def credential_providers(self) -> credential_providers.AsyncCredentialProvidersResourceWithStreamingResponse:
