@@ -11,7 +11,8 @@ class ReplayStartParams(TypedDict, total=False):
     framerate: int
     """Recording framerate in fps.
 
-    Values above 20 require GPU to be enabled on the browser session.
+    Values above 20 are accepted on macOS and GPU browsers only. macOS recordings
+    use the live-view stream's actual framerate, regardless of this setting.
     """
 
     max_duration_in_seconds: int

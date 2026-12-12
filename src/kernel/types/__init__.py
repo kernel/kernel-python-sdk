@@ -193,6 +193,7 @@ from .credential_provider_list_params import CredentialProviderListParams as Cre
 from .credential_provider_test_result import CredentialProviderTestResult as CredentialProviderTestResult
 from .workload_identity_authorization import WorkloadIdentityAuthorization as WorkloadIdentityAuthorization
 from .browser_challenge_handling_param import BrowserChallengeHandlingParam as BrowserChallengeHandlingParam
+from .enterprise_managed_auth_settings import EnterpriseManagedAuthSettings as EnterpriseManagedAuthSettings
 from .credential_provider_create_params import CredentialProviderCreateParams as CredentialProviderCreateParams
 from .credential_provider_update_params import CredentialProviderUpdateParams as CredentialProviderUpdateParams
 from .invocation_list_browsers_response import InvocationListBrowsersResponse as InvocationListBrowsersResponse
@@ -206,6 +207,9 @@ from .vault_provider_config_update_params import VaultProviderConfigUpdateParams
 from .workload_identity_issuer_list_params import WorkloadIdentityIssuerListParams as WorkloadIdentityIssuerListParams
 from .browser_location_update_request_param import (
     BrowserLocationUpdateRequestParam as BrowserLocationUpdateRequestParam,
+)
+from .enterprise_managed_auth_update_params import (
+    EnterpriseManagedAuthUpdateParams as EnterpriseManagedAuthUpdateParams,
 )
 from .workload_identity_authorization_param import (
     WorkloadIdentityAuthorizationParam as WorkloadIdentityAuthorizationParam,

@@ -6,6 +6,14 @@ from typing_extensions import Literal
 
 import httpx
 
+from .usage import (
+    UsageResource,
+    AsyncUsageResource,
+    UsageResourceWithRawResponse,
+    AsyncUsageResourceWithRawResponse,
+    UsageResourceWithStreamingResponse,
+    AsyncUsageResourceWithStreamingResponse,
+)
 from .limits import (
     LimitsResource,
     AsyncLimitsResource,
@@ -39,6 +47,11 @@ class ProjectsResource(SyncAPIResource):
     def limits(self) -> LimitsResource:
         """Create and manage projects for resource isolation within an organization."""
         return LimitsResource(self._client)
+
+    @cached_property
+    def usage(self) -> UsageResource:
+        """Create and manage projects for resource isolation within an organization."""
+        return UsageResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> ProjectsResourceWithRawResponse:
@@ -293,6 +306,11 @@ class AsyncProjectsResource(AsyncAPIResource):
     def limits(self) -> AsyncLimitsResource:
         """Create and manage projects for resource isolation within an organization."""
         return AsyncLimitsResource(self._client)
+
+    @cached_property
+    def usage(self) -> AsyncUsageResource:
+        """Create and manage projects for resource isolation within an organization."""
+        return AsyncUsageResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> AsyncProjectsResourceWithRawResponse:
@@ -565,6 +583,11 @@ class ProjectsResourceWithRawResponse:
         """Create and manage projects for resource isolation within an organization."""
         return LimitsResourceWithRawResponse(self._projects.limits)
 
+    @cached_property
+    def usage(self) -> UsageResourceWithRawResponse:
+        """Create and manage projects for resource isolation within an organization."""
+        return UsageResourceWithRawResponse(self._projects.usage)
+
 
 class AsyncProjectsResourceWithRawResponse:
     def __init__(self, projects: AsyncProjectsResource) -> None:
@@ -590,6 +613,11 @@ class AsyncProjectsResourceWithRawResponse:
     def limits(self) -> AsyncLimitsResourceWithRawResponse:
         """Create and manage projects for resource isolation within an organization."""
         return AsyncLimitsResourceWithRawResponse(self._projects.limits)
+
+    @cached_property
+    def usage(self) -> AsyncUsageResourceWithRawResponse:
+        """Create and manage projects for resource isolation within an organization."""
+        return AsyncUsageResourceWithRawResponse(self._projects.usage)
 
 
 class ProjectsResourceWithStreamingResponse:
@@ -617,6 +645,11 @@ class ProjectsResourceWithStreamingResponse:
         """Create and manage projects for resource isolation within an organization."""
         return LimitsResourceWithStreamingResponse(self._projects.limits)
 
+    @cached_property
+    def usage(self) -> UsageResourceWithStreamingResponse:
+        """Create and manage projects for resource isolation within an organization."""
+        return UsageResourceWithStreamingResponse(self._projects.usage)
+
 
 class AsyncProjectsResourceWithStreamingResponse:
     def __init__(self, projects: AsyncProjectsResource) -> None:
@@ -642,3 +675,8 @@ class AsyncProjectsResourceWithStreamingResponse:
     def limits(self) -> AsyncLimitsResourceWithStreamingResponse:
         """Create and manage projects for resource isolation within an organization."""
         return AsyncLimitsResourceWithStreamingResponse(self._projects.limits)
+
+    @cached_property
+    def usage(self) -> AsyncUsageResourceWithStreamingResponse:
+        """Create and manage projects for resource isolation within an organization."""
+        return AsyncUsageResourceWithStreamingResponse(self._projects.usage)
