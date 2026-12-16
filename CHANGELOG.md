@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.163.0](https://github.com/kernel/kernel-python-sdk/compare/v0.162.0...v0.163.0) (2026-12-16)
+
+
+### Features
+
+* chore(stlc): seal custom-code tracking files ([c581ae5](https://github.com/kernel/kernel-python-sdk/commit/c581ae5fe283bcdff42f15fd909afe7cba84ff09))
+
 ## [0.162.0](https://github.com/kernel/kernel-python-sdk/compare/v0.161.0...v0.162.0) (2026-12-12)
 
 
