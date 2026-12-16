@@ -99,10 +99,10 @@ class BrowserCreateParams(TypedDict, total=False):
     """
 
     location: BrowserLocationRequestParam
-    """Optional session-only timezone and locale overrides.
+    """Optional timezone and locale overrides.
 
-    Each omitted field uses the default for the browser's region. start_url opens
-    once the location applies.
+    Each omitted field uses the managed proxy's configured geography when available
+    for the session, otherwise the browser region default.
     """
 
     memory: BrowserMemoryRequest
@@ -134,9 +134,9 @@ class BrowserCreateParams(TypedDict, total=False):
     plan (including Start-Up trials); other plans get 403 `insufficient_plan`. macOS
     browsers are headful and run only in `us-east`. Requests can return 503
     `platform_unavailable` when no macOS capacity is configured. A macOS request
-    that sets `headless: true`, `memory`, `gpu`, `video_memory`, `profile`,
-    `fingerprint`, `bandwidth`, `standby_idle_timeout_seconds`, or a region other
-    than `us-east` returns 400 `unsupported_configuration`, listing those fields in
+    that sets `headless: true`, `memory`, `gpu`, `video_memory`, `fingerprint`,
+    `bandwidth`, `standby_idle_timeout_seconds`, or a region other than `us-east`
+    returns 400 `unsupported_configuration`, listing those fields in
     `unsupported_fields`. Browser locale and timezone overrides do not change
     placement.
     """
@@ -189,8 +189,8 @@ class BrowserCreateParams(TypedDict, total=False):
     start_url: str
     """Optional URL to open when the browser session is created.
 
-    Navigation is best-effort, so navigation failures do not prevent the session
-    from being created.
+    Navigation is best-effort and is attempted after any location settings are
+    applied.
     """
 
     stealth: bool

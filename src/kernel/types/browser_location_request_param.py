@@ -9,13 +9,7 @@ __all__ = ["BrowserLocationRequestParam"]
 
 class BrowserLocationRequestParam(TypedDict, total=False):
     locale: str
-    """Session-only supported canonical BCP 47 locale override.
-
-    Omit to use the default for the browser's region.
-    """
+    """Supported canonical BCP 47 locale override for this session."""
 
     timezone: str
-    """Session-only IANA timezone override.
-
-    Omit to use the default for the browser's region.
-    """
+    """IANA timezone override for this session."""

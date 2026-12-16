@@ -292,8 +292,9 @@ class BrowsersResource(SyncAPIResource):
           kiosk_mode: If true, launches the browser in kiosk mode to hide address bar and tabs in live
               view.
 
-          location: Optional session-only timezone and locale overrides. Each omitted field uses the
-              default for the browser's region. start_url opens once the location applies.
+          location: Optional timezone and locale overrides. Each omitted field uses the managed
+              proxy's configured geography when available for the session, otherwise the
+              browser region default.
 
           memory:
               Memory for a non-GPU browser. Headless: 1GiB (default), 2GiB, or 4GiB. Headful:
@@ -313,10 +314,10 @@ class BrowsersResource(SyncAPIResource):
               403 `insufficient_plan`. macOS browsers are headful and run only in `us-east`.
               Requests can return 503 `platform_unavailable` when no macOS capacity is
               configured. A macOS request that sets `headless: true`, `memory`, `gpu`,
-              `video_memory`, `profile`, `fingerprint`, `bandwidth`,
-              `standby_idle_timeout_seconds`, or a region other than `us-east` returns 400
-              `unsupported_configuration`, listing those fields in `unsupported_fields`.
-              Browser locale and timezone overrides do not change placement.
+              `video_memory`, `fingerprint`, `bandwidth`, `standby_idle_timeout_seconds`, or a
+              region other than `us-east` returns 400 `unsupported_configuration`, listing
+              those fields in `unsupported_fields`. Browser locale and timezone overrides do
+              not change placement.
 
           profile: Profile selection for the browser session. Provide either id or name. If
               specified, the matching profile will be loaded into the browser session.
@@ -346,8 +347,7 @@ class BrowsersResource(SyncAPIResource):
           start_replay: Start replay recording as part of creating this browser session.
 
           start_url: Optional URL to open when the browser session is created. Navigation is
-              best-effort, so navigation failures do not prevent the session from being
-              created.
+              best-effort and is attempted after any location settings are applied.
 
           stealth: If true, enables challenge handling and, when proxy is omitted, uses Kernel's
               default stealth proxy. Defaults to false. Equivalent to
@@ -538,6 +538,11 @@ class BrowsersResource(SyncAPIResource):
         object there doesn't start with a profile archive's header or is larger than 4
         GiB.
 
+        A proxy change that affects location applies the new location before saving the
+        proxy binding. Traffic switches asynchronously. If the API returns
+        `browser_location_unconfirmed`, create a new browser. If applying a saved
+        override fails without a proxy change, retry the location update.
+
         Args:
           bandwidth: Change the browser's network bandwidth limits. Omit to leave them unchanged. Not
               supported on macOS browsers or browsers from a browser pool. Returns 409 when
@@ -555,13 +560,9 @@ class BrowsersResource(SyncAPIResource):
           disable_default_proxy: If true, stealth browsers connect directly instead of using the default stealth
               proxy. Deprecated in favor of proxy.mode.
 
-          location: Session-only timezone and locale overrides. Omit the object or a field to leave
-              it unchanged; set a string to override; set null to clear that field and use the
-              browser region's default. A browser that cannot change location refuses the
-              request before anything changes. The location applies after the request's other
-              changes, and start_url opens once it has applied. If applying it fails, the
-              other changes and the saved override remain and start_url does not open; retry
-              the request to apply both.
+          location: Omit a field to keep its override, set a string to replace it, or set `null` to
+              clear it and use the session's proxy-derived value if available, otherwise the
+              browser region default.
 
           name: Human-readable name for the browser session. Omit to leave unchanged, set to an
               empty string to clear the name. When set, must be unique among active sessions
@@ -1263,8 +1264,9 @@ class AsyncBrowsersResource(AsyncAPIResource):
           kiosk_mode: If true, launches the browser in kiosk mode to hide address bar and tabs in live
               view.
 
-          location: Optional session-only timezone and locale overrides. Each omitted field uses the
-              default for the browser's region. start_url opens once the location applies.
+          location: Optional timezone and locale overrides. Each omitted field uses the managed
+              proxy's configured geography when available for the session, otherwise the
+              browser region default.
 
           memory:
               Memory for a non-GPU browser. Headless: 1GiB (default), 2GiB, or 4GiB. Headful:
@@ -1284,10 +1286,10 @@ class AsyncBrowsersResource(AsyncAPIResource):
               403 `insufficient_plan`. macOS browsers are headful and run only in `us-east`.
               Requests can return 503 `platform_unavailable` when no macOS capacity is
               configured. A macOS request that sets `headless: true`, `memory`, `gpu`,
-              `video_memory`, `profile`, `fingerprint`, `bandwidth`,
-              `standby_idle_timeout_seconds`, or a region other than `us-east` returns 400
-              `unsupported_configuration`, listing those fields in `unsupported_fields`.
-              Browser locale and timezone overrides do not change placement.
+              `video_memory`, `fingerprint`, `bandwidth`, `standby_idle_timeout_seconds`, or a
+              region other than `us-east` returns 400 `unsupported_configuration`, listing
+              those fields in `unsupported_fields`. Browser locale and timezone overrides do
+              not change placement.
 
           profile: Profile selection for the browser session. Provide either id or name. If
               specified, the matching profile will be loaded into the browser session.
@@ -1317,8 +1319,7 @@ class AsyncBrowsersResource(AsyncAPIResource):
           start_replay: Start replay recording as part of creating this browser session.
 
           start_url: Optional URL to open when the browser session is created. Navigation is
-              best-effort, so navigation failures do not prevent the session from being
-              created.
+              best-effort and is attempted after any location settings are applied.
 
           stealth: If true, enables challenge handling and, when proxy is omitted, uses Kernel's
               default stealth proxy. Defaults to false. Equivalent to
@@ -1509,6 +1510,11 @@ class AsyncBrowsersResource(AsyncAPIResource):
         object there doesn't start with a profile archive's header or is larger than 4
         GiB.
 
+        A proxy change that affects location applies the new location before saving the
+        proxy binding. Traffic switches asynchronously. If the API returns
+        `browser_location_unconfirmed`, create a new browser. If applying a saved
+        override fails without a proxy change, retry the location update.
+
         Args:
           bandwidth: Change the browser's network bandwidth limits. Omit to leave them unchanged. Not
               supported on macOS browsers or browsers from a browser pool. Returns 409 when
@@ -1526,13 +1532,9 @@ class AsyncBrowsersResource(AsyncAPIResource):
           disable_default_proxy: If true, stealth browsers connect directly instead of using the default stealth
               proxy. Deprecated in favor of proxy.mode.
 
-          location: Session-only timezone and locale overrides. Omit the object or a field to leave
-              it unchanged; set a string to override; set null to clear that field and use the
-              browser region's default. A browser that cannot change location refuses the
-              request before anything changes. The location applies after the request's other
-              changes, and start_url opens once it has applied. If applying it fails, the
-              other changes and the saved override remain and start_url does not open; retry
-              the request to apply both.
+          location: Omit a field to keep its override, set a string to replace it, or set `null` to
+              clear it and use the session's proxy-derived value if available, otherwise the
+              browser region default.
 
           name: Human-readable name for the browser session. Omit to leave unchanged, set to an
               empty string to clear the name. When set, must be unique among active sessions

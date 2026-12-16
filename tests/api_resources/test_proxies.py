@@ -16,7 +16,7 @@ from kernel.types import (
     ProxyUpdateResponse,
     ProxyRetrieveResponse,
 )
-from kernel.pagination import SyncOffsetPagination, AsyncOffsetPagination
+from kernel.pagination import SyncPageTokenPagination, AsyncPageTokenPagination
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
 
@@ -171,7 +171,7 @@ class TestProxies:
     @parametrize
     def test_method_list(self, client: Kernel) -> None:
         proxy = client.proxies.list()
-        assert_matches_type(SyncOffsetPagination[ProxyListResponse], proxy, path=["response"])
+        assert_matches_type(SyncPageTokenPagination[ProxyListResponse], proxy, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -181,9 +181,10 @@ class TestProxies:
             limit=1,
             name="name",
             offset=0,
+            page_token="page_token",
             query="query",
         )
-        assert_matches_type(SyncOffsetPagination[ProxyListResponse], proxy, path=["response"])
+        assert_matches_type(SyncPageTokenPagination[ProxyListResponse], proxy, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -193,7 +194,7 @@ class TestProxies:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         proxy = response.parse()
-        assert_matches_type(SyncOffsetPagination[ProxyListResponse], proxy, path=["response"])
+        assert_matches_type(SyncPageTokenPagination[ProxyListResponse], proxy, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -203,7 +204,7 @@ class TestProxies:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             proxy = response.parse()
-            assert_matches_type(SyncOffsetPagination[ProxyListResponse], proxy, path=["response"])
+            assert_matches_type(SyncPageTokenPagination[ProxyListResponse], proxy, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -453,7 +454,7 @@ class TestAsyncProxies:
     @parametrize
     async def test_method_list(self, async_client: AsyncKernel) -> None:
         proxy = await async_client.proxies.list()
-        assert_matches_type(AsyncOffsetPagination[ProxyListResponse], proxy, path=["response"])
+        assert_matches_type(AsyncPageTokenPagination[ProxyListResponse], proxy, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -463,9 +464,10 @@ class TestAsyncProxies:
             limit=1,
             name="name",
             offset=0,
+            page_token="page_token",
             query="query",
         )
-        assert_matches_type(AsyncOffsetPagination[ProxyListResponse], proxy, path=["response"])
+        assert_matches_type(AsyncPageTokenPagination[ProxyListResponse], proxy, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -475,7 +477,7 @@ class TestAsyncProxies:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         proxy = await response.parse()
-        assert_matches_type(AsyncOffsetPagination[ProxyListResponse], proxy, path=["response"])
+        assert_matches_type(AsyncPageTokenPagination[ProxyListResponse], proxy, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -485,7 +487,7 @@ class TestAsyncProxies:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             proxy = await response.parse()
-            assert_matches_type(AsyncOffsetPagination[ProxyListResponse], proxy, path=["response"])
+            assert_matches_type(AsyncPageTokenPagination[ProxyListResponse], proxy, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 

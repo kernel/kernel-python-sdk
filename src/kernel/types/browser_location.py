@@ -11,18 +11,18 @@ class BrowserLocation(BaseModel):
     """Effective canonical BCP 47 formatting locale selected for the browser session."""
 
     locale_source: BrowserLocationSource
-    """Where one effective browser location field came from.
+    """Source of the selected timezone or locale.
 
-    `override` is set explicitly on the session; `default` comes from the browser's
-    region.
+    `override` is set on the session, `proxy` comes from the proxy's configured
+    geography, and `default` comes from the browser region.
     """
 
     timezone: str
     """Effective IANA timezone selected for the browser session."""
 
     timezone_source: BrowserLocationSource
-    """Where one effective browser location field came from.
+    """Source of the selected timezone or locale.
 
-    `override` is set explicitly on the session; `default` comes from the browser's
-    region.
+    `override` is set on the session, `proxy` comes from the proxy's configured
+    geography, and `default` comes from the browser region.
     """

@@ -159,6 +159,7 @@ class TestAPIKeys:
                     }
                 ]
             },
+            source_networks=["203.0.113.0/24", "2001:db8::/32"],
         )
         assert_matches_type(APIKey, api_key, path=["response"])
 
@@ -217,6 +218,7 @@ class TestAPIKeys:
             service_account_id="service_account_id",
             sort_by="created_at",
             sort_direction="asc",
+            source_ip_restricted=True,
             status="active",
         )
         assert_matches_type(SyncOffsetPagination[APIKey], api_key, path=["response"])
@@ -480,6 +482,7 @@ class TestAsyncAPIKeys:
                     }
                 ]
             },
+            source_networks=["203.0.113.0/24", "2001:db8::/32"],
         )
         assert_matches_type(APIKey, api_key, path=["response"])
 
@@ -538,6 +541,7 @@ class TestAsyncAPIKeys:
             service_account_id="service_account_id",
             sort_by="created_at",
             sort_direction="asc",
+            source_ip_restricted=True,
             status="active",
         )
         assert_matches_type(AsyncOffsetPagination[APIKey], api_key, path=["response"])

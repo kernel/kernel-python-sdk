@@ -16,7 +16,7 @@ class ProxyListParams(TypedDict, total=False):
     """
 
     limit: int
-    """Limit the number of proxies to return."""
+    """Limit the number of proxies to return. Up to 1000."""
 
     name: str
     """Exact-match filter on proxy name using the database collation.
@@ -26,7 +26,13 @@ class ProxyListParams(TypedDict, total=False):
     """
 
     offset: int
-    """Offset the number of proxies to return."""
+    """Offset the number of proxies to return.
+
+    Ignored when page_token is set. Prefer page_token for paging through results.
+    """
+
+    page_token: str
+    """Page token from X-Next-Page-Token for the next page of results."""
 
     query: str
     """Case-insensitive substring match against proxy name, host, or IP address.

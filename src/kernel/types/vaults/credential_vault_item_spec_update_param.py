@@ -17,8 +17,9 @@ class CredentialVaultItemSpecUpdateParam(TypedDict, total=False):
     """Field definitions to append, with the same defaults as creation.
 
     Set their values in `fields` in the same update. Names must be unique after
-    removals; at most 32 fields may result. A required totp or passkey field needs a
-    value in `fields`.
+    removals; at most 32 fields may result. A required passkey field needs a value
+    in `fields`. A required totp field without a value leaves the item
+    pending_collection until a form or a later update sets it.
     """
 
     description: str

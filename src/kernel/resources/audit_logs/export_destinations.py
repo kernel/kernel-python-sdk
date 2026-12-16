@@ -72,7 +72,7 @@ class ExportDestinationsResource(SyncAPIResource):
         """Create a paused destination.
 
         Activate it with a status update once the
-        destination test passes. Requires an active Enterprise plan.
+        destination test passes. Requires an active paid plan.
 
         Args:
           extra_headers: Send extra headers
@@ -162,8 +162,8 @@ class ExportDestinationsResource(SyncAPIResource):
     ) -> AuditLogExportDestination:
         """Apply a partial update to a destination.
 
-        Requires an active Enterprise plan.
-        Returns 409 when the destination was changed concurrently, because the merged
+        Requires an active paid plan. Returns
+        409 when the destination was changed concurrently, because the merged
         configuration this request validated is no longer the one that would be stored;
         retry against fresh state. Pausing prevents new delivery attempts, but an S3
         upload already in progress may complete after the response.
@@ -312,7 +312,7 @@ class ExportDestinationsResource(SyncAPIResource):
         """
         Verify the destination is writable by assuming the configured role and uploading
         a temporary probe object with the same request metadata as a real delivery.
-        Requires an active Enterprise plan.
+        Requires an active paid plan.
 
         Args:
           extra_headers: Send extra headers
@@ -383,7 +383,7 @@ class AsyncExportDestinationsResource(AsyncAPIResource):
         """Create a paused destination.
 
         Activate it with a status update once the
-        destination test passes. Requires an active Enterprise plan.
+        destination test passes. Requires an active paid plan.
 
         Args:
           extra_headers: Send extra headers
@@ -473,8 +473,8 @@ class AsyncExportDestinationsResource(AsyncAPIResource):
     ) -> AuditLogExportDestination:
         """Apply a partial update to a destination.
 
-        Requires an active Enterprise plan.
-        Returns 409 when the destination was changed concurrently, because the merged
+        Requires an active paid plan. Returns
+        409 when the destination was changed concurrently, because the merged
         configuration this request validated is no longer the one that would be stored;
         retry against fresh state. Pausing prevents new delivery attempts, but an S3
         upload already in progress may complete after the response.
@@ -623,7 +623,7 @@ class AsyncExportDestinationsResource(AsyncAPIResource):
         """
         Verify the destination is writable by assuming the configured role and uploading
         a temporary probe object with the same request metadata as a real delivery.
-        Requires an active Enterprise plan.
+        Requires an active paid plan.
 
         Args:
           extra_headers: Send extra headers
