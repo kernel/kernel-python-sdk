@@ -87,7 +87,7 @@ from ..._response import (
     async_to_raw_response_wrapper,
     async_to_streamed_response_wrapper,
 )
-from ...pagination import SyncOffsetPagination, AsyncOffsetPagination
+from ...pagination import SyncPageTokenPagination, AsyncPageTokenPagination
 from .webmcp.webmcp import (
     WebmcpResource,
     AsyncWebmcpResource,
@@ -655,6 +655,7 @@ class BrowsersResource(SyncAPIResource):
         include_deleted: bool | Omit = omit,
         limit: int | Omit = omit,
         offset: int | Omit = omit,
+        page_token: str | Omit = omit,
         query: str | Omit = omit,
         region: Literal["us-east", "us-west", "eu-west", "ap-southeast"] | Omit = omit,
         status: Literal["active", "deleted", "all"] | Omit = omit,
@@ -665,7 +666,7 @@ class BrowsersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> SyncOffsetPagination[BrowserListResponse]:
+    ) -> SyncPageTokenPagination[BrowserListResponse]:
         """List all browser sessions with pagination support.
 
         Use status parameter to
@@ -677,7 +678,10 @@ class BrowsersResource(SyncAPIResource):
 
           limit: Maximum number of results to return. Defaults to 20, maximum 100.
 
-          offset: Number of results to skip. Defaults to 0.
+          offset: Deprecated: Use page_token instead. Number of results to skip. Defaults to 0.
+              Ignored when page_token is set.
+
+          page_token: Page token from X-Next-Page-Token for the next page of results.
 
           query: Search browsers by name, session ID, profile name or ID, proxy ID, or pool name.
               With `status=deleted` or `status=all`, only browsers created in the last 24
@@ -705,7 +709,7 @@ class BrowsersResource(SyncAPIResource):
         """
         return self._get_api_list(
             "/browsers",
-            page=SyncOffsetPagination[BrowserListResponse],
+            page=SyncPageTokenPagination[BrowserListResponse],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -716,6 +720,7 @@ class BrowsersResource(SyncAPIResource):
                         "include_deleted": include_deleted,
                         "limit": limit,
                         "offset": offset,
+                        "page_token": page_token,
                         "query": query,
                         "region": region,
                         "status": status,
@@ -1627,6 +1632,7 @@ class AsyncBrowsersResource(AsyncAPIResource):
         include_deleted: bool | Omit = omit,
         limit: int | Omit = omit,
         offset: int | Omit = omit,
+        page_token: str | Omit = omit,
         query: str | Omit = omit,
         region: Literal["us-east", "us-west", "eu-west", "ap-southeast"] | Omit = omit,
         status: Literal["active", "deleted", "all"] | Omit = omit,
@@ -1637,7 +1643,7 @@ class AsyncBrowsersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncPaginator[BrowserListResponse, AsyncOffsetPagination[BrowserListResponse]]:
+    ) -> AsyncPaginator[BrowserListResponse, AsyncPageTokenPagination[BrowserListResponse]]:
         """List all browser sessions with pagination support.
 
         Use status parameter to
@@ -1649,7 +1655,10 @@ class AsyncBrowsersResource(AsyncAPIResource):
 
           limit: Maximum number of results to return. Defaults to 20, maximum 100.
 
-          offset: Number of results to skip. Defaults to 0.
+          offset: Deprecated: Use page_token instead. Number of results to skip. Defaults to 0.
+              Ignored when page_token is set.
+
+          page_token: Page token from X-Next-Page-Token for the next page of results.
 
           query: Search browsers by name, session ID, profile name or ID, proxy ID, or pool name.
               With `status=deleted` or `status=all`, only browsers created in the last 24
@@ -1677,7 +1686,7 @@ class AsyncBrowsersResource(AsyncAPIResource):
         """
         return self._get_api_list(
             "/browsers",
-            page=AsyncOffsetPagination[BrowserListResponse],
+            page=AsyncPageTokenPagination[BrowserListResponse],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -1688,6 +1697,7 @@ class AsyncBrowsersResource(AsyncAPIResource):
                         "include_deleted": include_deleted,
                         "limit": limit,
                         "offset": offset,
+                        "page_token": page_token,
                         "query": query,
                         "region": region,
                         "status": status,

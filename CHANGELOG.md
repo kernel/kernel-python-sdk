@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.164.0](https://github.com/kernel/kernel-python-sdk/compare/v0.163.0...v0.164.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* page browsers.list by page token
+
+### Features
+
+* page browsers.list by page token ([38e353c](https://github.com/kernel/kernel-python-sdk/commit/38e353cdb69f64588f9e67b55d9f2e3cd297fd16))
+* Support RSA-OAEP-256 for encrypted vault credential values ([2d3aa12](https://github.com/kernel/kernel-python-sdk/commit/2d3aa122b1c00acd81be9d899c9a1da80ba85fee))
+
 ## [0.163.0](https://github.com/kernel/kernel-python-sdk/compare/v0.162.0...v0.163.0) (2026-12-16)
 
 

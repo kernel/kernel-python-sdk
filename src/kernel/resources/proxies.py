@@ -237,8 +237,8 @@ class ProxiesResource(SyncAPIResource):
               matching is case- and accent-insensitive. Names are not required to be unique,
               so multiple proxies may match.
 
-          offset: Offset the number of proxies to return. Ignored when page_token is set. Prefer
-              page_token for paging through results.
+          offset: Deprecated: Use page_token instead. Offset the number of proxies to return.
+              Ignored when page_token is set.
 
           page_token: Page token from X-Next-Page-Token for the next page of results.
 
@@ -593,8 +593,8 @@ class AsyncProxiesResource(AsyncAPIResource):
               matching is case- and accent-insensitive. Names are not required to be unique,
               so multiple proxies may match.
 
-          offset: Offset the number of proxies to return. Ignored when page_token is set. Prefer
-              page_token for paging through results.
+          offset: Deprecated: Use page_token instead. Offset the number of proxies to return.
+              Ignored when page_token is set.
 
           page_token: Page token from X-Next-Page-Token for the next page of results.
 
