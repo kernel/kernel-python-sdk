@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from typing import Any, cast
+from typing_extensions import Literal
+
 import httpx
 
 from .items import (
@@ -12,7 +15,7 @@ from .items import (
     ItemsResourceWithStreamingResponse,
     AsyncItemsResourceWithStreamingResponse,
 )
-from ...types import vault_list_params, vault_upsert_params
+from ...types import vault_list_params, vault_upsert_params, vault_retrieve_encryption_key_params
 from ..._types import Body, Omit, Query, Headers, NoneType, NotGiven, omit, not_given
 from ..._utils import path_template, maybe_transform, async_maybe_transform
 from ..._compat import cached_property
@@ -188,6 +191,7 @@ class VaultsResource(SyncAPIResource):
         self,
         id_or_name: str,
         *,
+        alg: Literal["ECDH-ES", "RSA-OAEP-256"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -206,6 +210,8 @@ class VaultsResource(SyncAPIResource):
         and Kernel decrypts it.
 
         Args:
+          alg: Request RSA-OAEP-256 for browser-encrypted credential values.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -216,12 +222,23 @@ class VaultsResource(SyncAPIResource):
         """
         if not id_or_name:
             raise ValueError(f"Expected a non-empty value for `id_or_name` but received {id_or_name!r}")
-        return self._get(
-            path_template("/vaults/{id_or_name}/encryption_key", id_or_name=id_or_name),
-            options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+        return cast(
+            VaultEncryptionKey,
+            self._get(
+                path_template("/vaults/{id_or_name}/encryption_key", id_or_name=id_or_name),
+                options=make_request_options(
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    query=maybe_transform(
+                        {"alg": alg}, vault_retrieve_encryption_key_params.VaultRetrieveEncryptionKeyParams
+                    ),
+                ),
+                cast_to=cast(
+                    Any, VaultEncryptionKey
+                ),  # Union types cannot be passed in as arguments in the type system
             ),
-            cast_to=VaultEncryptionKey,
         )
 
     def upsert(
@@ -425,6 +442,7 @@ class AsyncVaultsResource(AsyncAPIResource):
         self,
         id_or_name: str,
         *,
+        alg: Literal["ECDH-ES", "RSA-OAEP-256"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -443,6 +461,8 @@ class AsyncVaultsResource(AsyncAPIResource):
         and Kernel decrypts it.
 
         Args:
+          alg: Request RSA-OAEP-256 for browser-encrypted credential values.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -453,12 +473,23 @@ class AsyncVaultsResource(AsyncAPIResource):
         """
         if not id_or_name:
             raise ValueError(f"Expected a non-empty value for `id_or_name` but received {id_or_name!r}")
-        return await self._get(
-            path_template("/vaults/{id_or_name}/encryption_key", id_or_name=id_or_name),
-            options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+        return cast(
+            VaultEncryptionKey,
+            await self._get(
+                path_template("/vaults/{id_or_name}/encryption_key", id_or_name=id_or_name),
+                options=make_request_options(
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    query=await async_maybe_transform(
+                        {"alg": alg}, vault_retrieve_encryption_key_params.VaultRetrieveEncryptionKeyParams
+                    ),
+                ),
+                cast_to=cast(
+                    Any, VaultEncryptionKey
+                ),  # Union types cannot be passed in as arguments in the type system
             ),
-            cast_to=VaultEncryptionKey,
         )
 
     async def upsert(

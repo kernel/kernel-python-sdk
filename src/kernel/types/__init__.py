@@ -133,6 +133,7 @@ from .extension_upload_params import ExtensionUploadParams as ExtensionUploadPar
 from .profile_download_params import ProfileDownloadParams as ProfileDownloadParams
 from .proxy_retrieve_response import ProxyRetrieveResponse as ProxyRetrieveResponse
 from .report_type_list_params import ReportTypeListParams as ReportTypeListParams
+from .vault_ec_encryption_key import VaultEcEncryptionKey as VaultEcEncryptionKey
 from .workload_identity_match import WorkloadIdentityMatch as WorkloadIdentityMatch
 from .browser_pool_list_params import BrowserPoolListParams as BrowserPoolListParams
 from .config_registry_response import ConfigRegistryResponse as ConfigRegistryResponse
@@ -146,6 +147,7 @@ from .invocation_create_params import InvocationCreateParams as InvocationCreate
 from .invocation_follow_params import InvocationFollowParams as InvocationFollowParams
 from .invocation_list_response import InvocationListResponse as InvocationListResponse
 from .invocation_update_params import InvocationUpdateParams as InvocationUpdateParams
+from .vault_rsa_encryption_key import VaultRsaEncryptionKey as VaultRsaEncryptionKey
 from .workload_identity_issuer import WorkloadIdentityIssuer as WorkloadIdentityIssuer
 from .workload_identity_target import WorkloadIdentityTarget as WorkloadIdentityTarget
 from .browser_fingerprint_param import BrowserFingerprintParam as BrowserFingerprintParam
@@ -204,6 +206,7 @@ from .workload_identity_key_source_param import WorkloadIdentityKeySourceParam a
 from .workload_identity_token_validation import WorkloadIdentityTokenValidation as WorkloadIdentityTokenValidation
 from .vault_provider_config_create_params import VaultProviderConfigCreateParams as VaultProviderConfigCreateParams
 from .vault_provider_config_update_params import VaultProviderConfigUpdateParams as VaultProviderConfigUpdateParams
+from .vault_retrieve_encryption_key_params import VaultRetrieveEncryptionKeyParams as VaultRetrieveEncryptionKeyParams
 from .workload_identity_issuer_list_params import WorkloadIdentityIssuerListParams as WorkloadIdentityIssuerListParams
 from .browser_location_update_request_param import (
     BrowserLocationUpdateRequestParam as BrowserLocationUpdateRequestParam,
