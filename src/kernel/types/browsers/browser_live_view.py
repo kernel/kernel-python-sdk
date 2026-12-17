@@ -14,6 +14,7 @@ class BrowserLiveView(BaseModel):
     """`read` shows the browser without accepting input.
 
     `control` also lets the viewer drive the browser through the live view.
+    Read-only links cannot connect to older macOS browser images.
     """
 
     url: str
