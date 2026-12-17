@@ -10,17 +10,11 @@ __all__ = ["BrowserLocationUpdateRequestParam"]
 
 class BrowserLocationUpdateRequestParam(TypedDict, total=False):
     """
-    Omit a field to leave it unchanged, set a string override, or set null to clear the override and use the default for the browser's region.
+    Omit a field to keep its override, set a string to replace it, or set `null` to clear it and use the session's proxy-derived value if available, otherwise the browser region default.
     """
 
     locale: Optional[str]
-    """Session-only supported canonical BCP 47 locale override.
-
-    Null clears the override and uses the browser region's default.
-    """
+    """Supported canonical BCP 47 locale override for this session."""
 
     timezone: Optional[str]
-    """Session-only IANA timezone override.
-
-    Null clears the override and uses the browser region's default.
-    """
+    """IANA timezone override for this session."""

@@ -15,7 +15,7 @@ from ..types import (
     api_key_update_params,
     api_key_retrieve_params,
 )
-from .._types import Body, Omit, Query, Headers, NoneType, NotGiven, omit, not_given
+from .._types import Body, Omit, Query, Headers, NoneType, NotGiven, SequenceNotStr, omit, not_given
 from .._utils import path_template, maybe_transform, async_maybe_transform
 from .._compat import cached_property
 from .._resource import SyncAPIResource, AsyncAPIResource
@@ -79,7 +79,12 @@ class APIKeysResource(SyncAPIResource):
         actions and resources, and each statement may carry a `condition`. A `source_ip`
         condition restricts the statement to requests whose client address falls inside
         its CIDR networks, so a key limited to your egress IP ranges only works from
-        your network, even if its secret leaks.
+        your network, even if its secret leaks. When the organization enables the
+        new-key source IP default, every personal key is instead restricted to the
+        address the creation request came from: the created key carries that single
+        network in `source_networks` and works only from it. The restriction is
+        independent of the key's policy, applies whether or not the key carries one, and
+        can be replaced or removed later with `source_networks` on the update endpoint.
 
         Args:
           name: Label for the API key (1-255 characters). API keys are not addressable by name.
@@ -183,6 +188,7 @@ class APIKeysResource(SyncAPIResource):
         *,
         name: str | Omit = omit,
         policy: api_key_update_params.Policy | Omit = omit,
+        source_networks: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -211,6 +217,10 @@ class APIKeysResource(SyncAPIResource):
               changes IP allowlisting without rotating the credential. Requires
               api_keys:set_policy on the key.
 
+          source_networks: CIDR networks that replace the key's network restriction. An empty array removes
+              the restriction; an absent field leaves it unchanged. Requires
+              api_keys:set_policy on the key.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -229,6 +239,7 @@ class APIKeysResource(SyncAPIResource):
                 {
                     "name": name,
                     "policy": policy,
+                    "source_networks": source_networks,
                 },
                 api_key_update_params.APIKeyUpdateParams,
             ),
@@ -256,6 +267,7 @@ class APIKeysResource(SyncAPIResource):
         service_account_id: str | Omit = omit,
         sort_by: Literal["created_at", "name", "expires_at", "last_used_at"] | Omit = omit,
         sort_direction: Literal["asc", "desc"] | Omit = omit,
+        source_ip_restricted: bool | Omit = omit,
         status: Literal["active", "expired", "deleted", "all"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -299,6 +311,11 @@ class APIKeysResource(SyncAPIResource):
 
           sort_direction: Sort direction for API keys.
 
+          source_ip_restricted: Return only keys restricted to source IP networks: keys that carry
+              source_networks (the creation-time restriction), or keys whose policy conditions
+              every statement on source_ip. false returns only keys usable from any network.
+              Unset returns both, which is the behavior of every prior version.
+
           status: Filter API keys by status. "active" returns keys that are neither deleted nor
               expired (default), "expired" returns keys that are not deleted and whose expiry
               has passed, "deleted" returns only soft-deleted keys, "all" returns every key.
@@ -332,6 +349,7 @@ class APIKeysResource(SyncAPIResource):
                         "service_account_id": service_account_id,
                         "sort_by": sort_by,
                         "sort_direction": sort_direction,
+                        "source_ip_restricted": source_ip_restricted,
                         "status": status,
                     },
                     api_key_list_params.APIKeyListParams,
@@ -494,7 +512,12 @@ class AsyncAPIKeysResource(AsyncAPIResource):
         actions and resources, and each statement may carry a `condition`. A `source_ip`
         condition restricts the statement to requests whose client address falls inside
         its CIDR networks, so a key limited to your egress IP ranges only works from
-        your network, even if its secret leaks.
+        your network, even if its secret leaks. When the organization enables the
+        new-key source IP default, every personal key is instead restricted to the
+        address the creation request came from: the created key carries that single
+        network in `source_networks` and works only from it. The restriction is
+        independent of the key's policy, applies whether or not the key carries one, and
+        can be replaced or removed later with `source_networks` on the update endpoint.
 
         Args:
           name: Label for the API key (1-255 characters). API keys are not addressable by name.
@@ -598,6 +621,7 @@ class AsyncAPIKeysResource(AsyncAPIResource):
         *,
         name: str | Omit = omit,
         policy: api_key_update_params.Policy | Omit = omit,
+        source_networks: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -626,6 +650,10 @@ class AsyncAPIKeysResource(AsyncAPIResource):
               changes IP allowlisting without rotating the credential. Requires
               api_keys:set_policy on the key.
 
+          source_networks: CIDR networks that replace the key's network restriction. An empty array removes
+              the restriction; an absent field leaves it unchanged. Requires
+              api_keys:set_policy on the key.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -644,6 +672,7 @@ class AsyncAPIKeysResource(AsyncAPIResource):
                 {
                     "name": name,
                     "policy": policy,
+                    "source_networks": source_networks,
                 },
                 api_key_update_params.APIKeyUpdateParams,
             ),
@@ -671,6 +700,7 @@ class AsyncAPIKeysResource(AsyncAPIResource):
         service_account_id: str | Omit = omit,
         sort_by: Literal["created_at", "name", "expires_at", "last_used_at"] | Omit = omit,
         sort_direction: Literal["asc", "desc"] | Omit = omit,
+        source_ip_restricted: bool | Omit = omit,
         status: Literal["active", "expired", "deleted", "all"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -714,6 +744,11 @@ class AsyncAPIKeysResource(AsyncAPIResource):
 
           sort_direction: Sort direction for API keys.
 
+          source_ip_restricted: Return only keys restricted to source IP networks: keys that carry
+              source_networks (the creation-time restriction), or keys whose policy conditions
+              every statement on source_ip. false returns only keys usable from any network.
+              Unset returns both, which is the behavior of every prior version.
+
           status: Filter API keys by status. "active" returns keys that are neither deleted nor
               expired (default), "expired" returns keys that are not deleted and whose expiry
               has passed, "deleted" returns only soft-deleted keys, "all" returns every key.
@@ -747,6 +782,7 @@ class AsyncAPIKeysResource(AsyncAPIResource):
                         "service_account_id": service_account_id,
                         "sort_by": sort_by,
                         "sort_direction": sort_direction,
+                        "source_ip_restricted": source_ip_restricted,
                         "status": status,
                     },
                     api_key_list_params.APIKeyListParams,

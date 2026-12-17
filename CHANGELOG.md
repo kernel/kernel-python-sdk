@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.163.0](https://github.com/kernel/kernel-python-sdk/compare/v0.162.0...v0.163.0) (2026-12-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* page proxies.list by page token. `client.proxies.list()` now returns `SyncPageTokenPagination[ProxyListResponse]` (`AsyncPageTokenPagination` on the async client) instead of `SyncOffsetPagination`, and the page has `next_page_token` instead of `next_offset`. Auto-pagination follows `X-Next-Page-Token`; `limit`, `offset`, `items` and iteration keep working.
+
+### Features
+
+* Add a source_ip_restricted filter to the API keys list ([c581ae5](https://github.com/kernel/kernel-python-sdk/commit/c581ae5fe283bcdff42f15fd909afe7cba84ff09))
+* Align browser location before switching proxies ([c581ae5](https://github.com/kernel/kernel-python-sdk/commit/c581ae5fe283bcdff42f15fd909afe7cba84ff09))
+* Cap every GET /proxies page at 1000 ([c581ae5](https://github.com/kernel/kernel-python-sdk/commit/c581ae5fe283bcdff42f15fd909afe7cba84ff09))
+* Collect TOTP secrets in the hosted vault form with a confirmation code ([c581ae5](https://github.com/kernel/kernel-python-sdk/commit/c581ae5fe283bcdff42f15fd909afe7cba84ff09))
+* Give new personal API keys a source IP allowlist by default ([c581ae5](https://github.com/kernel/kernel-python-sdk/commit/c581ae5fe283bcdff42f15fd909afe7cba84ff09))
+* Load and save browser profiles on macOS ([c581ae5](https://github.com/kernel/kernel-python-sdk/commit/c581ae5fe283bcdff42f15fd909afe7cba84ff09))
+* Open continuous audit log export to all active paid plans ([c581ae5](https://github.com/kernel/kernel-python-sdk/commit/c581ae5fe283bcdff42f15fd909afe7cba84ff09))
+* page proxies.list by page token ([c581ae5](https://github.com/kernel/kernel-python-sdk/commit/c581ae5fe283bcdff42f15fd909afe7cba84ff09))
+* Record Kernel staff resource changes in the customer audit log ([c581ae5](https://github.com/kernel/kernel-python-sdk/commit/c581ae5fe283bcdff42f15fd909afe7cba84ff09))
+* Return 410 session_gone for replay start/stop on deleted browsers ([c581ae5](https://github.com/kernel/kernel-python-sdk/commit/c581ae5fe283bcdff42f15fd909afe7cba84ff09))
+
 ## [0.162.0](https://github.com/kernel/kernel-python-sdk/compare/v0.161.0...v0.162.0) (2026-12-12)
 
 

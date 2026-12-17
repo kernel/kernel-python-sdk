@@ -66,6 +66,14 @@ class APIKeyListParams(TypedDict, total=False):
     sort_direction: Literal["asc", "desc"]
     """Sort direction for API keys."""
 
+    source_ip_restricted: bool
+    """
+    Return only keys restricted to source IP networks: keys that carry
+    source_networks (the creation-time restriction), or keys whose policy conditions
+    every statement on source_ip. false returns only keys usable from any network.
+    Unset returns both, which is the behavior of every prior version.
+    """
+
     status: Literal["active", "expired", "deleted", "all"]
     """Filter API keys by status.
 

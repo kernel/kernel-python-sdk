@@ -24,6 +24,13 @@ class APIKeyUpdateParams(TypedDict, total=False):
     rotating the credential. Requires api_keys:set_policy on the key.
     """
 
+    source_networks: SequenceNotStr[str]
+    """CIDR networks that replace the key's network restriction.
+
+    An empty array removes the restriction; an absent field leaves it unchanged.
+    Requires api_keys:set_policy on the key.
+    """
+
 
 class PolicyStatementCondition(TypedDict, total=False):
     """

@@ -144,3 +144,10 @@ class APIKey(BaseModel):
 
     service_account_id: Optional[str] = None
     """Organization-owned service principal, when linked."""
+
+    source_networks: Optional[List[str]] = None
+    """CIDR networks the key is restricted to; requests from outside them are rejected.
+
+    Null means the key is not network restricted. Enforced apart from the key's
+    policy, so it applies to ordinary keys and scoped keys alike.
+    """

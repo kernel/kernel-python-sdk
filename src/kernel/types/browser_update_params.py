@@ -55,14 +55,10 @@ class BrowserUpdateParams(TypedDict, total=False):
     """
 
     location: BrowserLocationUpdateRequestParam
-    """Session-only timezone and locale overrides.
-
-    Omit the object or a field to leave it unchanged; set a string to override; set
-    null to clear that field and use the browser region's default. A browser that
-    cannot change location refuses the request before anything changes. The location
-    applies after the request's other changes, and start_url opens once it has
-    applied. If applying it fails, the other changes and the saved override remain
-    and start_url does not open; retry the request to apply both.
+    """
+    Omit a field to keep its override, set a string to replace it, or set `null` to
+    clear it and use the session's proxy-derived value if available, otherwise the
+    browser region default.
     """
 
     name: Optional[str]

@@ -17,7 +17,7 @@ from .._response import (
     async_to_raw_response_wrapper,
     async_to_streamed_response_wrapper,
 )
-from ..pagination import SyncOffsetPagination, AsyncOffsetPagination
+from ..pagination import SyncPageTokenPagination, AsyncPageTokenPagination
 from .._base_client import AsyncPaginator, make_request_options
 from ..types.proxy_list_response import ProxyListResponse
 from ..types.proxy_check_response import ProxyCheckResponse
@@ -214,6 +214,7 @@ class ProxiesResource(SyncAPIResource):
         limit: int | Omit = omit,
         name: str | Omit = omit,
         offset: int | Omit = omit,
+        page_token: str | Omit = omit,
         query: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -221,7 +222,7 @@ class ProxiesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> SyncOffsetPagination[ProxyListResponse]:
+    ) -> SyncPageTokenPagination[ProxyListResponse]:
         """
         List proxies in the resolved project.
 
@@ -230,13 +231,16 @@ class ProxiesResource(SyncAPIResource):
               ISP proxies are matched: the ip_address shown on other proxy types is a one-time
               observation, not a stable identity.
 
-          limit: Limit the number of proxies to return.
+          limit: Limit the number of proxies to return. Up to 1000.
 
           name: Exact-match filter on proxy name using the database collation. In production,
               matching is case- and accent-insensitive. Names are not required to be unique,
               so multiple proxies may match.
 
-          offset: Offset the number of proxies to return.
+          offset: Offset the number of proxies to return. Ignored when page_token is set. Prefer
+              page_token for paging through results.
+
+          page_token: Page token from X-Next-Page-Token for the next page of results.
 
           query: Case-insensitive substring match against proxy name, host, or IP address. IDs
               match by exact value.
@@ -251,7 +255,7 @@ class ProxiesResource(SyncAPIResource):
         """
         return self._get_api_list(
             "/proxies",
-            page=SyncOffsetPagination[ProxyListResponse],
+            page=SyncPageTokenPagination[ProxyListResponse],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -263,6 +267,7 @@ class ProxiesResource(SyncAPIResource):
                         "limit": limit,
                         "name": name,
                         "offset": offset,
+                        "page_token": page_token,
                         "query": query,
                     },
                     proxy_list_params.ProxyListParams,
@@ -565,6 +570,7 @@ class AsyncProxiesResource(AsyncAPIResource):
         limit: int | Omit = omit,
         name: str | Omit = omit,
         offset: int | Omit = omit,
+        page_token: str | Omit = omit,
         query: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -572,7 +578,7 @@ class AsyncProxiesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncPaginator[ProxyListResponse, AsyncOffsetPagination[ProxyListResponse]]:
+    ) -> AsyncPaginator[ProxyListResponse, AsyncPageTokenPagination[ProxyListResponse]]:
         """
         List proxies in the resolved project.
 
@@ -581,13 +587,16 @@ class AsyncProxiesResource(AsyncAPIResource):
               ISP proxies are matched: the ip_address shown on other proxy types is a one-time
               observation, not a stable identity.
 
-          limit: Limit the number of proxies to return.
+          limit: Limit the number of proxies to return. Up to 1000.
 
           name: Exact-match filter on proxy name using the database collation. In production,
               matching is case- and accent-insensitive. Names are not required to be unique,
               so multiple proxies may match.
 
-          offset: Offset the number of proxies to return.
+          offset: Offset the number of proxies to return. Ignored when page_token is set. Prefer
+              page_token for paging through results.
+
+          page_token: Page token from X-Next-Page-Token for the next page of results.
 
           query: Case-insensitive substring match against proxy name, host, or IP address. IDs
               match by exact value.
@@ -602,7 +611,7 @@ class AsyncProxiesResource(AsyncAPIResource):
         """
         return self._get_api_list(
             "/proxies",
-            page=AsyncOffsetPagination[ProxyListResponse],
+            page=AsyncPageTokenPagination[ProxyListResponse],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -614,6 +623,7 @@ class AsyncProxiesResource(AsyncAPIResource):
                         "limit": limit,
                         "name": name,
                         "offset": offset,
+                        "page_token": page_token,
                         "query": query,
                     },
                     proxy_list_params.ProxyListParams,

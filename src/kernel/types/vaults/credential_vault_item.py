@@ -136,14 +136,19 @@ class CredentialVaultItem(BaseModel):
     action: Optional[Action] = None
     """
     One schema-derived form for the item, available in ready or pending_collection
-    state. Render every form-supported field as editable; omit totp and passkey
-    fields and preserve their stored values. Prefill non-sensitive values, and allow
-    existing sensitive values to be preserved or replaced without ever revealing
-    them. No field subsets or per-request form configuration exist. Validate
-    required fields against the resulting values, including preserved secrets.
-    Submit changed values only, using the version used to render the form. Scoped
-    hosted submission rejects totp and passkey edits; those writes require the
-    ordinary authenticated item API. Customer forms likewise omit them from their
+    state. Render every form-supported field as editable; omit passkey fields and
+    preserve their stored values. Prefill non-sensitive values, and allow existing
+    sensitive values to be preserved or replaced without ever revealing them. No
+    field subsets or per-request form configuration exist. Validate required fields
+    against the resulting values, including preserved secrets. Submit changed values
+    only, using the version used to render the form. A totp field shows whether a
+    seed is stored and accepts a new authenticator secret; leaving it blank keeps
+    the stored seed. Before a totp value is submitted, the form shows the current
+    code and the user confirms the code their authenticator app shows; Kernel-hosted
+    submission verifies that code server-side against the current or an adjacent
+    30-second window and stores nothing if it doesn't match. Scoped hosted
+    submission rejects passkey edits; those writes require the ordinary
+    authenticated item API. Customer forms likewise omit passkeys from their
     payloads. Save edits atomically. A successful hosted submission increments the
     version, marks ready, and consumes the session; an empty edit may complete
     collection while preserving values. A customer form uses PATCH for changed

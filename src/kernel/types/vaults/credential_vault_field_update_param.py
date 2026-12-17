@@ -37,6 +37,7 @@ class CredentialVaultFieldUpdateParam(TypedDict, total=False):
     reopens collection; clearing an optional field does not prevent readiness.
     Values must satisfy the declared field type. For totp, value is the generator
     seed, never a current code. For passkey, value is the JSON-encoded CXF passkey
-    object. Clearing a required totp or passkey field returns 400 because it cannot
-    be collected in a form.
+    object. Clearing a required totp field reopens collection, like a password.
+    Clearing a required passkey field returns 400 because it cannot be collected in
+    a form.
     """
