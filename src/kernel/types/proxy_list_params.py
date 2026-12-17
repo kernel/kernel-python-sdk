@@ -26,9 +26,9 @@ class ProxyListParams(TypedDict, total=False):
     """
 
     offset: int
-    """Offset the number of proxies to return.
+    """Deprecated: Use page_token instead.
 
-    Ignored when page_token is set. Prefer page_token for paging through results.
+    Offset the number of proxies to return. Ignored when page_token is set.
     """
 
     page_token: str

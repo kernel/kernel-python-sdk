@@ -20,7 +20,13 @@ class BrowserListParams(TypedDict, total=False):
     """Maximum number of results to return. Defaults to 20, maximum 100."""
 
     offset: int
-    """Number of results to skip. Defaults to 0."""
+    """Deprecated: Use page_token instead.
+
+    Number of results to skip. Defaults to 0. Ignored when page_token is set.
+    """
+
+    page_token: str
+    """Page token from X-Next-Page-Token for the next page of results."""
 
     query: str
     """Search browsers by name, session ID, profile name or ID, proxy ID, or pool name.

@@ -18,7 +18,7 @@ from kernel.types import (
     BrowserUpdateResponse,
     BrowserRetrieveResponse,
 )
-from kernel.pagination import SyncOffsetPagination, AsyncOffsetPagination
+from kernel.pagination import SyncPageTokenPagination, AsyncPageTokenPagination
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
 
@@ -334,7 +334,7 @@ class TestBrowsers:
     @parametrize
     def test_method_list(self, client: Kernel) -> None:
         browser = client.browsers.list()
-        assert_matches_type(SyncOffsetPagination[BrowserListResponse], browser, path=["response"])
+        assert_matches_type(SyncPageTokenPagination[BrowserListResponse], browser, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -343,12 +343,13 @@ class TestBrowsers:
             include_deleted=True,
             limit=1,
             offset=0,
+            page_token="page_token",
             query="query",
             region="us-east",
             status="active",
             tags={"foo": "string"},
         )
-        assert_matches_type(SyncOffsetPagination[BrowserListResponse], browser, path=["response"])
+        assert_matches_type(SyncPageTokenPagination[BrowserListResponse], browser, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -358,7 +359,7 @@ class TestBrowsers:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         browser = response.parse()
-        assert_matches_type(SyncOffsetPagination[BrowserListResponse], browser, path=["response"])
+        assert_matches_type(SyncPageTokenPagination[BrowserListResponse], browser, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -368,7 +369,7 @@ class TestBrowsers:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             browser = response.parse()
-            assert_matches_type(SyncOffsetPagination[BrowserListResponse], browser, path=["response"])
+            assert_matches_type(SyncPageTokenPagination[BrowserListResponse], browser, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -963,7 +964,7 @@ class TestAsyncBrowsers:
     @parametrize
     async def test_method_list(self, async_client: AsyncKernel) -> None:
         browser = await async_client.browsers.list()
-        assert_matches_type(AsyncOffsetPagination[BrowserListResponse], browser, path=["response"])
+        assert_matches_type(AsyncPageTokenPagination[BrowserListResponse], browser, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -972,12 +973,13 @@ class TestAsyncBrowsers:
             include_deleted=True,
             limit=1,
             offset=0,
+            page_token="page_token",
             query="query",
             region="us-east",
             status="active",
             tags={"foo": "string"},
         )
-        assert_matches_type(AsyncOffsetPagination[BrowserListResponse], browser, path=["response"])
+        assert_matches_type(AsyncPageTokenPagination[BrowserListResponse], browser, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -987,7 +989,7 @@ class TestAsyncBrowsers:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         browser = await response.parse()
-        assert_matches_type(AsyncOffsetPagination[BrowserListResponse], browser, path=["response"])
+        assert_matches_type(AsyncPageTokenPagination[BrowserListResponse], browser, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -997,7 +999,7 @@ class TestAsyncBrowsers:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             browser = await response.parse()
-            assert_matches_type(AsyncOffsetPagination[BrowserListResponse], browser, path=["response"])
+            assert_matches_type(AsyncPageTokenPagination[BrowserListResponse], browser, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
