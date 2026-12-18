@@ -18,6 +18,7 @@ __all__ = [
     "FeaturesFileIo",
     "FeaturesGPU",
     "FeaturesManagedAuth",
+    "FeaturesManagedAuthCreate",
     "FeaturesManagedProxies",
     "FeaturesProfiles",
     "FeaturesProxyBypassHosts",
@@ -101,6 +102,15 @@ class FeaturesManagedAuth(BaseModel):
     """
 
 
+class FeaturesManagedAuthCreate(BaseModel):
+    """
+    Whether the organization can create managed auth connections, using the same access check as POST /auth/connections.
+    """
+
+    enabled: bool
+    """Whether the organization is entitled to use this feature."""
+
+
 class FeaturesManagedProxies(BaseModel):
     enabled: bool
     """Whether the organization is entitled to use this feature."""
@@ -152,6 +162,12 @@ class Features(BaseModel):
     gpu: FeaturesGPU
 
     managed_auth: FeaturesManagedAuth
+
+    managed_auth_create: FeaturesManagedAuthCreate
+    """
+    Whether the organization can create managed auth connections, using the same
+    access check as POST /auth/connections.
+    """
 
     managed_proxies: FeaturesManagedProxies
 
