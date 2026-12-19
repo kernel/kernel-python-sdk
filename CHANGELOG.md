@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.165.0](https://github.com/kernel/kernel-python-sdk/compare/v0.164.0...v0.165.0) (2026-12-19)
+
+
+### Features
+
+* Allow read-only macOS live view on supported images ([31c9a0d](https://github.com/kernel/kernel-python-sdk/commit/31c9a0d58de0e5a56b77818cd11d240bf7ae73e1))
+* chore(stlc): seal custom-code tracking files ([983d5ec](https://github.com/kernel/kernel-python-sdk/commit/983d5ec2f4abf83894fb3e24facb907e9d1e4947))
+* Gate new managed auth connections behind the create flag ([be2c74c](https://github.com/kernel/kernel-python-sdk/commit/be2c74caaacf6bea0606787f755d97132d1c1a18))
+* Run vault fill CDP keystroke loop in metro-api ([3eb9c61](https://github.com/kernel/kernel-python-sdk/commit/3eb9c61767d6d469f07486b1e053013331e93e62))
+
 ## [0.164.0](https://github.com/kernel/kernel-python-sdk/compare/v0.163.0...v0.164.0) (2026-12-17)
 
 
