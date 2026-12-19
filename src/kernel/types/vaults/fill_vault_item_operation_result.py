@@ -14,7 +14,7 @@ class FillVaultItemOperationResult(BaseModel):
     """
     One result per request binding, in request order; empty when the fill used no
     bindings. After the first failed or unknown field, all remaining fields are
-    not_attempted.
+    not_attempted. If the whole result is lost, every field is unknown.
     """
 
     status: Literal["completed", "failed", "unknown"]
