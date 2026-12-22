@@ -5,12 +5,12 @@
 
 ### Features
 
-* Allow read-only macOS live view on supported images ([31c9a0d](https://github.com/kernel/kernel-python-sdk/commit/31c9a0d58de0e5a56b77818cd11d240bf7ae73e1))
-* chore(stlc): seal custom-code tracking files ([983d5ec](https://github.com/kernel/kernel-python-sdk/commit/983d5ec2f4abf83894fb3e24facb907e9d1e4947))
-* Describe browser fingerprints as a beta, not a closed beta ([ef7275d](https://github.com/kernel/kernel-python-sdk/commit/ef7275d0557c3c9460b7b4240beeffb0e1dc1ae7))
-* Gate new managed auth connections behind the create flag ([be2c74c](https://github.com/kernel/kernel-python-sdk/commit/be2c74caaacf6bea0606787f755d97132d1c1a18))
-* Run vault fill CDP keystroke loop in metro-api ([3eb9c61](https://github.com/kernel/kernel-python-sdk/commit/3eb9c61767d6d469f07486b1e053013331e93e62))
-* Speed up API tests with isolated database fixtures and earlier scheduling ([22a074b](https://github.com/kernel/kernel-python-sdk/commit/22a074b9f07c0129d15bb02c24e4556573a88806))
+* Support HPKE with ML-KEM-768 for browser-encrypted vault credentials ([22a074b](https://github.com/kernel/kernel-python-sdk/commit/22a074b9f07c0129d15bb02c24e4556573a88806))
+* Add origin_stream_reset to proxy error codes and clarify browser_id requirements for initial card authorization ([983d5ec](https://github.com/kernel/kernel-python-sdk/commit/983d5ec2f4abf83894fb3e24facb907e9d1e4947))
+* Document 409 conflicts on vault fill retries and unknown field outcomes ([3eb9c61](https://github.com/kernel/kernel-python-sdk/commit/3eb9c61767d6d469f07486b1e053013331e93e62))
+* Describe browser fingerprint overrides as a beta feature ([ef7275d](https://github.com/kernel/kernel-python-sdk/commit/ef7275d0557c3c9460b7b4240beeffb0e1dc1ae7))
+* Show whether managed auth connection creation is enabled in organization entitlements ([be2c74c](https://github.com/kernel/kernel-python-sdk/commit/be2c74caaacf6bea0606787f755d97132d1c1a18))
+* Document read-only live view support on macOS browser images ([31c9a0d](https://github.com/kernel/kernel-python-sdk/commit/31c9a0d58de0e5a56b77818cd11d240bf7ae73e1))
 
 ## [0.164.0](https://github.com/kernel/kernel-python-sdk/compare/v0.163.0...v0.164.0) (2026-12-17)
 
