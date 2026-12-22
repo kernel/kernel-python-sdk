@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import Iterable, Optional
 from typing_extensions import TypedDict
 
 from .tags_param import TagsParam
+from .vault_reference_param import VaultReferenceParam
 from .shared_params.browser_profile import BrowserProfile
+from .browser_location_request_param import BrowserLocationRequestParam
 from .browsers.browser_telemetry_categories_config_param import BrowserTelemetryCategoriesConfigParam
 
 __all__ = [
@@ -25,6 +27,15 @@ class BrowserPoolAcquireParams(TypedDict, total=False):
 
     Defaults to the calculated time it would take to fill the pool at the currently
     configured fill rate.
+    """
+
+    location: BrowserLocationRequestParam
+    """
+    Optional timezone and locale overrides to apply before returning the acquired
+    browser. Each omitted field keeps the browser's current location (the pool
+    proxy's configured geography when available, otherwise the browser region
+    default). Like viewport and cookies, a browser released back to the pool with
+    reuse keeps its location.
     """
 
     name: str
@@ -72,6 +83,14 @@ class BrowserPoolAcquireParams(TypedDict, total=False):
     capture. When the browser is released back to the pool with reuse, its telemetry
     is reset to the pool's baseline, so the override does not carry over to the next
     lease.
+    """
+
+    vaults: Iterable[VaultReferenceParam]
+    """Project-scoped vaults to link to the acquired browser session.
+
+    Links are immutable for the rest of the lease. A browser acquired with vaults is
+    destroyed and replaced on release instead of being reused, so vault-filled state
+    cannot leak into another lease.
     """
 
 
