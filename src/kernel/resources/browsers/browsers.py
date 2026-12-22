@@ -275,9 +275,8 @@ class BrowsersResource(SyncAPIResource):
 
           extensions: List of browser extensions to load into the session. Provide each by id or name.
 
-          fingerprint: Closed beta: contact Kernel to enable fingerprint overrides for your
-              organization. Overrides browser attributes presented to websites for this
-              session. Supports linux and macos and requires challenge_handling.enabled=true,
+          fingerprint: Beta. Overrides browser attributes presented to websites for this session.
+              Supports linux and macos and requires challenge_handling.enabled=true,
               headless=false, gpu=false, and default memory. Omit to preserve the default
               browser behavior.
 
@@ -1252,9 +1251,8 @@ class AsyncBrowsersResource(AsyncAPIResource):
 
           extensions: List of browser extensions to load into the session. Provide each by id or name.
 
-          fingerprint: Closed beta: contact Kernel to enable fingerprint overrides for your
-              organization. Overrides browser attributes presented to websites for this
-              session. Supports linux and macos and requires challenge_handling.enabled=true,
+          fingerprint: Beta. Overrides browser attributes presented to websites for this session.
+              Supports linux and macos and requires challenge_handling.enabled=true,
               headless=false, gpu=false, and default memory. Omit to preserve the default
               browser behavior.
 

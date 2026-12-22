@@ -25,6 +25,7 @@ class Data(BrowserEventContext):
         "provider_rejected",
         "origin_tls_timeout",
         "origin_response_incomplete",
+        "origin_stream_reset",
         "proxy_unavailable",
         "restricted_route_unavailable",
         "upstream_timeout",
@@ -40,10 +41,10 @@ class Data(BrowserEventContext):
     proxy emits: destination_blocked, destination_route_unavailable,
     network_policy_denied, provider_blacklisted, provider_unreachable,
     provider_rejected, origin_tls_timeout, origin_response_incomplete,
-    proxy_unavailable, restricted_route_unavailable, upstream_timeout,
-    upstream_dns_failure, upstream_connect_failed, payment_window_expired,
-    payment_reveal_refused. A header value the browser image does not recognize is
-    reported as unknown, with the header value in raw_code.
+    origin_stream_reset, proxy_unavailable, restricted_route_unavailable,
+    upstream_timeout, upstream_dns_failure, upstream_connect_failed,
+    payment_window_expired, payment_reveal_refused. A header value the browser image
+    does not recognize is reported as unknown, with the header value in raw_code.
     """
 
     request_id: str

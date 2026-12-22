@@ -647,7 +647,13 @@ Methods:
 Types:
 
 ```python
-from kernel.types import Vault, VaultEcEncryptionKey, VaultEncryptionKey, VaultRsaEncryptionKey
+from kernel.types import (
+    Vault,
+    VaultEcEncryptionKey,
+    VaultEncryptionKey,
+    VaultHpkeEncryptionKey,
+    VaultRsaEncryptionKey,
+)
 ```
 
 Methods:

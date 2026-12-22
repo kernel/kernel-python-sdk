@@ -155,6 +155,7 @@ from .browser_repl_text_content import BrowserReplTextContent as BrowserReplText
 from .browser_retrieve_response import BrowserRetrieveResponse as BrowserRetrieveResponse
 from .extension_upload_response import ExtensionUploadResponse as ExtensionUploadResponse
 from .task_link_browsers_params import TaskLinkBrowsersParams as TaskLinkBrowsersParams
+from .vault_hpke_encryption_key import VaultHpkeEncryptionKey as VaultHpkeEncryptionKey
 from .browser_challenge_handling import BrowserChallengeHandling as BrowserChallengeHandling
 from .browser_pool_create_params import BrowserPoolCreateParams as BrowserPoolCreateParams
 from .browser_pool_delete_params import BrowserPoolDeleteParams as BrowserPoolDeleteParams

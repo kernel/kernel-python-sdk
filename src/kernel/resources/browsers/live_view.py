@@ -69,7 +69,8 @@ class LiveViewResource(SyncAPIResource):
 
         Args:
           scope: `read` shows the browser without accepting input. `control` also lets the viewer
-              drive the browser through the live view.
+              drive the browser through the live view. Read-only links cannot connect to older
+              macOS browser images.
 
           ttl_seconds: Seconds until the URL expires. Omit to keep it valid until the browser is
               deleted.
@@ -153,7 +154,8 @@ class AsyncLiveViewResource(AsyncAPIResource):
 
         Args:
           scope: `read` shows the browser without accepting input. `control` also lets the viewer
-              drive the browser through the live view.
+              drive the browser through the live view. Read-only links cannot connect to older
+              macOS browser images.
 
           ttl_seconds: Seconds until the URL expires. Omit to keep it valid until the browser is
               deleted.
