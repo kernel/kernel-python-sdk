@@ -17,4 +17,5 @@ jobs:
     with:
       setup-python: true
       python-version: '3.11'
+      admin-app-client-id: ${{ vars.ADMIN_APP_CLIENT_ID }}
     secrets: inherit
