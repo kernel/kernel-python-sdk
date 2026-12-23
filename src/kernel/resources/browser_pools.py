@@ -30,12 +30,14 @@ from ..pagination import SyncOffsetPagination, AsyncOffsetPagination
 from .._base_client import AsyncPaginator, make_request_options
 from ..types.tags_param import TagsParam
 from ..types.browser_pool import BrowserPool
+from ..types.vault_reference_param import VaultReferenceParam
 from ..types.browser_memory_request import BrowserMemoryRequest
 from ..types.browser_proxy_config_param import BrowserProxyConfigParam
 from ..types.browser_captcha_solver_param import BrowserCaptchaSolverParam
 from ..types.browser_network_config_param import BrowserNetworkConfigParam
 from ..types.browser_pool_acquire_response import BrowserPoolAcquireResponse
 from ..types.shared_params.browser_profile import BrowserProfile
+from ..types.browser_location_request_param import BrowserLocationRequestParam
 from ..types.shared_params.browser_viewport import BrowserViewport
 from ..types.shared_params.browser_extension import BrowserExtension
 from ..types.browser_challenge_handling_param import BrowserChallengeHandlingParam
@@ -648,12 +650,14 @@ class BrowserPoolsResource(SyncAPIResource):
         id_or_name: str,
         *,
         acquire_timeout_seconds: int | Omit = omit,
+        location: BrowserLocationRequestParam | Omit = omit,
         name: str | Omit = omit,
         profile: BrowserProfile | Omit = omit,
         start_replay: bool | Omit = omit,
         start_url: str | Omit = omit,
         tags: TagsParam | Omit = omit,
         telemetry: Optional[browser_pool_acquire_params.Telemetry] | Omit = omit,
+        vaults: Iterable[VaultReferenceParam] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -679,6 +683,12 @@ class BrowserPoolsResource(SyncAPIResource):
           acquire_timeout_seconds: Maximum number of seconds to wait for a browser to be available. Defaults to the
               calculated time it would take to fill the pool at the currently configured fill
               rate.
+
+          location: Optional timezone and locale overrides to apply before returning the acquired
+              browser. Each omitted field keeps the browser's current location (the pool
+              proxy's configured geography when available, otherwise the browser region
+              default). Like viewport and cookies, a browser released back to the pool with
+              reuse keeps its location.
 
           name: Optional human-readable name for the acquired browser session, used to find it
               later in the dashboard. Must be unique among active sessions within the pool's
@@ -709,6 +719,11 @@ class BrowserPoolsResource(SyncAPIResource):
               is reset to the pool's baseline, so the override does not carry over to the next
               lease.
 
+          vaults: Project-scoped vaults to link to the acquired browser session. Links are
+              immutable for the rest of the lease. A browser acquired with vaults is destroyed
+              and replaced on release instead of being reused, so vault-filled state cannot
+              leak into another lease.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -726,12 +741,14 @@ class BrowserPoolsResource(SyncAPIResource):
             body=maybe_transform(
                 {
                     "acquire_timeout_seconds": acquire_timeout_seconds,
+                    "location": location,
                     "name": name,
                     "profile": profile,
                     "start_replay": start_replay,
                     "start_url": start_url,
                     "tags": tags,
                     "telemetry": telemetry,
+                    "vaults": vaults,
                 },
                 browser_pool_acquire_params.BrowserPoolAcquireParams,
             ),
@@ -810,8 +827,8 @@ class BrowserPoolsResource(SyncAPIResource):
               Defaults to true. A reused browser keeps the configuration it was created with,
               so it does not pick up pool configuration changes made while it was in use.
               Release with `reuse: false`, or flush the pool afterward, to rebuild it with the
-              current configuration. Browsers loaded with an acquire-time profile are always
-              destroyed and replaced, even when reuse is true.
+              current configuration. Browsers loaded with an acquire-time profile or linked to
+              vaults are always destroyed and replaced, even when reuse is true.
 
           extra_headers: Send extra headers
 
@@ -1451,12 +1468,14 @@ class AsyncBrowserPoolsResource(AsyncAPIResource):
         id_or_name: str,
         *,
         acquire_timeout_seconds: int | Omit = omit,
+        location: BrowserLocationRequestParam | Omit = omit,
         name: str | Omit = omit,
         profile: BrowserProfile | Omit = omit,
         start_replay: bool | Omit = omit,
         start_url: str | Omit = omit,
         tags: TagsParam | Omit = omit,
         telemetry: Optional[browser_pool_acquire_params.Telemetry] | Omit = omit,
+        vaults: Iterable[VaultReferenceParam] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1482,6 +1501,12 @@ class AsyncBrowserPoolsResource(AsyncAPIResource):
           acquire_timeout_seconds: Maximum number of seconds to wait for a browser to be available. Defaults to the
               calculated time it would take to fill the pool at the currently configured fill
               rate.
+
+          location: Optional timezone and locale overrides to apply before returning the acquired
+              browser. Each omitted field keeps the browser's current location (the pool
+              proxy's configured geography when available, otherwise the browser region
+              default). Like viewport and cookies, a browser released back to the pool with
+              reuse keeps its location.
 
           name: Optional human-readable name for the acquired browser session, used to find it
               later in the dashboard. Must be unique among active sessions within the pool's
@@ -1512,6 +1537,11 @@ class AsyncBrowserPoolsResource(AsyncAPIResource):
               is reset to the pool's baseline, so the override does not carry over to the next
               lease.
 
+          vaults: Project-scoped vaults to link to the acquired browser session. Links are
+              immutable for the rest of the lease. A browser acquired with vaults is destroyed
+              and replaced on release instead of being reused, so vault-filled state cannot
+              leak into another lease.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -1529,12 +1559,14 @@ class AsyncBrowserPoolsResource(AsyncAPIResource):
             body=await async_maybe_transform(
                 {
                     "acquire_timeout_seconds": acquire_timeout_seconds,
+                    "location": location,
                     "name": name,
                     "profile": profile,
                     "start_replay": start_replay,
                     "start_url": start_url,
                     "tags": tags,
                     "telemetry": telemetry,
+                    "vaults": vaults,
                 },
                 browser_pool_acquire_params.BrowserPoolAcquireParams,
             ),
@@ -1613,8 +1645,8 @@ class AsyncBrowserPoolsResource(AsyncAPIResource):
               Defaults to true. A reused browser keeps the configuration it was created with,
               so it does not pick up pool configuration changes made while it was in use.
               Release with `reuse: false`, or flush the pool afterward, to rebuild it with the
-              current configuration. Browsers loaded with an acquire-time profile are always
-              destroyed and replaced, even when reuse is true.
+              current configuration. Browsers loaded with an acquire-time profile or linked to
+              vaults are always destroyed and replaced, even when reuse is true.
 
           extra_headers: Send extra headers
 

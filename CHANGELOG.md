@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.167.0](https://github.com/kernel/kernel-python-sdk/compare/v0.165.0...v0.167.0) (2026-12-23)
+
+
+### Features
+
+* Support vaults and location on browser pool acquire ([80c3b05](https://github.com/kernel/kernel-python-sdk/commit/80c3b05e9c3454c4571cde5924d1cc1e58cd23fb))
+
+
+### Chores
+
+* sync SDK version to 0.167.0 ([bdbad60](https://github.com/kernel/kernel-python-sdk/commit/bdbad60daabf04d47b1442efd547353d5703968f))
+
 ## [0.165.0](https://github.com/kernel/kernel-python-sdk/compare/v0.164.0...v0.165.0) (2026-12-22)
 
 

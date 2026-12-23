@@ -428,6 +428,10 @@ class TestBrowserPools:
         browser_pool = client.browser_pools.acquire(
             id_or_name="id_or_name",
             acquire_timeout_seconds=0,
+            location={
+                "locale": "en-US",
+                "timezone": "America/Los_Angeles",
+            },
             name="checkout-flow-1",
             profile={
                 "id": "id",
@@ -468,6 +472,12 @@ class TestBrowserPools:
                 },
                 "storage": {"enabled": True},
             },
+            vaults=[
+                {
+                    "id": "id",
+                    "name": "x",
+                }
+            ],
         )
         assert_matches_type(BrowserPoolAcquireResponse, browser_pool, path=["response"])
 
@@ -1016,6 +1026,10 @@ class TestAsyncBrowserPools:
         browser_pool = await async_client.browser_pools.acquire(
             id_or_name="id_or_name",
             acquire_timeout_seconds=0,
+            location={
+                "locale": "en-US",
+                "timezone": "America/Los_Angeles",
+            },
             name="checkout-flow-1",
             profile={
                 "id": "id",
@@ -1056,6 +1070,12 @@ class TestAsyncBrowserPools:
                 },
                 "storage": {"enabled": True},
             },
+            vaults=[
+                {
+                    "id": "id",
+                    "name": "x",
+                }
+            ],
         )
         assert_matches_type(BrowserPoolAcquireResponse, browser_pool, path=["response"])
 
